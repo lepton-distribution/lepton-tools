@@ -170,3 +170,100 @@ comparé avant/après.
 
 ## 3. Décisions du PA-E8 (2026-12-03, utilisateur)
 Propositions recommandées du §2 retenues toutes, sans variante.
+
+## 4. Implémentation (lepton-tools, `espace-projet/ep-4`)
+
+- `schemas/poste.schema.json` (+ exemple valide, 2 invalides ; `valider-schemas.sh` : préfixe
+  `poste*`) ; paquet : schéma copié (`pyproject.toml`) ; `validation.py` : type `poste`
+  (`lepton-poste.json` ou `$schema`) ; `checks.py` : fichier de poste du greffon projet validé,
+  désigné par le trunk.
+- `lepton/poste.py` (nouveau) : détection des outils déplacée de `generate.py` (`require_tool`,
+  `find_gdb`, `find_clangd`, réexportés par `generate`) ; `Poste` (lecture validée, `~` développé,
+  écriture si changé, `.gitignore` et `scion/.scion/.scion.ignored.grafted` complétés) ;
+  `resolve_tools` (fichier, puis PATH pour les nécessaires absents ; création : tous les outils
+  trouvés, facultatifs absents omis ; détection avant toute écriture) ; `lepton poste init
+  [--force] [--clangd]`.
+- `generate.py` : `_ws` (chemin du rootstock → `${workspaceFolder:trunk}[/..]/…`), `_tool`
+  (`${config:lepton.poste.<clé>}`), bloc `poste_settings`, `write_schemas`
+  (`<rootstock>/.lepton/schemas/`), `json.schemas` relatif, XML par `${workspaceFolder}`,
+  `files.exclude` sans `project/scion` (H8) ; une seule regreffe du greffon projet (presets et
+  fichier de poste) ; rappel de commit seulement pour un fichier versionné.
+- `seed.py` : `seed new` écrit `.gitignore` et la déclaration dans le greffon projet créé (commit
+  initial) ; `_project_links_missing` ignore `scion/.scion/` (sinon regreffe à chaque génération).
+- `cli.py` : `lepton poste init` ; aide de `generate --clangd`. `__init__.py` : 0.3.0,
+  `SCION_MIN_VERSION` (0, 6, 4, 0).
+- Tests : `tests/test_poste.py` (10), `conftest.expand_workspace` (espace développé comme par
+  VSCodium, pour garder le sens des assertions existantes), `test_generate.py`,
+  `test_reference_seed.py`, `test_project_scion.py` (T8 : déclarations nouvelles dans le greffon
+  projet, rien dans la graine) adaptés. Sur le code de `main` (worktree du bloc-notes) : 12 des 13
+  tests nouveaux ou modifiés échouent ; le 13ᵉ (`test_outil_manquant_rien_ecrit`, NF-3) est un
+  comportement conservé.
+- Extension 0.5.6 : `batch.ts` `expandFolders` (`${workspaceFolder}`, `${workspaceFolder:<nom>}`),
+  appelé par `clangd.ts` ; réglages `lepton.poste.*` déclarés (FR, EN) ; test `node:test` ;
+  `dist/lepton-0.5.6.vsix`.
+- Documentation : `README.md` (espace portable, fichier de poste), `EXIGENCES.md` §EP-4.
+
+Écarts au plan et à la décision :
+1. Code écrit avant les tests (comme en EP-1), puis tests vérifiés en échec sur `main`.
+2. Commits non découpés comme prévu (lecture par `generate`, chemins relatifs et variables dans un
+   même commit : `generate.py` les mêle) ; aucun commit « contenu d'équipe » (PA-E8 (6)) ni
+   « `build/.active` » (aucun changement nécessaire : la base reste sous `build/`, hors de l'espace).
+3. PA-E8 (3) « créé par `seed new` » : `seed new` écrit `.gitignore` et la déclaration, le
+   **fichier** est créé au premier `generate` (que `seed new` annonce). Motif : `seed new` ne détecte
+   aujourd'hui aucun outil ; une détection à ce moment figerait dans le fichier les outils du PATH
+   de la création, y compris dans les tests (outils factices posés après la fixture).
+
+Commits : 7e557d7 (schéma, validation, check), 4d75990 (lepton 0.3.0 et tests), fd5f9bf
+(extension 0.5.6), b6d8091 (README, EXIGENCES). `pytest` : **661 verts** (648 + 10 de
+`test_poste.py` + 3 exemples de schéma) ; extension `npm test` : 30 verts ; `valider-schemas.sh`
+conforme.
+
+## 5. Essais de la session (`~/lepton-tools-dev/essais/ep-4/`, lepton de la branche)
+
+| Essai | Rootstock | Résultat |
+| --- | --- | --- |
+| Premier `generate` | `rs` (copie de `<ROOTSTOCK>` sans `build/`) | fichier de poste créé dans `project-lepton-basic` (8 outils), greffé (« 1 fichier ignoré greffé sur déclaration »), ignoré par git ; `.gitignore` et déclaration ajoutés, commités sur la branche `espace-projet/ep-4` du greffon de la copie avec le manifeste en 1.0.1 (b26f4b5) |
+| Chemins absolus | `rs` | 8 chaînes, toutes dans le bloc `lepton.poste.*` (avant : ≈ 313, §1.1) ; 0 occurrence du chemin du rootstock ; 0 du venv pipx |
+| Régénération | `rs`, `projet/rootstock` | deux `generate` : espace, fichier de poste (et presets) identiques à l'octet, dates inchangées ; greffon projet propre |
+| `lepton check` | `rs`, `projet/rootstock`, `autre/chemin/copie` | code 0 (21, 7, 21 fichiers conformes) ; fichier de poste contrôlé, non étranger |
+| Changement de chaîne | `rs` | `outils.chaine` → `/opt/local/bin`, `generate` : une ligne de l'espace change (`lepton.poste.chaine`) ; greffon, graine, noyau : aucun fichier modifié ; rétabli |
+| Copie | `rs` copié sans `build/` vers `autre/chemin/copie` (autre profondeur), non régénéré | espace identique à celui de l'original, 0 mention de l'original ; `cmake --preset host`, mklepton, `qemu-mps2-an386-freertos` configuré et construit, `ctest -L smoke` vert ; `compile_commands.json` sans mention de l'original |
+| Réinstallation de lepton | — | l'espace ne cite ni le venv ni les schémas du paquet ; `lepton` par le lanceur pipx (`~/.local/bin/lepton`, stable) ; réinstallation réelle au PA-E9 |
+| Graine de projet | `projet/rootstock` (`bout-en-bout.sh` avec lepton 0.3.0 : succès) | `seed new` : `.gitignore` et déclaration dans le commit initial du greffon projet ; premier `generate` : fichier créé et greffé, 8 chaînes absolues (bloc) |
+| Référence sans greffon projet (T11) | `pytest` (`test_reference_sans_greffon_projet`) | outils du PATH, aucun fichier de poste, même bloc |
+| Contenu d'équipe | — | sans objet (PA-E8 (6)) |
+
+Binaires : pas d'oracle. Les presets ne changent pas (noyau non touché ; `render_presets` inchangé,
+`CMakeUserPresets.json` de la graine de projet identique d'une génération à l'autre) ; seul l'espace
+de l'éditeur change, et la construction de la copie le confirme.
+
+## 6. Essai VSCodium (utilisateur, 2026-12-03)
+
+Extension 0.5.6 et lepton 0.3.0 (pipx, branche) installés pour l'essai (PA-E9 (installation)).
+Espace : `essais/ep-4/autre/chemin/copie/original-tree.code-workspace` (copie à un autre chemin,
+non régénérée). Résultats rapportés par l'utilisateur, tous **conformes** :
+
+1. Ouverture par `codium <espace>`, par le Finder et par « Fichier > Ouvrir l'espace de travail à
+   partir d'un fichier » : dossiers résolus.
+2. CMake Tools (palette : preset `qemu-mps2-an386-freertos`, *Configure*, *Build*) :
+   `build/.active/compile_commands.json` de la copie créé par `cmake.copyCompileCommands`
+   (`${workspaceFolder:trunk}/../build/.active/…`), chemins de la copie seulement.
+3. clangd : surveillance de l'extension sur la base de la copie (`${workspaceFolder}` développé),
+   base chargée, navigation.
+4. Débogage QEMU (Cortex-Debug) : ELF de la copie, gdb par `${config:lepton.poste.gdb}`, arrêt dans
+   `main`.
+5. Tâche « lepton : vérifier » : commande `${config:lepton.poste.lepton}` et `-C
+   ${workspaceFolder:trunk}/..` développés, conforme.
+6. Schémas : info-bulles sur `lepton-greffon.json` et `lepton-poste.json` (`json.schemas` relatif
+   au fichier d'espace : **prouvé**, repli `jsonValidation` inutile) et sur le XML mklepton.
+7. Retouche par l'interface (`editor.tabSize`) écrite dans l'espace, puis effacée par `lepton
+   generate` (PA-E8 (7)).
+
+## 7. Décisions du PA-E9 (2026-12-03, utilisateur)
+Propositions recommandées retenues toutes : écarts du §4 acceptés ; publication dans l'ordre
+greffon `lepton-original-tree-project` (b26f4b5 rapatrié de la copie par `fetch`, fusion `--no-ff`
+2d7ed5b, push de `master`), puis lepton-tools (fusion `--no-ff` d'`espace-projet/ep-4` dans `main`
+après le commit de fin de session, push) ; `<ROOTSTOCK>` : `lepton generate` (fichier de poste créé
+dans `project-lepton-basic`, espace réécrit, 8 chaînes absolues, toutes du bloc), `lepton check` 0,
+trunk propre ; lepton réinstallé par pipx depuis `main`, extension 0.5.6 gardée ; `essais/ep-4/`
+supprimé (`supprimer-essai.sh`, rc 0) ; D45 d'ENV levé (`doc/devenv/HORS-PLAN.md` annoté) ; H8 fait.
