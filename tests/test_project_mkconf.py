@@ -296,3 +296,96 @@ def test_d29_seed_new_mkconf_refus(repos, tilde, mkconf, message, capsys):
     assert message in err and "motif" not in err
     assert not root.exists()
     tilde.no_tilde()
+
+
+# --- EP-3 (PA-E6, T4) : XML de référence dans le trunk d'un autre rootstock ---------------------------
+AUTRE_XML = "sys/user/autre/etc/mkconf_autre.xml"
+AUTRE = REF.replace("sys/user/ref/etc/board/", "sys/user/autre/etc/carte/").replace(
+    '<heap size="10000" />', '<heap size="20000" />')
+
+
+def _autre(tmp_path: Path, signature: bool = True, src: bool = True) -> Path:
+    """Rootstock de référence minimal : signature scion, trunk portant un XML et ses `src_file`
+    (forme de `<ROOTSTOCK>/trunk/sys/user/lepton-basic/etc/`, greffon projet de la graine de
+    référence). Rend le trunk."""
+    root = tmp_path / "autre"
+    trunk = root / "trunk"
+    (trunk / "sys/user/autre/etc/carte").mkdir(parents=True)
+    if signature:
+        (root / ".scion.rootstock.signature").write_text("")
+    (trunk / AUTRE_XML).write_text(AUTRE)
+    if src:
+        (trunk / "sys/user/autre/etc/carte/.boot").write_text("/dev/hd/hdc\n")
+        (trunk / "sys/user/autre/etc/carte/.init").write_text("lsh -v &\n")
+    return trunk
+
+
+def _arbre(path: Path) -> dict:
+    return {str(p.relative_to(path)): p.read_bytes() for p in sorted(path.rglob("*")) if p.is_file()}
+
+
+@pytest.mark.parametrize("form", ["absolu", "~"])
+def test_ep3_seed_new_mkconf_autre_rootstock(repos, tilde, form, capsys):
+    """`--mkconf` sous le trunk d'un autre rootstock scion : XML et `src_file` lus dans ce trunk,
+    copiés dans le greffon projet créé, `src_file` réécrits ; l'autre rootstock est inchangé."""
+    autre = _autre(tilde.home)
+    avant = _arbre(autre.parent)
+    xml = str(autre / AUTRE_XML) if form == "absolu" else f"~/autre/trunk/{AUTRE_XML}"
+    root = tilde.home / "new"
+    assert _new(root, repos, xml) == 0, capsys.readouterr().err
+    assert _graine(root)["mklepton_xml"] == PROJECT_XML
+    text = _xml(root)
+    assert '<heap size="20000" />' in text
+    assert 'src_file="sys/user/demo/etc/.boot"' in text and "sys/user/autre" not in text
+    assert (_stem(root) / "sys/user/demo/etc/.boot").read_text() == "/dev/hd/hdc\n"
+    assert (_stem(root) / "sys/user/demo/etc/.init").read_text() == "lsh -v &\n"
+    assert f"copie de {autre / AUTRE_XML}" in capsys.readouterr().out
+    assert _arbre(autre.parent) == avant
+    assert_trunk_clean(root)
+    tilde.no_tilde()
+
+
+def test_ep3_mkconf_import_autre_rootstock(project, tmp_path, capsys):
+    """`seed mkconf import` : même règle que `seed new --mkconf`."""
+    _unmigrate(project)
+    autre = _autre(tmp_path)
+    assert main(["seed", "mkconf", "import", str(autre / AUTRE_XML), "-C", str(project)]) == 0, \
+        capsys.readouterr().err
+    assert _graine(project)["mklepton_xml"] == PROJECT_XML
+    assert '<heap size="20000" />' in _xml(project)
+    assert (_stem(project) / "sys/user/demo/etc/.init").read_text() == "lsh -v &\n"
+    assert_trunk_clean(project)
+
+
+def test_ep3_mkconf_autre_trunk_sans_signature(repos, tilde, capsys):
+    """Répertoire `trunk` sans signature scion au-dessus : refusé comme avant (« hors du trunk »),
+    rien n'est créé."""
+    autre = _autre(tilde.home, signature=False)
+    root = tilde.home / "new"
+    assert _new(root, repos, str(autre / AUTRE_XML)) == 1
+    err = capsys.readouterr().err
+    assert "hors du trunk" in err and "motif" not in err
+    assert not root.exists()
+
+
+def test_ep3_mkconf_autre_rootstock_src_absent(project, tmp_path, capsys):
+    """`src_file` absent du trunk de l'autre rootstock : refusé, chemin nommé ; graine inchangée."""
+    _unmigrate(project)
+    before = _graine_path(project).read_text(encoding="utf-8")
+    autre = _autre(tmp_path, src=False)
+    assert main(["seed", "mkconf", "import", str(autre / AUTRE_XML), "-C", str(project)]) == 1
+    err = capsys.readouterr().err
+    assert "src_file « sys/user/autre/etc/carte/.boot » absent" in err
+    assert _graine_path(project).read_text(encoding="utf-8") == before
+    assert not (_stem(project) / PROJECT_XML).exists()
+
+
+def test_ep3_mkconf_autre_rootstock_par_le_clone(project, tmp_path, capsys):
+    """Le clone d'un autre rootstock (pas son trunk) reste refusé : aucun ancêtre `trunk` signé."""
+    _unmigrate(project)
+    autre = _autre(tmp_path)
+    clone = autre.parent / "depots/x/master/scion" / AUTRE_XML
+    clone.parent.mkdir(parents=True)
+    clone.write_text(AUTRE)
+    assert main(["seed", "mkconf", "import", str(clone), "-C", str(project)]) == 1
+    assert "hors du trunk" in capsys.readouterr().err
