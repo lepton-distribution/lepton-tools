@@ -6,7 +6,8 @@
 # Usage : scripts/bout-en-bout.sh REPERTOIRE
 #   REPERTOIRE reçoit le rootstock jetable (REPERTOIRE/rootstock, absent ou vide) et le journal
 #   REPERTOIRE/bout-en-bout.log. Les greffons sont clonés par scion depuis le rootstock de
-#   référence (URL file://localhost, branche master) : celui-ci est lu seulement, et son état git
+#   référence (URL file://localhost, branche master), le XML de référence est lu dans son trunk
+#   (greffon projet lepton-basic, EP-3) : celui-ci est lu seulement, et son état git
 #   est comparé avant et après.
 # Variables : LEPTON (défaut : lepton), LEPTON_REF_ROOTSTOCK (défaut : ~/lepton), ARM_GCC_BIN
 #   (défaut : chaîne Arm 14.2.Rel1 épinglée).
@@ -22,10 +23,13 @@ lepton=${LEPTON:-lepton}
 ref=${LEPTON_REF_ROOTSTOCK:-$HOME/lepton}
 arm=${ARM_GCC_BIN:-$HOME/opt/arm-gnu-toolchain-14.2.rel1-darwin-x86_64-arm-none-eabi/bin}
 preset=qemu-mps2-an386-freertos
-mkconf=sys/user/tauon-basic/etc/mkconf_tauon_basic_qemu_mps2.xml
+# XML de référence : greffon projet lepton-basic de la graine de référence, lu dans le trunk du
+# rootstock de référence (EP-3, PA-E6)
+mkconf=$ref/trunk/sys/user/lepton-basic/etc/mkconf_tauon_basic_qemu_mps2.xml
 xml_projet=sys/user/bout-en-bout/etc/mkconf_bout-en-bout.xml     # copie de $mkconf dans la graine (O5)
 # Clones du rootstock de référence (convention d'ENV-13 : depots/lepton/<clé>/master)
-depots_ref=(lepton/original/master lepton/family-qemu-mps2/master lepton/bsp-qemu-mps2-an386/master)
+depots_ref=(lepton/original/master lepton/family-qemu-mps2/master lepton/bsp-qemu-mps2-an386/master
+            lepton/project-lepton-basic/master)
 
 export PATH="$arm:$PATH"
 export PYTHONDONTWRITEBYTECODE=1      # smoke_lsh.py est servi par le trunk : aucun __pycache__

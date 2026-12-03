@@ -4,7 +4,7 @@ Outillage de l'environnement de développement Lepton : outil en ligne de comman
 (graine, greffons, configuration, génération des fichiers de l'éditeur), schémas, modèles et
 script d'installation de VSCodium.
 
-État : outil `lepton` 0.2.0 (ENV-8 à ENV-16, EP-1 ; interface : `doc/devenv/rapports/env-8-interface.md`, amendements `doc/espace-projet/EXIGENCES.md`) ;
+État : outil `lepton` 0.2.1 (ENV-8 à ENV-16, EP-1, EP-3 ; interface : `doc/devenv/rapports/env-8-interface.md`, amendements `doc/espace-projet/EXIGENCES.md`) ;
 extension Lepton 0.5.5 (`extension/`). Voir `doc/devenv/`.
 
 Installation : `pipx install <ce dépôt>` (dépendance `jsonschema` installée par pipx ; scion ≥ 0.6.2.0
@@ -17,7 +17,7 @@ Intel et Debian 13 ; Apple Silicon : non validé) :
 `scripts/install-vscodium.sh --lepton-clone <clone du noyau> [--seed-scions <clone seed.scions>]`
 (`--dry-run` affiche sans exécuter ; `--help` pour les options). Rejouable.
 
-Commandes disponibles (0.2.0) : `lepton --version`, `lepton check [FILE...]` (sans argument :
+Commandes disponibles (0.2.1) : `lepton --version`, `lepton check [FILE...]` (sans argument :
 graine, greffons greffés et XML du rootstock), `lepton seed new | status | tree | add | remove |
 replace | lock`, `lepton seed mkconf import`, `lepton seed config add | remove`, `lepton scion new | remove`,
 `lepton file add | remove | mv | owner`, `lepton dir add | remove`, `lepton graft`, `lepton generate`
@@ -29,7 +29,7 @@ sur stderr. Les messages de scion d'un appel réussi y sont relayés, préfixés
 
 ```
 lepton seed new demo -C ~/demo --bsp qemu-mps2-an386 \
-    --mkconf sys/user/tauon-basic/etc/mkconf_tauon_basic_qemu_mps2.xml \
+    --mkconf ~/lepton/trunk/sys/user/lepton-basic/etc/mkconf_tauon_basic_qemu_mps2.xml \
     --origin qemu-mps2=<dépôt de la famille> --origin qemu-mps2-an386=<dépôt du BSP>
 cd ~/demo/trunk
 lepton scion new ma-carte --type bsp --from qemu-mps2-an386   # dépôt depots/lepton/bsp-ma-carte/master
@@ -50,12 +50,16 @@ lecteur CMake du noyau) ; ou désigne un greffon existant par `--origin <projet>
 `CMakeUserPresets.json` (écrit par `lepton generate`) et le XML du projet ; ses modifications se
 commitent dans son dépôt. La graine de référence se reconnaît à l'absence de `lepton-graine.json`.
 
-XML mklepton du projet (CFG-1) : `seed new` copie le XML `--mkconf` (modèle du noyau) et ses
+XML mklepton du projet (CFG-1) : `seed new` copie le XML `--mkconf` (XML de référence) et ses
 fichiers `src_file` (`.boot`, `.init`) dans le greffon projet, sous `scion/sys/user/<projet>/etc/`,
 greffés dans le trunk (`sys/user/<projet>/etc/mkconf_<projet>.xml`) ; il se modifie par le trunk.
 `scion new`, `seed add`, `scion remove`, `seed remove` d'une application y ajoutent ou retirent son
 `<bin>` (bloc `/usr/bin`). XML resté dans un greffon partagé : `lepton seed mkconf import <XML du
-trunk>`, puis `lepton generate`.
+trunk>`, puis `lepton generate`. XML de référence (lepton 0.2.1, EP-3) : relatif au trunk du rootstock,
+ou absolu sous le trunk d'un autre rootstock scion, lu avec ses `src_file` dans ce trunk-là ; ceux des
+cartes portées sont fournis par le greffon projet `lepton-basic` de la graine de référence
+(`lepton-distribution/lepton-original-tree-project`), ex.
+`~/lepton/trunk/sys/user/lepton-basic/etc/mkconf_tauon_basic_<carte>.xml`.
 
 Graine à l'ancien format (lepton 0.1.0 : greffon local `project/` dans le dépôt de la graine) :
 refusée par toute commande. La recréer par `lepton seed new` ; ou, à la main (essayée en EP-1 sur
