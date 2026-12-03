@@ -233,3 +233,9 @@ d'abord » dans le README du greffon et le rapport.
 **Aucun tag, `ver.h` et manifeste noyau inchangés** (recommandé) : changer `__LEPTON_VERSION`
 changerait le binaire (contraire de l'archétype migration) ; aucun tag n'a été posé depuis
 4.10.0.2. Greffon projet `1.0.0` ; graine sans tag.
+
+## 3. Décisions du PA-E6 (2026-12-03, utilisateur)
+
+Propositions recommandées du §2 retenues toutes, sans variante : §2.1 et §2.2 ; §2.3 copie simple,
+public, MPL-2.0, README ; §2.4 (a) lepton 0.2.1 ; §2.5 points 1 à 4, H9 au hors-plan ; §2.6 ;
+§2.7 aucun tag. Consignées dans `STATUS.md` §Décisions (PA-E6).
