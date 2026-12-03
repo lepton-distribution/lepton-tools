@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lepton:schema:poste:1",
+  "title": "Fichier de poste Lepton",
+  "description": "Valeurs propres à la machine de développement, lues par lepton generate et projetées dans le bloc de réglages lepton.poste.* de l'espace VSCodium. Fichier lepton-poste.json du greffon projet (scion/sys/user/<nom>/), ignoré par git, greffé par scion (déclaration scion/.scion/.scion.ignored.grafted) ; créé par détection dans le PATH (lepton seed new, lepton generate, lepton poste init).",
+  "$comment": "EP-4 du chantier espace-projet, PA-E8 du 2026-12-03 (C5 (a), T1 : un fichier par rootstock et par projet). Contenu limité à la chaîne et aux outils hôtes ; sondes : EP-6.",
+  "type": "object",
+  "required": ["version", "outils"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "description": "Référence au présent schéma, pour la validation à la saisie dans l'éditeur.",
+      "type": "string"
+    },
+    "version": {
+      "description": "Version du format du fichier de poste.",
+      "const": 1
+    },
+    "outils": {
+      "description": "Outils de l'hôte : chemin absolu, ou commençant par ~ (développé par lepton). Un outil absent est détecté dans le PATH par lepton generate s'il est nécessaire, puis ajouté au fichier.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "chaine": {"description": "Répertoire bin de la chaîne croisée (arm-none-eabi-gcc, objdump, nm).", "$ref": "#/$defs/chemin"},
+        "gdb": {"description": "gdb de débogage, construit avec Python de préférence (arm-none-eabi-gdb, gdb-multiarch).", "$ref": "#/$defs/chemin"},
+        "cmake": {"description": "cmake.", "$ref": "#/$defs/chemin"},
+        "ctest": {"description": "ctest.", "$ref": "#/$defs/chemin"},
+        "clangd": {"description": "clangd LLVM (pas celui d'Apple).", "$ref": "#/$defs/chemin"},
+        "qemu": {"description": "qemu-system-arm.", "$ref": "#/$defs/chemin"},
+        "openocd": {"description": "openocd.", "$ref": "#/$defs/chemin"},
+        "lepton": {"description": "lepton (tâches « regreffer » et « vérifier »).", "$ref": "#/$defs/chemin"}
+      }
+    }
+  },
+  "$defs": {
+    "chemin": {
+      "type": "string",
+      "pattern": "^(/|~)"
+    }
+  }
+}

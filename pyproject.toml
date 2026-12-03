@@ -29,6 +29,7 @@ packages = ["lepton"]
 "schemas/greffon.schema.json" = "lepton/schemas/greffon.schema.json"
 "schemas/graine.schema.json" = "lepton/schemas/graine.schema.json"
 "schemas/mklepton.xsd" = "lepton/schemas/mklepton.xsd"
+"schemas/poste.schema.json" = "lepton/schemas/poste.schema.json"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

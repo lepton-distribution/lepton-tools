@@ -1,0 +1,7 @@
+{
+  "$schema": "../../poste.schema.json",
+  "version": 1,
+  "outils": {
+    "jlink": "/opt/SEGGER/JLink/JLinkGDBServer"
+  }
+}
