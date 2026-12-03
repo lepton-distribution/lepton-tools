@@ -1,6 +1,7 @@
 // Regroupement d'événements et file d'exécution (F2, F3, F4) : un observateur qui appellerait
 // lepton à chaque événement saturerait scion (fiche ENV-12, pièges connus).
 // Module sans dépendance à l'API de l'éditeur : testé par node:test.
+import * as path from "node:path";
 
 /** Accumule des éléments distincts et les livre ensemble `delay()` ms après le dernier ajout. */
 export class Batcher<T> {
@@ -106,6 +107,24 @@ export function compileCommandsDir(args: unknown): string | undefined {
     }
   }
   return undefined;
+}
+
+/** `${workspaceFolder}` (premier dossier) et `${workspaceFolder:<nom>}` développés dans `value`, chemin
+ *  normalisé (EP-4 : l'espace cite `${workspaceFolder}/../build/.active`) ; dossier inconnu ou autre
+ *  variable : undefined. */
+export function expandFolders(value: string, folders: readonly { name: string; fsPath: string }[]): string | undefined {
+  let unknown = false;
+  const out = value.replace(/\$\{([^}]*)\}/g, (_m, v: string) => {
+    const f = v === "workspaceFolder" ? folders[0]
+      : v.startsWith("workspaceFolder:") ? folders.find((x) => x.name === v.slice("workspaceFolder:".length))
+        : undefined;
+    if (!f) {
+      unknown = true;
+      return "";
+    }
+    return f.fsPath;
+  });
+  return unknown ? undefined : path.normalize(out);
 }
 
 /** Répertoires de construction (`directory`) d'une base compile_commands.json, sans doublon. */

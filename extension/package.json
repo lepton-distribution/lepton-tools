@@ -2,7 +2,7 @@
   "name": "lepton",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "0.5.5",
+  "version": "0.5.6",
   "publisher": "lepton-distribution",
   "repository": {
     "type": "git",
@@ -71,6 +71,46 @@
           "type": "boolean",
           "default": true,
           "markdownDescription": "%config.debug.trunkPaths%"
+        },
+        "lepton.poste.chaine": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.poste.chaine%"
+        },
+        "lepton.poste.gdb": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.poste.gdb%"
+        },
+        "lepton.poste.cmake": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.poste.cmake%"
+        },
+        "lepton.poste.ctest": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.poste.ctest%"
+        },
+        "lepton.poste.clangd": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.poste.clangd%"
+        },
+        "lepton.poste.qemu": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.poste.qemu%"
+        },
+        "lepton.poste.openocd": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.poste.openocd%"
+        },
+        "lepton.poste.lepton": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.poste.lepton%"
         }
       }
     },

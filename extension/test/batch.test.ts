@@ -2,7 +2,7 @@
 import * as assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  Batcher, SerialQueue, compileCommandsDir, databaseDirectories, deletedClones, isUnder, splitRoots,
+  Batcher, SerialQueue, compileCommandsDir, databaseDirectories, deletedClones, expandFolders, isUnder, splitRoots,
 } from "../src/batch";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -55,6 +55,19 @@ test("--compile-commands-dir lu dans clangd.arguments", () => {
   assert.equal(compileCommandsDir(["--compile-commands-dir="]), undefined);
   assert.equal(compileCommandsDir(undefined), undefined);
   assert.equal(compileCommandsDir("--compile-commands-dir=/x"), undefined);
+});
+
+// EP-4 (PA-E8) : l'espace cite build/.active par ${workspaceFolder} (premier dossier, trunk), que
+// clangd développe lui-même ; l'extension le développe aussi pour surveiller la base.
+test("${workspaceFolder} et ${workspaceFolder:nom} développés, chemin normalisé", () => {
+  const folders = [{ name: "trunk", fsPath: "/r/trunk" }, { name: "git · noyau", fsPath: "/r/depots/k" }];
+  assert.equal(expandFolders("${workspaceFolder}/../build/.active", folders), "/r/build/.active");
+  assert.equal(expandFolders("${workspaceFolder:trunk}/../build/.active", folders), "/r/build/.active");
+  assert.equal(expandFolders("${workspaceFolder:git · noyau}/x", folders), "/r/depots/k/x");
+  assert.equal(expandFolders("/abs/build/.active", folders), "/abs/build/.active");
+  assert.equal(expandFolders("${workspaceFolder:absent}/x", folders), undefined);
+  assert.equal(expandFolders("${workspaceFolder}/x", []), undefined);
+  assert.equal(expandFolders("${config:a.b}/x", folders), undefined);
 });
 
 test("répertoires de construction d'une base compile_commands.json", () => {
