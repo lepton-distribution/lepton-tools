@@ -239,3 +239,42 @@ changerait le binaire (contraire de l'archétype migration) ; aucun tag n'a ét�
 Propositions recommandées du §2 retenues toutes, sans variante : §2.1 et §2.2 ; §2.3 copie simple,
 public, MPL-2.0, README ; §2.4 (a) lepton 0.2.1 ; §2.5 points 1 à 4, H9 au hors-plan ; §2.6 ;
 §2.7 aucun tag. Consignées dans `STATUS.md` §Décisions (PA-E6).
+
+## 4. Implémentation (copie d'essai et lepton-tools)
+
+Commits d'essai, branche `espace-projet/ep-3` de chaque clone de la copie (depuis `master`, ou
+`original-tree` pour la graine) ; aucun clone de `<ROOTSTOCK>` touché.
+
+| Dépôt | Commits |
+| --- | --- |
+| greffon (`essais/ep-3-greffon`, `master`) | 8a43669 15 fichiers copiés tels quels (mécanique ; `cmp` à la source : 0 écart) ; 844f3b3 `src_file` réécrits par `ep-3-lepton-basic/reecrire-src-file.py` (10 lignes, aucune autre) ; 4e48148 manifeste (validé par le schéma de lepton : 0 anomalie), `README.md`, `LICENSE` (texte du noyau) |
+| graine `original-tree` | 4300852 ligne `project-lepton-basic` dans `.scion.sources.list` (URL GitHub définitive) et `.scion.ramifications` |
+| 5 BSP | 690a2e2 (an386), 83d305f (an500), b2b43f9 (f429zi), a204355 (f439zi), b022a49 (f746g) : `LEPTON_NET_TEST_FTP_REFERENCE` → `sys/user/lepton-basic/etc/<carte>/.boot` |
+| noyau | 71e5ade `git rm` des 15 fichiers (mécanique) ; c9c3bb1 8 `LEPTON_MKCONF` ; 86c9f9a `host.mklepton_format` sur le jeu Olimex ; daa533d référence des empreintes régénérée (7 lignes `kernel_mkconf.h`) ; 37c600f docstrings et `BUILDING.md` |
+
+Identité des commits : greffon et noyau, identité locale du clone noyau (`lepton`, adresse
+`noreply` de GitHub) ; graine et BSP, identité globale (`lepton.phlb`), comme leurs commits
+précédents.
+
+Le clone du greffon dans la copie est un `git clone` du dépôt local, `origin` réglé sur l'URL
+GitHub définitive ; `scion seed-clone --seed …` ne reclone pas (`.git` présent), puis `scion graft`.
+État intermédiaire de publication essayé (graine à jour, noyau complet) : 3905 liens (3889 + 16),
+`tauon-basic` et `lepton-basic` côte à côte, 0 lien cassé, `lepton check` code 0. État final :
+**3890 liens** (3905 − 15), 0 lien cassé, 0 fichier régulier ; `git ls-files
+scion/sys/user/tauon-basic | wc -l` → **36** ; `lepton check` code 0 (20 fichiers conformes) ;
+`seed status` : `lepton-basic`, rôle `projet` ; `generate` (régime de référence) : aucun
+`CMakeUserPresets.json` écrit (T8) ; espace : seuls écarts, dossier « git · lepton-basic » et les 7
+chemins de XML `lepton-basic`.
+
+Incident : `python3 -m py_compile` (contrôle des docstrings) a créé `scion/tests/__pycache__` dans
+le clone noyau de la copie ; ignoré par git (jamais greffé), supprimé par
+`scripts/supprimer-essai.sh` (rc 0).
+
+lepton-tools (`espace-projet/ep-3`) : 067dcc7 lepton 0.2.1 (`reference_trunk`,
+`lepton/rootstock.py` ; `import_mkconf` et `seed new`, `lepton/seed.py` ; aide de `cli.py`) et 6
+tests `test_ep3_*` (`tests/test_project_mkconf.py`) : **4 en échec sur 0.2.0** (XML d'un autre
+rootstock, par `seed new` absolu et `~`, par `mkconf import`, `src_file` absent), 2 refus déjà
+verts (trunk sans signature, clone d'un autre rootstock) ; `test_project_mkconf.py` : 30 verts.
+c3da373 `bout-en-bout.sh` (`--mkconf $ref/trunk/sys/user/lepton-basic/…`, clone du greffon dans
+l'état comparé) et `README.md`. `EXIGENCES.md` : section EP-3. `test_milestone2.py`,
+`schemas/exemples/` : inchangés (PA-E6).

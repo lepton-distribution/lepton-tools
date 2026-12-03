@@ -23,3 +23,14 @@ Rapport : `rapports/ep-1-type-projet.md`. Décision : PA-E2 (`STATUS.md` §Déci
 | T8 (régime de référence avec greffon projet) | — | `generate` n'écrit aucun `CMakeUserPresets.json` ; refus de PA-23 inchangés (dont `seed mkconf import`) ; `seed status` : rôle « projet » |
 | Ancien format | — | graine dont le dépôt contient `project/` : refusée par toute commande qui découvre le rootstock, code 1, « graine à l'ancien format » ; procédure manuelle au `README.md` |
 | INS-6 (`lepton --version`) | 0.1.0 | 0.2.0 |
+
+## EP-3 — Greffon `lepton-original-tree-project` (lepton 0.2.1)
+
+Rapport : `rapports/ep-3-lepton-basic.md`. Décision : PA-E6 (`STATUS.md` §Décisions).
+
+| Réf. amendée | Avant | Après |
+| --- | --- | --- |
+| GRA-1, interface §3.2 (`seed new --mkconf`), D29 de PA-123 d'ENV-68 | relatif au trunk, ou absolu sous le trunk du rootstock créé (ramené au trunk) ; ailleurs : refus « hors du trunk » | en plus : absolu (ou `~/…`) sous le `trunk/` d'un **autre rootstock scion** (ancêtre `trunk` dont le parent porte `.scion.rootstock.signature`, chemin non résolu) : XML et `src_file` lus dans ce trunk, copiés dans le greffon projet comme avant ; manifeste de graine contrôlé avec `sys/user/<nom>/etc/mkconf_<nom>.xml` ; ailleurs (dont un clone) : refus « hors du trunk … et du trunk de tout autre rootstock » |
+| CFG-1, O5, interface §11 et §15 (`seed mkconf import PATH`) | relatif au trunk, ou absolu sous le trunk ; sinon refus | même règle que `seed new --mkconf` ; message « copie de <chemin absolu> » quand le XML vient d'un autre rootstock |
+| XML de référence des cartes portées | `sys/user/tauon-basic/etc/mkconf_tauon_basic_<carte>.xml` du noyau | `sys/user/lepton-basic/etc/mkconf_tauon_basic_<carte>.xml`, greffon projet `lepton-basic` de la graine de référence (`lepton-distribution/lepton-original-tree-project`, clé `project-lepton-basic`) ; presets du noyau en conséquence |
+| INS-6 (`lepton --version`) | 0.2.0 | 0.2.1 |
