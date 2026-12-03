@@ -20,7 +20,7 @@ from lepton.checks import removal_unprovided
 from lepton.errors import EXIT_OK, EXIT_TOOL, EXIT_USER, LeptonError
 from lepton.rootstock import (KERNEL_KEY, KEY_PREFIX, SHELF, SOURCES_LIST, STEM_DIR, GraftedEntry, Manifest,
                               Rootstock, TrunkReport, expand_user, find_manifest, is_system_file, project_key,
-                              read_sources, scion_key)
+                              read_sources, reference_trunk, scion_key)
 from lepton.scion_runner import git, run, scion
 from lepton.templates import c_identifier, render_text, render_tree, templates_dir
 from lepton.validation import SEED_MANIFEST, validate_data, validate_xml
@@ -262,23 +262,29 @@ def import_mkconf(rs: Rootstock, entry: GraftedEntry, project: str, reference: s
     """O5 : copie du XML de référence `reference` (relatif au trunk) et de ses `<file src_file>` dans
     le greffon projet, `src_file` réécrits ; greffe ; rend le chemin du XML du projet (trunk).
     Chemin absolu admis sous le trunk (désigné dans l'explorateur, F7 d'ENV-12), ramené au trunk ;
-    `~` développé d'abord (D29, PA-123 d'ENV-68), puis même règle."""
+    `~` développé d'abord (D29, PA-123 d'ENV-68), puis même règle. Absolu sous le trunk d'un autre
+    rootstock scion (EP-3, PA-E6) : XML et `src_file` lus dans ce trunk-là."""
     reference = str(expand_user(reference, "XML"))
+    src_trunk = rs.trunk                            # trunk où se lisent le XML et ses src_file
     if Path(reference).is_absolute():
         try:
             reference = str(Path(reference).relative_to(rs.trunk))
         except ValueError:
-            raise LeptonError(f"XML « {reference} » hors du trunk {rs.trunk}",
-                              "désigner le XML par le trunk (lien greffé), pas par le clone") from None
-    ref = rs.trunk / reference
+            other = reference_trunk(Path(reference))
+            if other is None:
+                raise LeptonError(f"XML « {reference} » hors du trunk {rs.trunk} et du trunk de tout autre "
+                                  "rootstock", "désigner le XML par le trunk (lien greffé), pas par le clone") from None
+            src_trunk, reference = other, str(Path(os.path.normpath(reference)).relative_to(other))
+    ref = src_trunk / reference
+    shown = reference if src_trunk == rs.trunk else str(ref)
     if not ref.is_file():
-        raise LeptonError(f"XML « {reference} » absent du trunk greffé",
+        raise LeptonError(f"XML « {shown} » absent du trunk greffé" + ("" if src_trunk == rs.trunk else f" {src_trunk}"),
                           "donner le chemin, relatif au trunk, d'un XML mklepton fourni par un greffon")
     text = mkconf.read(ref)
     target_rel = mkconf.project_xml(project)
     copies = mkconf.project_copies(text, project)
     stem = project_stem(rs, entry)
-    plan = [(ref, target_rel)] + [(rs.trunk / src, dest) for src, dest in copies.items()]
+    plan = [(ref, target_rel)] + [(src_trunk / src, dest) for src, dest in copies.items()]
     for source, dest in plan:
         if (stem / dest).exists():
             raise LeptonError(f"{stem / dest} existe déjà : XML du projet déjà présent dans le greffon projet",
@@ -287,7 +293,7 @@ def import_mkconf(rs: Rootstock, entry: GraftedEntry, project: str, reference: s
             raise LeptonError(f"{rs.trunk / dest} fourni par un autre greffon : conflit avec le XML du projet",
                               f"nom de projet distinct des répertoires de sys/user/ ({mkconf.project_etc(project)})")
         if not source.is_file():
-            raise LeptonError(f"XML « {reference} » : src_file « {source.relative_to(rs.trunk)} » absent du trunk",
+            raise LeptonError(f"XML « {shown} » : src_file « {source.relative_to(src_trunk)} » absent du trunk",
                               "corriger le XML de référence")
     for source, dest in plan[1:]:
         (stem / dest).parent.mkdir(parents=True, exist_ok=True)
@@ -297,7 +303,7 @@ def import_mkconf(rs: Rootstock, entry: GraftedEntry, project: str, reference: s
     (stem / target_rel).write_text(mkconf.rewrite_src_files(text, copies), encoding="utf-8")
     _validate_project_xml(stem / target_rel, target_rel)
     graft_project(rs, entry)
-    _info(f"XML du projet : {target_rel} (copie de {reference}"
+    _info(f"XML du projet : {target_rel} (copie de {shown}"
           + (f", avec {', '.join(Path(d).name for d in copies.values())}" if copies else "") + ")")
     return target_rel
 
@@ -346,8 +352,9 @@ def seed_mkconf_import(args) -> int:
 # --------------------------------------------------------------------------
 def _new_mkconf(text: str, rootstock: str | None) -> str:
     """`seed new --mkconf` (D29, PA-123 d'ENV-68) : `~` développé ; un absolu sous le trunk du
-    rootstock à créer (`-C`) est ramené à ce trunk, avant le contrôle du schéma ; hors de ce trunk,
-    refus. Un relatif est rendu tel quel (relatif au trunk)."""
+    rootstock à créer (`-C`) est ramené à ce trunk, avant le contrôle du schéma ; un absolu sous le
+    trunk d'un autre rootstock scion est rendu absolu (EP-3, PA-E6 : XML de référence lu dans ce
+    trunk) ; ailleurs, refus. Un relatif est rendu tel quel (relatif au trunk)."""
     path = expand_user(text, "--mkconf")
     if not path.is_absolute():
         return text
@@ -358,7 +365,10 @@ def _new_mkconf(text: str, rootstock: str | None) -> str:
             return path.relative_to(trunk).as_posix()
         except ValueError:
             pass
-    raise LeptonError(f"--mkconf « {text} » hors du trunk {root.resolve() / 'trunk'} du rootstock à créer",
+    if reference_trunk(path) is not None:
+        return str(path)
+    raise LeptonError(f"--mkconf « {text} » hors du trunk {root.resolve() / 'trunk'} du rootstock à créer "
+                      "et du trunk de tout autre rootstock",
                       "chemin relatif au trunk attendu (XML fourni par un greffon, ex. "
                       "sys/user/<application>/etc/mkconf_<…>.xml)")
 
@@ -397,7 +407,8 @@ def seed_new(args) -> int:
                           "retirer l'une des deux options")
     if args.mkconf:
         args.mkconf = _new_mkconf(args.mkconf, args.rootstock)
-    xml_rel = args.mkconf or mkconf.project_xml(name)
+    # XML de référence pris dans un autre rootstock (absolu) : le manifeste citera la copie du projet
+    xml_rel = (mkconf.project_xml(name) if not args.mkconf or Path(args.mkconf).is_absolute() else args.mkconf)
     # Manifeste de graine contrôlé avant toute action (nom, XML mklepton, backend)
     probe = validate_data(json.loads(render_text(
         (templates_dir() / "seed" / GRAINE_REL).read_text(encoding="utf-8"),
@@ -471,7 +482,7 @@ def seed_new(args) -> int:
                               f"({', '.join(k.data.get('backends', []))})", "--backend embos|freertos")
         entry = rs.project_entry(name)
         if args.mkconf:
-            if not (rs.trunk / args.mkconf).exists():
+            if not (rs.trunk / args.mkconf).exists():           # absolu : chemin dans l'autre trunk
                 raise LeptonError(f"--mkconf « {args.mkconf} » absent du trunk greffé",
                                   "donner le chemin, relatif au trunk, d'un XML mklepton fourni par un greffon")
             # 6. XML du projet (O5) : copie du XML de référence dans le greffon projet

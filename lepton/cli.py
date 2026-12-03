@@ -125,7 +125,8 @@ def _add_seed_parser(sub, common) -> None:
     p.add_argument("name", metavar="NAME", help="nom du projet")
     p.add_argument("--bsp", required=True, metavar="BSP", help="greffon BSP de la carte")
     p.add_argument("--mkconf", metavar="PATH",
-                   help="XML mklepton de référence, chemin relatif au trunk (ou absolu sous le trunk de -C), "
+                   help="XML mklepton de référence, chemin relatif au trunk (ou absolu sous le trunk de -C, ou sous "
+                        "le trunk d'un autre rootstock), "
                         "copié dans le greffon projet (O5) ; requis sauf greffon projet désigné qui fournit "
                         "sys/user/NAME/etc/mkconf_NAME.xml")
     p.add_argument("--backend", default="embos", choices=["embos", "freertos"], help="backend (défaut : embos)")
@@ -181,7 +182,8 @@ def _add_seed_parser(sub, common) -> None:
     mk_sub = mk_p.add_subparsers(dest="mkconf_command", metavar="ACTION", parser_class=_Parser, required=True)
     p = mk_sub.add_parser("import", parents=[common],
                           help="copie un XML du trunk (et ses src_file) dans la graine, applications déclarées")
-    p.add_argument("path", metavar="PATH", help="XML mklepton de référence, chemin relatif au trunk (ou absolu sous le trunk)")
+    p.add_argument("path", metavar="PATH", help="XML mklepton de référence, chemin relatif au trunk (ou absolu sous le "
+                                                  "trunk, ou sous le trunk d'un autre rootstock)")
     p.set_defaults(func=seed.seed_mkconf_import)
 
     cfg_p = seed_sub.add_parser("config", parents=[common], help="configurations de la graine (CFG-6)")

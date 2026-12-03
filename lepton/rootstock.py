@@ -55,6 +55,17 @@ def expand_user(text: str | Path, what: str) -> Path:
                           "introuvable", "vérifier le nom qui suit « ~ », ou donner un chemin absolu") from None
 
 
+def reference_trunk(path: Path) -> Path | None:
+    """Trunk d'un rootstock scion qui contient `path` (absolu, ni résolu ni suivi) : le plus proche
+    ancêtre nommé `trunk` dont le parent porte la signature scion, sinon None. Source d'un XML de
+    référence pris dans un autre rootstock (EP-3, PA-E6, T4), ex. le greffon projet `lepton-basic`
+    de la graine de référence. Un chemin par le clone (`depots/…`) n'a pas d'ancêtre `trunk`."""
+    for parent in Path(os.path.normpath(path)).parents:
+        if parent.name == "trunk" and (parent.parent / SIGNATURE).is_file():
+            return parent
+    return None
+
+
 def scion_key(kind: str, name: str) -> str:
     """Clé scion d'un greffon créé par lepton : un préfixe par greffon, donc un clone distinct."""
     return f"{SHELF}@{KEY_PREFIX[kind]}-{name}"
