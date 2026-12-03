@@ -10,7 +10,8 @@ regreffé ; PA-E6 et PA-E7 clos.
 
 EP-4 (`etapes/EP-4-generate-portable-poste.md`), dans une nouvelle session, par la skill
 `espace-projet-session` (EP-7 possible à la place : ORCHESTRATION §6). Vérifier d'abord que `main` =
-`origin/main` dans lepton-tools, que le clone noyau est sur `master` aaf650f = `origin/master` et que
+`origin/main` dans lepton-tools (sinon : seul le commit de passation d'EP-3 qui suit be243ae, à
+pousser sur accord), que le clone noyau est sur `master` aaf650f = `origin/master` et que
 `<ROOTSTOCK>` porte `depots/lepton/project-lepton-basic/master` (4e48148). Au PA-E8, rappeler le risque
 de la décision « EP-2 (C5) », relever `SCION_MIN_VERSION` à (0, 6, 4, 0) si lepton écrit la
 déclaration (PA-E4 (8)), et présenter T11 avec le greffon `lepton-basic` désormais greffé en régime
@@ -183,3 +184,6 @@ C1 à C10 (utilisateur, 2026-11-25) : `CADRAGE.md` §5, non recopiées.
   `generate` ; essais supprimés (`supprimer-essai.sh`, rc 0). Erreurs de la session : preuve à date
   figée rejouée deux fois (presets non découpés sous zsh, `build/host` absent) ; `__pycache__` créé
   dans la copie par `py_compile`, supprimé.
+- 2026-12-03 — EP-3, clôture : `espace-projet/ep-3` fusionnée dans `main` (be243ae), poussée ; lepton
+  0.2.1 réinstallé par pipx ; tous les dépôts touchés égaux à leur distant ; passation mise à jour
+  (commit local sur `main`, non poussé).

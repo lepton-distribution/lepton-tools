@@ -8,7 +8,7 @@ presets identiques à l'octet ; `<ROOTSTOCK>` regreffé ; PA-E6 et PA-E7 clos.
 ## État exact des dépôts
 | Dépôt | Branche | Dernier commit (hash court + titre) | Propre ? |
 | --- | --- | --- | --- |
-| lepton-tools | `espace-projet/ep-3` (depuis `main` 8c725c1) | commit de fin de session « espace-projet(ep-3): état et passation » | oui ; à fusionner `--no-ff` dans `main` et pousser (PA-P accordé au PA-E7) |
+| lepton-tools | `main` | be243ae Fusion de espace-projet/ep-3 (= `origin/main`), puis ce commit de passation, local, non poussé | oui |
 | clone noyau `depots/lepton/original/master` | `master` | aaf650f Fusion de espace-projet/ep-3 (EP-3 : 15 fichiers … repris par le greffon projet lepton-basic …) | oui ; poussé |
 | graine `original-tree` | `original-tree` | 057c0e5 Fusion de espace-projet/ep-3 (greffon projet lepton-original-tree-project, clé project-lepton-basic) | oui ; poussée |
 | BSP an386, an500, f429zi, f439zi, f746g | `master` | 8d751c7, c5f067a, 3110154, 2ba6c2c, a5985dd (fusions `LEPTON_NET_TEST_FTP_REFERENCE`) | oui ; poussés |
@@ -39,10 +39,9 @@ Les clones de `<ROOTSTOCK>` gardent une branche locale `espace-projet/ep-3` (rap
   `seed-clone`, `graft` (3890 liens, trunk identique à celui de la copie), `check` 0, `generate`.
 
 ## Reste à faire dans l'étape
-- [ ] Après le commit de fin de session : fusion `--no-ff` d'`espace-projet/ep-3` dans `main` de
-      lepton-tools, push de `main`, puis `pipx install --force <LEPTON_TOOLS>` (lepton 0.2.1)
-      — accordés au PA-E7, faits dans cette session après ce commit (voir le journal de `STATUS.md`
-      si une session suivante doit le vérifier).
+- [x] Fusion `--no-ff` d'`espace-projet/ep-3` dans `main` de lepton-tools (be243ae), push de `main`,
+      `pipx install --force <LEPTON_TOOLS>` (lepton 0.2.1, modules identiques au dépôt) — faits après
+      0966f0b, sur l'accord du PA-E7. Rien d'autre.
 
 ## Décisions
 | Décision | Auteur (utilisateur / proposition non validée) | Consignée dans STATUS ? |
