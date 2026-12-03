@@ -50,6 +50,22 @@ lecteur CMake du noyau) ; ou désigne un greffon existant par `--origin <projet>
 `CMakeUserPresets.json` (écrit par `lepton generate`) et le XML du projet ; ses modifications se
 commitent dans son dépôt. La graine de référence se reconnaît à l'absence de `lepton-graine.json`.
 
+Espace portable et fichier de poste (lepton 0.3.0, EP-4) : l'espace `<rootstock>/<projet>.code-workspace`
+ne contient plus de chemin absolu du rootstock (`${workspaceFolder:trunk}`, `${workspaceFolder}` pour
+clangd et les XML) ; il reste valable dans une copie du rootstock, sans régénération. Les outils de la
+machine sont le seul contenu propre au poste : bloc de réglages `lepton.poste.<outil>` (`chaine`,
+`gdb`, `cmake`, `ctest`, `clangd`, `qemu`, `openocd`, `lepton`), cité ailleurs par
+`${config:lepton.poste.<outil>}`, écrit par `lepton generate` depuis le fichier de poste
+`lepton-poste.json` du greffon projet (`scion/sys/user/<projet>/`, greffé dans le trunk), ignoré par git
+(`.gitignore` du greffon) et greffé par scion ≥ 0.6.4.0 (`scion/.scion/.scion.ignored.grafted`). Le
+premier `lepton generate` le crée par détection dans le PATH ; un outil nécessaire absent y est
+ajouté ; changer de chaîne = éditer le fichier puis `lepton generate` (aucun fichier versionné ne
+change) ; `lepton poste init --force [--clangd PATH]` le re-détecte. Un fichier par rootstock : une
+copie sur une autre machine se règle par `lepton poste init --force`. Sans greffon projet greffé
+(graine de référence ancienne), les outils sont détectés dans le PATH à chaque génération. Schémas
+copiés dans `<rootstock>/.lepton/schemas/` (non versionné). Le contenu de l'espace est réécrit à chaque
+génération : régler un outil dans le fichier de poste, pas par l'interface.
+
 XML mklepton du projet (CFG-1) : `seed new` copie le XML `--mkconf` (XML de référence) et ses
 fichiers `src_file` (`.boot`, `.init`) dans le greffon projet, sous `scion/sys/user/<projet>/etc/`,
 greffés dans le trunk (`sys/user/<projet>/etc/mkconf_<projet>.xml`) ; il se modifie par le trunk.
@@ -85,8 +101,8 @@ débogueur, le source s'affiche sous le chemin du clone (écart accepté en PA-1
 `doc/devenv/rapports/env-9-validation.md`.
 
 L'espace généré associe `lepton-greffon.json`, `lepton-graine.json` et les XML `mkconf_*.xml` (et
-celui de la graine) aux schémas installés avec lepton : fautes signalées à la saisie (CFG-7) ;
-relancer `lepton generate` après une réinstallation de lepton. Le sélecteur de preset est affiché
+celui de la graine), et `lepton-poste.json`, aux schémas copiés dans `<rootstock>/.lepton/schemas/` :
+fautes signalées à la saisie (CFG-7) ; une réinstallation de lepton ne rend pas l'espace faux. Le sélecteur de preset est affiché
 dans la barre d'état. La tâche « lepton : vérifier » lance `lepton check` et inscrit ses anomalies en
 erreur dans le panneau *Problems* (manifestes désignés par le trunk). clangd lit `build/.active/compile_commands.json`, que `lepton generate`
 amorce depuis le premier preset déjà configuré : configurer un preset (tâche « lepton :
