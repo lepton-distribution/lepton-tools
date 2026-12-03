@@ -1,0 +1,8 @@
+-- liste greffée
+own proj mauvais depots/own/proj/mauvais <B>/m01/seed/scion/.scion
+-- trunk : 5 entrée(s)
+trunk/.gitignore -> ../depots/own/proj/mauvais/scion/.gitignore
+trunk/a.txt -> ../depots/own/proj/mauvais/scion/a.txt
+trunk/libre.txt -> ../depots/own/proj/mauvais/scion/libre.txt
+trunk/sub/
+trunk/sub/b.txt -> ../../depots/own/proj/mauvais/scion/sub/b.txt

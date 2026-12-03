@@ -1,0 +1,19 @@
+cas	libellé	code	liens	dernière ligne de stderr
+s01	seed-add proj master + autre master	0	0	—
+s02	graft : ignorés posés dans les deux clones	0	5	greffe : 5 feuilles liées dans <B>/s01/rootstock/trunk
+s03	graft --scion own@proj après création d'un ignoré et d'un non ignoré	0	6	greffe partielle : 5 feuilles liées dans <B>/s01/rootstock/trunk
+s04	graft-remove --purge own@proj (ignorés présents)	0	1	clone <B>/s01/rootstock/depots/own/proj/master supprimé
+d01	seed-add proj decl + autre master	0	0	—
+d02	graft : déclaration de proj (7 lignes), ignorés posés	0	8	greffe : 8 feuilles liées dans <B>/d01/rootstock/trunk
+d03	graft --scion own@proj après création d'un ignoré déclaré	0	9	greffe partielle : 8 feuilles liées dans <B>/d01/rootstock/trunk
+d04	graft (regreffe complète)	0	9	greffe : 9 feuilles liées dans <B>/d01/rootstock/trunk
+d05	ungraft	0	0	—
+d06	graft après ungraft	0	9	greffe : 9 feuilles liées dans <B>/d01/rootstock/trunk
+d07	graft-remove --purge own@proj (ignorés déclarés présents)	1	9	erreur : <B>/d01/rootstock/depots/own/proj/decl contient des fichiers ignorés déclarés (scion/cfg/poste.json, scion/poste.json, scion/x.local.json, scion/y.local.json), qui n'existent nulle part aille
+d08	graft-remove own@autre	0	8	scion own/autre retiré : 1 feuilles
+c01	seed-add proj decl + autre decl	0	0	—
+c02	graft : poste.json déclaré et présent dans deux greffons	1	0	trunk rétabli dans son état antérieur (0 lien(s)), .scion.grafted.list comprise
+m01	seed-add proj mauvais	0	0	—
+m02	graft : déclaration aux lignes refusées	1	0	trunk rétabli dans son état antérieur (0 lien(s)), .scion.grafted.list comprise
+n01	seed-add, source locale hors git	0	0	—
+n02	graft : poste.json ignoré et déclaré, source hors git	0	3	greffe : 3 feuilles liées dans <B>/n01/rootstock/trunk
