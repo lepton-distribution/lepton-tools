@@ -16,5 +16,7 @@ __version__ = "0.2.0"   # EP-1 : greffon de type projet, project/ refusé (PA-E2
 # ENV-65 : clone existant repris seulement à sa version, première ligne de git dans les messages
 # (0.6.3.3, D25, D22), sans effet sur lepton : minimum inchangé (PA-117) ;
 # ENV-70 : graine clonée contrôlée par seed-update et graft-update, cause de l'échec de git après
-# un avertissement (0.6.3.4, D33, D35), sans effet sur lepton : minimum inchangé (PA-127)
+# un avertissement (0.6.3.4, D33, D35), sans effet sur lepton : minimum inchangé (PA-127) ;
+# EP-2 : fichiers ignorés greffés sur déclaration du scion (`.scion.ignored.grafted`, 0.6.4.0),
+# pas encore employés par lepton : minimum inchangé, relevé en EP-4 (PA-E4)
 SCION_MIN_VERSION = (0, 6, 2, 0)

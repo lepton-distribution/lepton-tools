@@ -1,0 +1,19 @@
+cas	libellé	code	liens	dernière ligne de stderr
+s01	seed-add proj master + autre master	0	0	—
+s02	graft : ignorés posés dans les deux clones	0	5	greffe : 5 feuilles liées dans <B>/s01/rootstock/trunk
+s03	graft --scion own@proj après création d'un ignoré et d'un non ignoré	0	6	greffe partielle : 5 feuilles liées dans <B>/s01/rootstock/trunk
+s04	graft-remove --purge own@proj (ignorés présents)	0	1	clone <B>/s01/rootstock/depots/own/proj/master supprimé
+d01	seed-add proj decl + autre master	0	0	—
+d02	graft : déclaration de proj (7 lignes), ignorés posés	0	5	greffe : 5 feuilles liées dans <B>/d01/rootstock/trunk
+d03	graft --scion own@proj après création d'un ignoré déclaré	0	5	greffe partielle : 4 feuilles liées dans <B>/d01/rootstock/trunk
+d04	graft (regreffe complète)	0	5	greffe : 5 feuilles liées dans <B>/d01/rootstock/trunk
+d05	ungraft	0	0	—
+d06	graft après ungraft	0	5	greffe : 5 feuilles liées dans <B>/d01/rootstock/trunk
+d07	graft-remove --purge own@proj (ignorés déclarés présents)	0	1	clone <B>/d01/rootstock/depots/own/proj/decl supprimé
+d08	graft-remove own@autre	0	0	scion own/autre retiré : 1 feuilles
+c01	seed-add proj decl + autre decl	0	0	—
+c02	graft : poste.json déclaré et présent dans deux greffons	0	5	greffe : 5 feuilles liées dans <B>/c01/rootstock/trunk
+m01	seed-add proj mauvais	0	0	—
+m02	graft : déclaration aux lignes refusées	0	4	greffe : 4 feuilles liées dans <B>/m01/rootstock/trunk
+n01	seed-add, source locale hors git	0	0	—
+n02	graft : poste.json ignoré et déclaré, source hors git	0	2	greffe : 2 feuilles liées dans <B>/n01/rootstock/trunk

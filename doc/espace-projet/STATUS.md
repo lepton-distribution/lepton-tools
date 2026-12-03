@@ -1,15 +1,18 @@
 # État du chantier « espace-projet »
 
 Source unique de l'état. Mis à jour en fin de chaque session (ORCHESTRATION §3).
-Dernière mise à jour : 2026-11-27 — EP-1 terminée : greffon de type `projet` (lepton 0.2.0,
-extension 0.5.5), PA-E2 et PA-E3 clos ; `espace-projet/ep-1` fusionnée dans `main`, poussée.
+Dernière mise à jour : 2026-12-03 — EP-2 terminée : scion 0.6.4.0 (fichiers ignorés greffés sur
+déclaration du greffon, `.scion.ignored.grafted`), PA-E4 et PA-E5 clos ; seed.scions et clone noyau
+publiés ; `espace-projet/ep-2` de lepton-tools fusionnée dans `main`, poussée.
 
 ## Prochaine action
 
-EP-2 (`etapes/EP-2-scion-ignores-greffables.md`), dans une nouvelle session, par la skill
-`espace-projet-session` (EP-3 ou EP-7 possibles à la place : prérequis terminés, ORCHESTRATION §6).
-Vérifier d'abord que `main` = `origin/main` (fusion d'`espace-projet/ep-1` et push accordés le
-2026-11-27) ; la branche de l'étape part de `main`.
+EP-3 (`etapes/EP-3-greffon-lepton-basic.md`), dans une nouvelle session, par la skill
+`espace-projet-session` (EP-7 possible à la place : ORCHESTRATION §6). Vérifier d'abord que
+`main` = `origin/main` dans lepton-tools, et que le clone noyau est sur `master` 8195cfd =
+`origin/master` ; la branche de l'étape part de `main`. Au PA-E8 (EP-4), rappeler le risque de la
+décision « EP-2 (C5) » et relever `SCION_MIN_VERSION` à (0, 6, 4, 0) si lepton écrit la
+déclaration (PA-E4 (8)).
 
 ## Étapes
 
@@ -18,7 +21,7 @@ Vérifier d'abord que `main` = `origin/main` (fusion d'`espace-projet/ep-1` et p
 | plan | Plan du chantier (skill `lepton-portage-instructions`) | terminée (2026-11-25) | lepton-tools `espace-projet/plan` (depuis `main` e25a414 ; fusionnée `--no-ff` dans `main`) | — |
 | EP-0 | Essai VSCodium : espace ouvert par un lien du trunk ; plusieurs rootstocks | terminée (2026-11-26) | lepton-tools `espace-projet/ep-0` (depuis `main` cf34908 ; fusionnée `--no-ff` dans `main`, poussée) | `handoff/ep-0.md` |
 | EP-1 | Greffon de type `projet` dans lepton | terminée (2026-11-27) | lepton-tools `espace-projet/ep-1` (depuis `main` c76612d ; fusionnée `--no-ff` dans `main`, poussée) | `handoff/ep-1.md` |
-| EP-2 | scion : fichiers ignorés greffables déclarés par le greffon | à faire | | |
+| EP-2 | scion : fichiers ignorés greffables déclarés par le greffon | terminée (2026-12-03) | lepton-tools `espace-projet/ep-2` (depuis `main` 6c02a20) ; `<SEED_SCIONS>` `espace-projet/ep-2` (depuis `master` 929c01a) ; clone noyau `espace-projet/ep-2` (depuis `master` 0c2e43e) ; toutes fusionnées `--no-ff`, poussées | `handoff/ep-2.md` |
 | EP-3 | Greffon `lepton-original-tree-project` (extraction de `lepton-basic`) | à faire | | |
 | EP-4 | `lepton generate` portable et fichier de poste | à faire | | |
 | EP-5 | Débogage : serveur et interface par configuration | à faire | | |
@@ -51,9 +54,9 @@ section.
 | Élément | Valeur de départ | Changé par |
 | --- | --- | --- |
 | lepton-tools | `main` e25a414 = `origin/main` | |
-| seed.scions | `master` 929c01a, tag 0.6.3.4 | |
-| Clone noyau | `master` 0c2e43e | |
-| scion | 0.6.3.4 (Mac) | |
+| seed.scions | `master` 929c01a, tag 0.6.3.4 | EP-2 : `master` **c445a8f**, tag **0.6.4.0** (422facd), poussés le 2026-12-03 |
+| Clone noyau | `master` 0c2e43e | EP-2 : `master` **8195cfd** (`SCION_REF` 0.6.4.0), poussé le 2026-12-03 |
+| scion | 0.6.3.4 (Mac) | EP-2 : **0.6.4.0** ; pipx réinstallé depuis le tag le 2026-12-03, 10 modules identiques ; `SCION_REF` 0.6.4.0 (lepton-tools, noyau) ; `SCION_MIN_VERSION` inchangé (0, 6, 2, 0), relevé en EP-4 ; VM : non installé (EP-8) |
 | lepton | 0.1.0 | EP-1 : **0.2.0** (greffon de type `projet`, ancien format refusé) ; pipx réinstallé depuis `espace-projet/ep-1` c1aa189 le 2026-11-27, 18 modules, modèles et schémas identiques au dépôt |
 | Extension Lepton | 0.5.4 | EP-1 : **0.5.5** (libellé de `seed mkconf import`, PA-E3) ; `extension/dist/lepton-0.5.5.vsix`, installé par `codium --install-extension … --force` le 2026-11-27 ; VM : non installé (EP-8) |
 | git | Mac 2.50.1 ; VM Debian 2.47.3 | |
@@ -86,6 +89,11 @@ C1 à C10 (utilisateur, 2026-11-25) : `CADRAGE.md` §5, non recopiées.
 | PA-E3 (pipx) | 2026-11-27 | lepton 0.2.0 réinstallé par `pipx install --force <LEPTON_TOOLS>` depuis `espace-projet/ep-1` ; réglage `lepton.path` de l'essai à retirer par l'utilisateur. | utilisateur, sur recommandation de la session |
 | PA-P (EP-1) | 2026-11-27 | Fusion `--no-ff` d'`espace-projet/ep-1` dans `main` et push de `main` accordés. | utilisateur, sur recommandation de la session |
 | PA-E1 (openocdPath) | 2026-11-26 | Forme portable de `cortex-debug.openocdPath`, non essayée en EP-0 (BSP QEMU) : vérifiée en EP-5. | utilisateur, sur recommandation de la session |
+| EP-2 (C5) | 2026-12-03 | Relecture de C5 au prérequis d'EP-2 : **C5 (a) maintenue**, EP-2 faite maintenant. Risque consigné : si le PA-E8 (T1) place le fichier de poste hors du greffon projet, l'évolution de scion reste sans consommateur (générique, sans effet en l'absence de déclaration) ; à rappeler au PA-E8. | utilisateur, sur recommandation de la session |
+| PA-E4 | 2026-12-03 | Propositions recommandées de `rapports/ep-2-scion.md` §2 retenues toutes : (1) déclaration `scion/.scion/.scion.ignored.grafted` du greffon, lue sur le disque ; (2) portée : le `scion/` de ce greffon (clé projetée non concernée ; source hors git : même règle) ; (3) un chemin par ligne relatif à `scion/`, jokers `*`, `?`, `[…]` au dernier segment seulement, absolu, `.`, `..`, `**`, `.scion`, segment vide refusés, ligne refusée = erreur ; (4) fichiers et liens seulement, jamais un répertoire ; fichier déclaré dans un répertoire ignoré greffé seul ; (5) cas limites du §2 ; **`graft-remove --purge` refusé** si un ignoré déclaré est présent ; (6) messages INFO et `-v` ; (7) README et `CHANGELOG.md`, pas de fichier dans `doc/` ; (8) scion **0.6.4.0**, `SCION_MIN_VERSION` inchangé (relevé en EP-4), **`SCION_REF` 0.6.4.0** dans lepton-tools et le clone noyau (branche `espace-projet/ep-2`) ; (9) lepton : aucun code ; (10) tests `tests/test_ignored_grafted.py`. | utilisateur, sur recommandation de la session |
+| PA-E5 (limite) | 2026-12-03 | Limite du rapport `rapports/ep-2-scion.md` §4 (après suppression d'un fichier déclaré dans un répertoire ignoré, `graft --scion` laisse le répertoire vide dans le trunk) : **corrigée dans EP-2**, avant publication ; tag local 0.6.4.0 reposé sur la correction (jamais poussé). | utilisateur, contre la recommandation de la session (hors plan H9) |
+| PA-E5 (essais) | 2026-12-03 | `essais/ep-2-copie`, `ep-2-fixture`, `ep-2-releves`, `ep-2-venv` supprimés en fin de session par `scripts/supprimer-essai.sh`. | utilisateur, sur recommandation de la session |
+| PA-P (EP-2) | 2026-12-03 | Publication accordée, dans l'ordre : (1) seed.scions, fusion `--no-ff` d'`espace-projet/ep-2` dans `master`, push de `master` et du tag `0.6.4.0` ; (2) clone noyau, fusion `--no-ff` dans `master`, push de `master`, clone laissé sur `master` ; (3) lepton-tools, fusion `--no-ff` dans `main` après le commit de fin de session, push de `main`. | utilisateur, sur recommandation de la session |
 
 ## Journal
 
@@ -144,3 +152,13 @@ C1 à C10 (utilisateur, 2026-11-25) : `CADRAGE.md` §5, non recopiées.
   H8. Écart : code avant tests, un commit pour toutes les commandes (rapport §6.1). PA-E3 : essai
   VSCodium conforme ; libellé de l'extension corrigé (0.5.5, contre la recommandation) ; pipx
   0.2.0 ; `essais/ep-1/` supprimé (`supprimer-essai.sh`, rc 0) ; fusion et push accordés.
+- 2026-12-03 — EP-2. C5 relue, maintenue. Audit et propositions (`rapports/ep-2-scion.md` §1-§2 ;
+  scion 359 tests ; fixture avant, 18 cas) ; PA-E4 : propositions retenues toutes. seed.scions
+  `espace-projet/ep-2` : 702a8e9 (évolution, 22 tests), 852a4f1 (README), 0eec84a (0.6.4.0). Essais :
+  fixture après (écarts dans les seuls cas avec déclaration), copie de `<ROOTSTOCK>` regreffée à
+  l'identique (3889 liens). `SCION_REF` 0.6.4.0 : lepton-tools a99d6b4, noyau 990bb12 ; pytest
+  642. PA-E5 : limite (répertoire ignoré laissé vide par `graft --scion`) corrigée dans l'étape,
+  contre la recommandation : 422facd (24 tests, suite 383), tag local reposé, essais et pytest
+  rejoués ; essais supprimés (`supprimer-essai.sh`, rc 0) ; publication : seed.scions `master`
+  c445a8f et tag 0.6.4.0, noyau `master` 8195cfd, lepton-tools `main`. Écart : correction après le
+  commit de version (rapport §4).

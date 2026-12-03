@@ -1,0 +1,5 @@
+-- liste greffée
+local plain * depots/local/plain <B>/n01/seed/scion/.scion
+-- trunk : 2 entrée(s)
+trunk/a.txt -> ../depots/local/plain/scion/a.txt
+trunk/autre.json -> ../depots/local/plain/scion/autre.json

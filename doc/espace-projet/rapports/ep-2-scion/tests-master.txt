@@ -1,0 +1,37 @@
+  test_each_refused_line (line='../dehors.json') ... FAIL
+  test_each_refused_line (line='./poste.json') ... FAIL
+  test_each_refused_line (line='.scion/x') ... FAIL
+  test_each_refused_line (line='**/poste.json') ... FAIL
+  test_each_refused_line (line='/absolu.json') ... FAIL
+  test_each_refused_line (line='deux champs.json autre') ... FAIL
+  test_each_refused_line (line='tools/../poste.json') ... FAIL
+  test_each_refused_line (line='tools/./poste.json') ... FAIL
+  test_each_refused_line (line='tools/.scion/x') ... FAIL
+  test_each_refused_line (line='tools/') ... FAIL
+  test_each_refused_line (line='tools/**') ... FAIL
+  test_each_refused_line (line='tools/*/poste.json') ... FAIL
+  test_each_refused_line (line='tools//poste.json') ... FAIL
+As before 0.6.4.0: without a declaration, _prune is unchanged. ... ok
+test_clones_stay_clean ... ok
+test_declaration_is_never_grafted ... ok
+test_declared_file_created_later_comes_with_the_next_graft ... FAIL
+test_declared_file_in_an_ignored_directory_goes_alone ... FAIL
+test_declared_file_removed_loses_its_link_on_regraft ... ok
+test_declared_ignored_file_is_grafted ... FAIL
+test_each_refused_line ... 
+test_every_refused_line_is_reported ... FAIL
+test_graft_remove_takes_the_declared_links_and_their_directories ... ok
+test_grafted_declared_files_are_counted_and_logged ... FAIL
+test_ignored_directory_still_leading_to_a_declared_file_stays ... FAIL
+test_ignored_files_stay_out ... ok
+test_joker_matches_the_last_segment_only ... FAIL
+test_line_covering_a_directory_grafts_nothing ... ok
+test_missing_declared_file_is_no_error ... ok
+test_purge_goes_on_once_the_declared_file_is_gone ... ok
+test_purge_is_refused_while_a_declared_file_is_present ... FAIL
+test_purge_with_ignored_files_only ... ok
+test_same_declared_file_in_two_scions_is_a_conflict ... FAIL
+test_same_undeclared_ignored_file_in_two_scions_is_still_no_conflict ... ok
+test_scion_outside_git_follows_its_declaration ... FAIL
+test_tracked_and_untracked_declared_files_are_grafted_as_before ... ok
+test_undeclared_ignored_file_stays_out ... ok

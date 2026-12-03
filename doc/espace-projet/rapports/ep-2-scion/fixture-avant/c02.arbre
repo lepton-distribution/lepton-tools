@@ -1,0 +1,10 @@
+-- liste greffée
+own proj decl depots/own/proj/decl <B>/c01/seed/scion/.scion
+own autre decl depots/own/autre/decl <B>/c01/seed/scion/.scion
+-- trunk : 6 entrée(s)
+trunk/.gitignore -> ../depots/own/proj/decl/scion/.gitignore
+trunk/a.txt -> ../depots/own/proj/decl/scion/a.txt
+trunk/c.txt -> ../depots/own/autre/decl/scion/c.txt
+trunk/libre.txt -> ../depots/own/proj/decl/scion/libre.txt
+trunk/sub/
+trunk/sub/b.txt -> ../../depots/own/proj/decl/scion/sub/b.txt
