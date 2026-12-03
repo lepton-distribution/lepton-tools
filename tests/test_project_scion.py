@@ -247,7 +247,11 @@ def test_reference_avec_greffon_projet_reste_reference(reference_with_project, t
     assert main(["generate", "-C", str(root)]) == 0
     assert "aucun CMakeUserPresets.json écrit" in capsys.readouterr().out
     assert not (root / "trunk/CMakeUserPresets.json").exists()
-    assert _git(repo, "status", "--porcelain") == ""
+    # EP-4 (PA-E8) : fichier de poste créé dans le greffon projet, ignoré par git ; seules ses
+    # déclarations (.gitignore, scion) sont nouvelles, à commiter ; rien dans la graine
+    assert _git(repo, "status", "--porcelain", "--untracked-files=all").splitlines() == [
+        "?? .gitignore", "?? scion/.scion/.scion.ignored.grafted"]
+    assert (root / "trunk/sys/user/lepton-basic/lepton-poste.json").is_symlink()
     assert _git(rs.seed_root(), "status", "--porcelain") == ""
     assert main(["seed", "mkconf", "import", MKCONF, "-C", str(root)]) == 1
     assert "graine de référence" in capsys.readouterr().err

@@ -1,6 +1,6 @@
 """Outil lepton : environnement de développement Lepton, client de scion (ENV-8)."""
 
-__version__ = "0.2.1"   # EP-3 : --mkconf / mkconf import depuis le trunk d'un autre rootstock (PA-E6)
+__version__ = "0.3.0"   # EP-4 : espace portable, fichier de poste, lepton poste init (PA-E8)
 
 # Version minimale de scion (ENV-7 : seed-scion-add/remove, graft --scion, graft-remove ;
 # ENV-15 : fichiers ignorés par git non greffés, fichiers tolérés du trunk ;
@@ -18,5 +18,6 @@ __version__ = "0.2.1"   # EP-3 : --mkconf / mkconf import depuis le trunk d'un a
 # ENV-70 : graine clonée contrôlée par seed-update et graft-update, cause de l'échec de git après
 # un avertissement (0.6.3.4, D33, D35), sans effet sur lepton : minimum inchangé (PA-127) ;
 # EP-2 : fichiers ignorés greffés sur déclaration du scion (`.scion.ignored.grafted`, 0.6.4.0),
-# pas encore employés par lepton : minimum inchangé, relevé en EP-4 (PA-E4)
-SCION_MIN_VERSION = (0, 6, 2, 0)
+# pas encore employés par lepton : minimum inchangé, relevé en EP-4 (PA-E4) ;
+# EP-4 : fichier de poste du greffon projet, ignoré par git et greffé sur déclaration (PA-E8)
+SCION_MIN_VERSION = (0, 6, 4, 0)

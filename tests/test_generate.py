@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import D21_FORMS, D21_UNKNOWN, MKCONF, PROJECT_XML, assert_trunk_clean, url
+from conftest import D21_FORMS, D21_UNKNOWN, MKCONF, PROJECT_XML, assert_trunk_clean, expand_workspace, url
 from lepton import generate as gen
 from lepton.cli import main
 from lepton.rootstock import Rootstock, project_key
@@ -57,11 +57,16 @@ def tools(tmp_path, monkeypatch):
     return bindir
 
 
-def _workspace(root: Path, project: str = "demo") -> dict:
+def _raw_workspace(root: Path, project: str = "demo") -> dict:
     text = (root / f"{project}.code-workspace").read_text(encoding="utf-8")
     first, rest = text.split("\n", 1)
     assert first == f"// {gen.NOTE}"
     return json.loads(rest)
+
+
+def _workspace(root: Path, project: str = "demo") -> dict:
+    """Espace développé comme par VSCodium (EP-4 : variables à la place des chemins absolus)."""
+    return expand_workspace(root, _raw_workspace(root, project))
 
 
 def _target_launches(ws: dict) -> list[dict]:
@@ -192,7 +197,7 @@ def test_workspace_folders_settings_launch_tasks(project, tools):
     s = ws["settings"]
     active = project / "build" / gen.ACTIVE_DIR
     assert s["files.exclude"] == {"**/.DS_Store": True, "**/._*": True,       # fichiers greffés masqués
-                                  "scion/[!.]*": True, "project/scion": True}  # dans les clones (P5)
+                                  "scion/[!.]*": True}                         # dans les clones (P5 ; H8)
     assert s["cmake.useCMakePresets"] == "always" and s["cmake.configureOnOpen"] is False
     assert s["cmake.options.statusBarVisibility"] == "visible"                 # IDE-5 (O11)
     assert gen.PROBE_SERIAL_SETTING not in s
@@ -344,24 +349,27 @@ def test_probe_serial_kept_in_workspace(project, repos, tools, capsys):
 
 
 def test_schema_associations(project, tools):
-    """CFG-7 (N4) : manifestes JSON et XML mklepton associés aux schémas du paquet lepton."""
+    """CFG-7 (N4) : manifestes JSON, fichier de poste et XML mklepton associés aux schémas copiés dans
+    <rootstock>/.lepton/schemas/ (EP-4, PA-E8 : hors du venv) ; JSON relatif au fichier d'espace, XML par
+    le premier dossier (trunk)."""
     assert main(["generate", "-C", str(project)]) == 0
-    s = _workspace(project)["settings"]
-    schemas = gen.schemas_dir()
+    s = _raw_workspace(project)["settings"]
+    copies = project / ".lepton" / "schemas"
     assert s["json.schemas"] == [
-        {"fileMatch": ["**/lepton-greffon.json"], "url": (schemas / "greffon.schema.json").as_uri()},
-        {"fileMatch": ["**/lepton-graine.json"], "url": (schemas / "graine.schema.json").as_uri()}]
-    xsd = schemas / "mklepton.xsd"
-    assert xsd.is_file() and all(Path(e["url"][len("file://"):]).is_file() for e in s["json.schemas"])
+        {"fileMatch": ["**/lepton-greffon.json"], "url": "./.lepton/schemas/greffon.schema.json"},
+        {"fileMatch": ["**/lepton-graine.json"], "url": "./.lepton/schemas/graine.schema.json"},
+        {"fileMatch": ["**/lepton-poste.json"], "url": "./.lepton/schemas/poste.schema.json"}]
+    for name in ("greffon.schema.json", "graine.schema.json", "poste.schema.json", "mklepton.xsd"):
+        assert (copies / name).read_bytes() == (gen.schemas_dir() / name).read_bytes()
     patterns = [e["pattern"] for e in s["xml.fileAssociations"]]
-    assert {e["systemId"] for e in s["xml.fileAssociations"]} == {str(xsd)}
+    assert {e["systemId"] for e in s["xml.fileAssociations"]} == {"${workspaceFolder}/../.lepton/schemas/mklepton.xsd"}
     assert patterns == ["**/mkconf_*.xml"]                               # XML de la graine compris
     assert s["json.validate.enable"] is False      # ENV-12 lot 4 : erreurs par l'extension (lepton check --stdin)
     # O-b (ENV-12 lot 6 S3) : CMake Tools n'édite pas les CMakeLists à la création ou à la suppression
     assert s["cmake.modifyLists.addNewSourceFiles"] == s["cmake.modifyLists.removeDeletedSourceFiles"] == "no"
     _set_graine(project, mklepton_xml="sys/user/demo/etc/projet.xml")
     assert main(["generate", "-C", str(project)]) == 0
-    patterns = [e["pattern"] for e in _workspace(project)["settings"]["xml.fileAssociations"]]
+    patterns = [e["pattern"] for e in _raw_workspace(project)["settings"]["xml.fileAssociations"]]
     assert patterns == ["**/mkconf_*.xml", "**/sys/user/demo/etc/projet.xml"]
 
 

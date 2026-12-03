@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import MKCONF, assert_trunk_clean
+from conftest import MKCONF, assert_trunk_clean, expand_workspace
 from lepton import tree
 from lepton.cli import main
 from lepton.rootstock import Rootstock
@@ -40,7 +40,7 @@ def _seed_state(root: Path) -> tuple[str, str, list[str]]:
 
 def _workspace(root: Path) -> dict:
     text = (root / "graine.code-workspace").read_text(encoding="utf-8")
-    return json.loads(text.split("\n", 1)[1])
+    return expand_workspace(root, json.loads(text.split("\n", 1)[1]))
 
 
 def test_reference_status_et_tree(reference, capsys):
