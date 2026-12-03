@@ -1,18 +1,20 @@
 # État du chantier « espace-projet »
 
 Source unique de l'état. Mis à jour en fin de chaque session (ORCHESTRATION §3).
-Dernière mise à jour : 2026-12-03 — EP-2 terminée : scion 0.6.4.0 (fichiers ignorés greffés sur
-déclaration du greffon, `.scion.ignored.grafted`), PA-E4 et PA-E5 clos ; seed.scions et clone noyau
-publiés ; `espace-projet/ep-2` de lepton-tools fusionnée dans `main`, poussée.
+Dernière mise à jour : 2026-12-03 — EP-3 terminée : greffon projet `lepton-original-tree-project`
+(`lepton-basic`, 15 fichiers repris de `tauon-basic`) publié et ajouté à la graine de référence ; noyau
+amputé, 5 BSP, graine publiés ; lepton 0.2.1 ; binaires des 16 presets identiques ; `<ROOTSTOCK>`
+regreffé ; PA-E6 et PA-E7 clos.
 
 ## Prochaine action
 
-EP-3 (`etapes/EP-3-greffon-lepton-basic.md`), dans une nouvelle session, par la skill
-`espace-projet-session` (EP-7 possible à la place : ORCHESTRATION §6). Vérifier d'abord que
-`main` = `origin/main` dans lepton-tools, et que le clone noyau est sur `master` 8195cfd =
-`origin/master` ; la branche de l'étape part de `main`. Au PA-E8 (EP-4), rappeler le risque de la
-décision « EP-2 (C5) » et relever `SCION_MIN_VERSION` à (0, 6, 4, 0) si lepton écrit la
-déclaration (PA-E4 (8)).
+EP-4 (`etapes/EP-4-generate-portable-poste.md`), dans une nouvelle session, par la skill
+`espace-projet-session` (EP-7 possible à la place : ORCHESTRATION §6). Vérifier d'abord que `main` =
+`origin/main` dans lepton-tools, que le clone noyau est sur `master` aaf650f = `origin/master` et que
+`<ROOTSTOCK>` porte `depots/lepton/project-lepton-basic/master` (4e48148). Au PA-E8, rappeler le risque
+de la décision « EP-2 (C5) », relever `SCION_MIN_VERSION` à (0, 6, 4, 0) si lepton écrit la
+déclaration (PA-E4 (8)), et présenter T11 avec le greffon `lepton-basic` désormais greffé en régime
+de référence ; H9 (référence FTP des BSP) se rappelle en EP-5.
 
 ## Étapes
 
@@ -22,7 +24,7 @@ déclaration (PA-E4 (8)).
 | EP-0 | Essai VSCodium : espace ouvert par un lien du trunk ; plusieurs rootstocks | terminée (2026-11-26) | lepton-tools `espace-projet/ep-0` (depuis `main` cf34908 ; fusionnée `--no-ff` dans `main`, poussée) | `handoff/ep-0.md` |
 | EP-1 | Greffon de type `projet` dans lepton | terminée (2026-11-27) | lepton-tools `espace-projet/ep-1` (depuis `main` c76612d ; fusionnée `--no-ff` dans `main`, poussée) | `handoff/ep-1.md` |
 | EP-2 | scion : fichiers ignorés greffables déclarés par le greffon | terminée (2026-12-03) | lepton-tools `espace-projet/ep-2` (depuis `main` 6c02a20) ; `<SEED_SCIONS>` `espace-projet/ep-2` (depuis `master` 929c01a) ; clone noyau `espace-projet/ep-2` (depuis `master` 0c2e43e) ; toutes fusionnées `--no-ff`, poussées | `handoff/ep-2.md` |
-| EP-3 | Greffon `lepton-original-tree-project` (extraction de `lepton-basic`) | en cours (2026-12-03) | lepton-tools `espace-projet/ep-3` (depuis `main` 8c725c1) ; clones de `<ROOTSTOCK>` non touchés avant le PA-E7 | |
+| EP-3 | Greffon `lepton-original-tree-project` (extraction de `lepton-basic`) | terminée (2026-12-03) | lepton-tools `espace-projet/ep-3` (depuis `main` 8c725c1 ; fusionnée `--no-ff` dans `main`, poussée) ; noyau, graine `original-tree`, 5 BSP : `espace-projet/ep-3` (faite dans la copie d'essai, rapatriée par `fetch`) fusionnée `--no-ff`, poussée ; greffon : dépôt neuf, `master` | `handoff/ep-3.md` |
 | EP-4 | `lepton generate` portable et fichier de poste | à faire | | |
 | EP-5 | Débogage : serveur et interface par configuration | à faire | | |
 | EP-6 | Sondes par carte | à faire | | |
@@ -45,6 +47,7 @@ section.
 | Clone noyau | `<ROOTSTOCK>/depots/lepton/original/master`, branche `master` |
 | Graine de référence | `<ROOTSTOCK>/depots/lepton-seed.scions/original-tree`, branche `original-tree` |
 | Essais du chantier | `~/lepton-tools-dev/essais/ep-<N>…` |
+| Greffon projet de la graine de référence (EP-3) | `lepton-distribution/lepton-original-tree-project`, clé `project-lepton-basic`, clone `<ROOTSTOCK>/depots/lepton/project-lepton-basic/master`, branche `master` ; arbre `scion/sys/user/lepton-basic/` |
 
 ## Versions
 
@@ -55,9 +58,12 @@ section.
 | --- | --- | --- |
 | lepton-tools | `main` e25a414 = `origin/main` | |
 | seed.scions | `master` 929c01a, tag 0.6.3.4 | EP-2 : `master` **c445a8f**, tag **0.6.4.0** (422facd), poussés le 2026-12-03 |
-| Clone noyau | `master` 0c2e43e | EP-2 : `master` **8195cfd** (`SCION_REF` 0.6.4.0), poussé le 2026-12-03 |
+| Graine `original-tree` | 15740f9 (14 entrées) | EP-3 : **057c0e5** (15 entrées, + `project-lepton-basic`), poussée le 2026-12-03 |
+| BSP (5 sur 7) | an386 10a8889, an500 e98a482, f429zi b9fe2bf, f439zi 314f91b, f746g 6266908 | EP-3 : an386 **8d751c7**, an500 **c5f067a**, f429zi **3110154**, f439zi **2ba6c2c**, f746g **a5985dd** (`LEPTON_NET_TEST_FTP_REFERENCE`), poussés le 2026-12-03 |
+| Greffon `lepton-original-tree-project` | — | EP-3 : `master` **4e48148**, créé et poussé le 2026-12-03 (public, MPL-2.0) |
+| Clone noyau | `master` 0c2e43e | EP-2 : `master` **8195cfd** (`SCION_REF` 0.6.4.0), poussé le 2026-12-03 ; EP-3 : `master` **aaf650f** (15 fichiers repris, `tauon-basic` à 36 fichiers), poussé le 2026-12-03 ; aucun tag, `ver.h` 4.10.0.2 |
 | scion | 0.6.3.4 (Mac) | EP-2 : **0.6.4.0** ; pipx réinstallé depuis le tag le 2026-12-03, 10 modules identiques ; `SCION_REF` 0.6.4.0 (lepton-tools, noyau) ; `SCION_MIN_VERSION` inchangé (0, 6, 2, 0), relevé en EP-4 ; VM : non installé (EP-8) |
-| lepton | 0.1.0 | EP-1 : **0.2.0** (greffon de type `projet`, ancien format refusé) ; pipx réinstallé depuis `espace-projet/ep-1` c1aa189 le 2026-11-27, 18 modules, modèles et schémas identiques au dépôt |
+| lepton | 0.1.0 | EP-3 : **0.2.1** (`--mkconf` et `seed mkconf import` depuis le trunk d'un autre rootstock) ; pipx réinstallé depuis `main` le 2026-12-03. EP-1 : **0.2.0** (greffon de type `projet`, ancien format refusé) ; pipx réinstallé depuis `espace-projet/ep-1` c1aa189 le 2026-11-27, 18 modules, modèles et schémas identiques au dépôt |
 | Extension Lepton | 0.5.4 | EP-1 : **0.5.5** (libellé de `seed mkconf import`, PA-E3) ; `extension/dist/lepton-0.5.5.vsix`, installé par `codium --install-extension … --force` le 2026-11-27 ; VM : non installé (EP-8) |
 | git | Mac 2.50.1 ; VM Debian 2.47.3 | |
 | Claude Code | Mac 2.1.331 (`CADRAGE.md`) ; `claude --version` : 2.1.332 le 2026-11-25 | |
@@ -164,3 +170,16 @@ C1 à C10 (utilisateur, 2026-11-25) : `CADRAGE.md` §5, non recopiées.
   rejoués ; essais supprimés (`supprimer-essai.sh`, rc 0) ; publication : seed.scions `master`
   c445a8f et tag 0.6.4.0, noyau `master` 8195cfd, lepton-tools `main`. Écart : correction après le
   commit de version (rapport §4).
+- 2026-12-03 — EP-3. Audit (`rapports/ep-3-lepton-basic.md` §1 ; copie `essais/ep-3-copie` ; oracle
+  avant vert ; T4 : plus aucun XML de carte portée dans une graine de projet après amputation ; T10
+  confirmée ; mklepton : seule la ligne 1 de `kernel_mkconf.h` dépend du chemin du XML). PA-E6 :
+  propositions recommandées toutes retenues (lepton 0.2.1 pour T4 ; H9). Greffon (3 commits), graine,
+  5 BSP, noyau (5 commits) dans la copie ; lepton-tools 067dcc7 (0.2.1, 6 tests, 4 en échec sur 0.2.0),
+  c3da373 (`bout-en-bout.sh`, README) ; pytest **648** ; bout en bout vert. Oracle après : sections et
+  symboles identiques ×16, banc KAL identique ; **binaires identiques à l'octet** à date figée
+  (`SOURCE_DATE_EPOCH=0`, même chemin) ; trunk : 15 liens retirés, 16 ajoutés ; témoin à graine de
+  projet regreffé, fumée verte. PA-E7 : dépôt créé par `gh`, pushs (greffon, graine 057c0e5, 5 BSP,
+  noyau aaf650f), `<ROOTSTOCK>` : `seed-clone`, `graft` (3890 liens, trunk = copie), `check` 0,
+  `generate` ; essais supprimés (`supprimer-essai.sh`, rc 0). Erreurs de la session : preuve à date
+  figée rejouée deux fois (presets non découpés sous zsh, `build/host` absent) ; `__pycache__` créé
+  dans la copie par `py_compile`, supprimé.
