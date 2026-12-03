@@ -278,3 +278,77 @@ verts (trunk sans signature, clone d'un autre rootstock) ; `test_project_mkconf.
 c3da373 `bout-en-bout.sh` (`--mkconf $ref/trunk/sys/user/lepton-basic/…`, clone du greffon dans
 l'état comparé) et `README.md`. `EXIGENCES.md` : section EP-3. `test_milestone2.py`,
 `schemas/exemples/` : inchangés (PA-E6).
+
+## 5. Oracle après (tâche 5)
+
+`rejouer-oracle.sh` sur la copie, mêmes arguments qu'avant, sortie `oracles/ep-3-apres/` : **tout a
+réussi**.
+
+| Preset | Sections/symboles | Empreinte | Fumée | Banc KAL | Écarts expliqués |
+| --- | --- | --- | --- | --- | --- |
+| host | — | empreintes mklepton : 7 lignes `kernel_mkconf.h` (§1.3) | — | `ctest` 7/7 (avant 7/7) | oui |
+| 6 presets QEMU | code 0 × 6 | différente (date) ; **identique à date figée** | conforme | identique (19, 15, 19, 15, 18, 18) | oui |
+| 10 presets carte | code 0 × 10 | différente (date) ; **identique à date figée** | — | — | oui |
+| témoin graine de projet `qemu-mps2-an386-freertos` | code 0 | différente (date) | conforme | — | oui |
+
+Écarts :
+- Empreintes des `lepton.{elf,bin,hex}` : `__DATE__`/`__TIME__` (`kernel/core/core-*/kernel.c`,
+  `kernel_static.c`) rendent toute construction non reproductible (constat d'ENV-41 §4.1). Preuve
+  à l'octet (`ep-3-lepton-basic/build-sde.sh`) : les 16 presets construits à neuf avec
+  `SOURCE_DATE_EPOCH=0`, état avant (`essais/ep-3-copie-avant`, copie fraîche de `<ROOTSTOCK>`,
+  avec son `build/host`) puis état après, **au même chemin** (`essais/ep-3-copie`, copies échangées
+  par `mv`) : `lepton.bin` et `lepton.elf` **identiques pour les 16** (`oracles/ep-3-date-figee/`).
+  Témoin préalable : deux constructions du même état à une minute d'écart, identiques.
+- Fumée (journaux comparés en ignorant la date de compilation et le marqueur aléatoire de
+  l'UART1) : identique, sauf an500-embos où le message asynchrone `rcv SIGCHLD` s'insère à une
+  autre ligne de la console.
+- Banc KAL et `ctest` hôte : mêmes cas, mêmes résultats (durées ignorées).
+
+Liste `chemin -> cible` du trunk (`ep-3-lepton-basic/liens-trunk.diff`) : 3889 → 3890 liens ; **15
+retirés** (les 15 `sys/user/tauon-basic/…` repris), **16 ajoutés** (`sys/user/lepton-basic/…`, dont
+le manifeste, vers `depots/lepton/project-lepton-basic/master`), aucun autre écart.
+
+Témoin à graine de projet (`essais/ep-3-projet`, §1.7) : noyau et BSP an386 avancés sur
+`espace-projet/ep-3` de la copie (`git pull --ff-only`), `scion graft` (3044 liens, 0 cassé),
+`lepton check` 0, `sys/user/tauon-basic` à 36 fichiers ; construction à neuf de
+`qemu-mps2-an386-freertos` (`-DLEPTON_MKCONF` du projet) : fumée conforme, 0 écart de sections ou
+de symboles avec sa capture d'avant ; `build.ninja` sans `tauon-basic`.
+
+Erreurs de la session pendant la preuve à date figée : liste de presets passée en un seul mot (zsh
+ne découpe pas `$P`) puis état avant sans `build/host` ; les deux passes ont échoué en entier
+(relevés « raté » non retenus), le message « identiques » de la première était sans valeur ;
+rejouées correctement.
+
+## 6. lepton-tools (tâche 4)
+
+- `pytest` complet (venv `~/lepton-tools-dev/venv-lepton-tools`) : **648 verts** (642 + 6
+  `test_ep3_*`), 15 min 11 s, joué en même temps que des constructions.
+- `scripts/valider-schemas.sh` : conforme.
+- `scripts/bout-en-bout.sh` modifié, `LEPTON=<venv>/bin/lepton` (0.2.1),
+  `LEPTON_REF_ROOTSTOCK=essais/ep-3-copie` (état après) → `essais/ep-3-bout-en-bout` : **succès** ;
+  `--mkconf <copie>/trunk/sys/user/lepton-basic/etc/mkconf_tauon_basic_qemu_mps2.xml`, « XML du
+  projet : … (copie de <chemin absolu>, avec .boot, .init) », fumée verte, rootstock de référence
+  inchangé (clone du greffon compris).
+
+## 7. Propositions pour le PA-E7 (non validées)
+
+1. **Création du dépôt** (commande montrée avant exécution) :
+   `gh repo create lepton-distribution/lepton-original-tree-project --public --description "lepton original tree project (lepton-basic)"`,
+   puis, dans `essais/ep-3-greffon` : `git remote add origin https://github.com/lepton-distribution/lepton-original-tree-project.git`
+   et `git push -u origin master` (3 commits, identité `lepton` / `noreply`, comme le noyau).
+2. **Report sur `<ROOTSTOCK>`** (forme d'ENV-19) : dans chaque clone touché (graine, 5 BSP, noyau),
+   `git fetch <clone de la copie> espace-projet/ep-3:espace-projet/ep-3`, puis fusion `--no-ff` dans
+   la branche par défaut (`original-tree`, `master`).
+3. **Pushs dans l'ordre du PA-E6** (PA-P) : greffon ; graine `original-tree` ; 5 BSP `master` ;
+   noyau `master` ; lepton-tools (`main`, après le commit de fin de session et la fusion `--no-ff`).
+4. **Application à `<ROOTSTOCK>`** : `scion seed-clone --seed depots/lepton-seed.scions/original-tree`
+   (clone le greffon depuis GitHub), `scion graft`, contrôles du trunk, `lepton check`,
+   `lepton generate` (espace de `<ROOTSTOCK>` réécrit : dossier « git · lepton-basic », chemins
+   `lepton-basic`). Les clones de `<ROOTSTOCK>` portant déjà les fusions, `seed-update` et
+   `graft-update` n'ont rien à tirer. Les `build/<preset>` existants de `<ROOTSTOCK>` gardent
+   l'ancien `LEPTON_MKCONF` en cache : reconfiguration (`cmake --preset`) à la prochaine
+   construction.
+5. **pipx** : `pipx install --force <LEPTON_TOOLS>` depuis `main` après la fusion (lepton 0.2.1).
+6. **Essais** : `essais/ep-3-copie`, `ep-3-copie-avant`, `ep-3-projet`, `ep-3-bout-en-bout`,
+   `ep-3-greffon` (redondant une fois poussé) supprimés en fin de session par
+   `scripts/supprimer-essai.sh`.
