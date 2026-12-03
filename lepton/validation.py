@@ -16,6 +16,7 @@ from lepton.errors import EXIT_TOOL, LeptonError
 
 SCION_MANIFEST = "lepton-greffon.json"
 SEED_MANIFEST = "lepton-graine.json"
+POSTE_MANIFEST = "lepton-poste.json"     # fichier de poste (EP-4, PA-E8)
 
 # Type de manifeste → fichier de schéma
 # Ligne d'anomalie de xmllint, préfixe du fichier retiré : « <ligne>: <message> »
@@ -29,6 +30,7 @@ SCHEMA_FILES = {
     "scion": "greffon.schema.json",
     "seed": "graine.schema.json",
     "mklepton": "mklepton.xsd",
+    "poste": "poste.schema.json",
 }
 
 
@@ -77,6 +79,8 @@ def kind_of(path: Path) -> str:
         return "scion"
     if path.name == SEED_MANIFEST:
         return "seed"
+    if path.name == POSTE_MANIFEST:
+        return "poste"
     ref = ""
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -84,7 +88,7 @@ def kind_of(path: Path) -> str:
             ref = data["$schema"]
     except (OSError, ValueError):
         pass
-    for kind in ("scion", "seed"):
+    for kind in ("scion", "seed", "poste"):
         if ref.endswith(SCHEMA_FILES[kind]):
             return kind
     raise LeptonError(f"{path} : type de manifeste indéterminé",

@@ -224,6 +224,8 @@ def project_stem(rs: Rootstock, entry: GraftedEntry) -> Path:
 
 def _project_links_missing(rs: Rootstock, stem: Path) -> bool:
     for p in stem.rglob("*"):
+        if p.relative_to(stem).parts[0] == ".scion":    # déclarations de scion, jamais greffées
+            continue
         if p.is_file() and not is_system_file(p.name):
             link = rs.trunk / p.relative_to(stem)
             if not (link.is_symlink() and link.resolve() == p.resolve()):
@@ -449,6 +451,8 @@ def seed_new(args) -> int:
     git(seed_repo, "init", "-q")
     if project_repo is not None:
         render_tree("project", project_repo, {"name": name, "description": f"Greffon projet de {name}."})
+        from lepton.poste import Poste                  # fichier de poste : ignoré, greffé (EP-4, PA-E8)
+        Poste(project_repo, name).ensure_declarations()
         git(project_repo, "init", "-q")
         project = parse_location(str(project_repo), rootstock=root)
     for key, origin in ((KERNEL_KEY, kernel), (scion_key("famille", family_name), family),

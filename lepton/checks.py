@@ -22,7 +22,7 @@ from pathlib import Path
 
 from lepton.errors import EXIT_TOOL, LeptonError
 from lepton.rootstock import STEM_DIR, Manifest, Rootstock
-from lepton.validation import Anomaly, locate, validate_data, validate_json, validate_xml
+from lepton.validation import POSTE_MANIFEST, Anomaly, locate, validate_data, validate_json, validate_xml
 
 KERNEL_PRESETS = "CMakePresets.json"   # presets du greffon noyau, à la racine du trunk
 # Champs de manifeste qui désignent des fichiers relatifs à la destination
@@ -507,6 +507,15 @@ def check_rootstock(rs: Rootstock, warn, info) -> tuple[list[str], list[Anomaly]
             warn(f"{e.key} greffé sans lepton-greffon.json : non contrôlé")
     anomalies.extend(check_dependencies(manifests))
     anomalies.extend(check_family_files(manifests))
+    for m, _ in manifests.values():       # fichier de poste du greffon projet (EP-4, PA-E8)
+        poste = m.path.parent / POSTE_MANIFEST
+        if m.kind == "projet" and poste.is_file():
+            in_trunk = m.trunk_dir / POSTE_MANIFEST if m.trunk_dir is not None else None
+            shown = in_trunk if in_trunk is not None and in_trunk.is_symlink() else poste
+            checked.append(_rel(rs, shown))
+            for a in validate_json(poste, "poste"):
+                a.file = _rel(rs, shown)
+                anomalies.append(a)
 
     graine_path = rs.seed_manifest_path()
     label = _rel(rs, graine_path)

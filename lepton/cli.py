@@ -29,7 +29,7 @@ import json
 import sys
 from pathlib import Path
 
-from lepton import __version__, checks, configs, files, generate, scion_runner, scions, seed, tree
+from lepton import __version__, checks, configs, files, generate, poste, scion_runner, scions, seed, tree
 from lepton.errors import EXIT_INTERRUPT, EXIT_OK, EXIT_TOOL, EXIT_USER, LeptonError
 from lepton.rootstock import Rootstock, expand_user
 from lepton.scion_runner import scion_status_line
@@ -278,11 +278,22 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("generate", parents=[common],
                        help="presets CMake (graine) et espace de travail VSCodium (CFG-6, IDE, DBG)")
-    p.add_argument("--clangd", metavar="PATH", help="clangd à utiliser (défaut : clangd LLVM le plus récent du PATH)")
+    p.add_argument("--clangd", metavar="PATH",
+                   help="clangd à utiliser, écrit dans le fichier de poste (défaut : valeur du fichier, sinon "
+                        "clangd LLVM le plus récent du PATH)")
     p.add_argument("--probe-serial", metavar="SERIAL",
                    help="numéro de série de la sonde (adapter serial d'OpenOCD), conservé dans l'espace ; "
                         "\"\" le retire")
     p.set_defaults(func=generate.generate)
+
+    poste_p = sub.add_parser("poste", help="fichier de poste du greffon projet (EP-4)", parents=[common])
+    poste_sub = poste_p.add_subparsers(dest="poste_command", metavar="COMMAND", required=True,
+                                       parser_class=_Parser)
+    p = poste_sub.add_parser("init", parents=[common],
+                             help="crée lepton-poste.json par détection des outils dans le PATH")
+    p.add_argument("--force", action="store_true", help="remplace le fichier existant (nouvelle détection)")
+    p.add_argument("--clangd", metavar="PATH", help="clangd à utiliser (défaut : clangd LLVM le plus récent du PATH)")
+    p.set_defaults(func=poste.poste_init)
 
     p = sub.add_parser("check", parents=[common],
                        help="valide les manifestes ; sans FILE : graine, greffons greffés, XML (GRA-2, GRF-5, CFG-5)")

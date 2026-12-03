@@ -8,7 +8,7 @@ import { createHash } from "node:crypto";
 import { promises as fs, unwatchFile, watchFile } from "node:fs";
 import * as path from "node:path";
 import * as vscode from "vscode";
-import { Batcher, compileCommandsDir, databaseDirectories } from "./batch";
+import { Batcher, compileCommandsDir, databaseDirectories, expandFolders } from "./batch";
 
 const CLANGD_EXTENSION = "llvm-vs-code-extensions.vscode-clangd";
 const POLL_MS = 2000;
@@ -81,7 +81,10 @@ export class ClangdRestarter implements vscode.Disposable {
     if (!vscode.workspace.getConfiguration("lepton").get<boolean>("restartClangd", true)) {
       return;
     }
-    const dir = compileCommandsDir(vscode.workspace.getConfiguration("clangd").get("arguments"));
+    const raw = compileCommandsDir(vscode.workspace.getConfiguration("clangd").get("arguments"));
+    // EP-4 : ${workspaceFolder}/../build/.active, développé comme par clangd (premier dossier, trunk)
+    const folders = (vscode.workspace.workspaceFolders ?? []).map((f) => ({ name: f.name, fsPath: f.uri.fsPath }));
+    const dir = raw === undefined ? undefined : expandFolders(raw, folders);
     if (!dir) {
       return;
     }

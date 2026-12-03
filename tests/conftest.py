@@ -1,7 +1,9 @@
 """Fixtures : dépôts git locaux de greffons factices et rootstocks temporaires (scion réel, sans réseau)."""
 
 import json
+import os
 import pwd
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -162,3 +164,34 @@ def tilde(tmp_path, monkeypatch):
         """Préfixe qui désigne tmp_path dans la forme `form` (D21_FORMS)."""
         return {"~": "~/", "~utilisateur": f"~{D21_USER}/", "relatif": "../", "absolu": f"{tmp_path}/"}[form]
     return SimpleNamespace(home=tmp_path, cwd=cwd, no_tilde=no_tilde, prefix=prefix)
+
+
+# --- EP-4 (PA-E8) : espace portable -----------------------------------------------------------------
+_WS_VAR = re.compile(r"\$\{(config:[^}]+|workspaceFolder(?::[^}]+)?)\}")
+
+
+def expand_workspace(root: Path, data: dict) -> dict:
+    """Espace développé comme par VSCodium : `${config:<clé>}` par ses réglages, `${workspaceFolder}`
+    (premier dossier) et `${workspaceFolder:<nom>}` par les dossiers relatifs à `root` ; chemins
+    contenant `/..` normalisés. Les assertions sur chemins réels restent lisibles."""
+    settings = data["settings"]
+    folders = {f["name"]: str(root / f["path"]) for f in data["folders"]}
+    first = str(root / data["folders"][0]["path"])
+
+    def var(m: re.Match) -> str:
+        v = m.group(1)
+        if v.startswith("config:"):
+            return str(settings[v[len("config:"):]])
+        return first if v == "workspaceFolder" else folders[v.split(":", 1)[1]]
+
+    def norm(text: str) -> str:
+        return re.sub(r"/[^\s=]*", lambda m: os.path.normpath(m.group(0)) if "/.." in m.group(0) else m.group(0),
+                      text)
+
+    def walk(x):
+        if isinstance(x, dict):
+            return {k: walk(v) for k, v in x.items()}
+        if isinstance(x, list):
+            return [walk(v) for v in x]
+        return norm(_WS_VAR.sub(var, x)) if isinstance(x, str) else x
+    return walk(data)

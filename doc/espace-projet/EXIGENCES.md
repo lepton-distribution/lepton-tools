@@ -34,3 +34,22 @@ Rapport : `rapports/ep-3-lepton-basic.md`. Décision : PA-E6 (`STATUS.md` §Déc
 | CFG-1, O5, interface §11 et §15 (`seed mkconf import PATH`) | relatif au trunk, ou absolu sous le trunk ; sinon refus | même règle que `seed new --mkconf` ; message « copie de <chemin absolu> » quand le XML vient d'un autre rootstock |
 | XML de référence des cartes portées | `sys/user/tauon-basic/etc/mkconf_tauon_basic_<carte>.xml` du noyau | `sys/user/lepton-basic/etc/mkconf_tauon_basic_<carte>.xml`, greffon projet `lepton-basic` de la graine de référence (`lepton-distribution/lepton-original-tree-project`, clé `project-lepton-basic`) ; presets du noyau en conséquence |
 | INS-6 (`lepton --version`) | 0.2.0 | 0.2.1 |
+
+## EP-4 — `lepton generate` portable et fichier de poste (lepton 0.3.0, extension 0.5.6)
+
+Rapport : `rapports/ep-4-generation.md`. Décision : PA-E8 (`STATUS.md` §Décisions).
+
+| Réf. amendée | Avant | Après |
+| --- | --- | --- |
+| NF-3, interface §3.10 (`generate`) | outils hôtes résolus par le PATH à chaque génération, figés en chemins absolus dans les réglages, `tasks` et `launch` | outils lus dans le fichier de poste du greffon projet (`lepton-poste.json`), les nécessaires absents détectés dans le PATH et ajoutés ; sans greffon projet greffé : PATH à chaque génération (T11) ; valeurs dans le seul bloc `lepton.poste.<outil>`, citées par `${config:lepton.poste.<outil>}` ; outil introuvable : code 2, rien d'écrit |
+| IDE-2 à IDE-4, DBG-1 à DBG-5, TST-1 (contenu de l'espace) | chemins absolus du rootstock (`cwd`, ELF, cfg OpenOCD, SVD, sorties mklepton, `-C`, `fileLocation`, `cmake.copyCompileCommands`, `clangd.arguments`) | `${workspaceFolder:trunk}` (tâches, `launch`, CMake Tools), `${workspaceFolder}` (clangd, vscode-xml) ; chemins absolus restants : bloc `lepton.poste.*`, `lepton.probeSerial`, dossier d'un dépôt hors du rootstock |
+| CFG-7 (schémas de l'espace) | `json.schemas` et `xml.fileAssociations` vers les schémas du paquet installé (venv) | schémas copiés dans `<rootstock>/.lepton/schemas/` ; `json.schemas` relatif au fichier d'espace (`./.lepton/schemas/…`), `lepton-poste.json` associé à `poste.schema.json` ; XML par `${workspaceFolder}/../.lepton/schemas/mklepton.xsd` ; `json.validate.enable: false` inchangé |
+| Fichier de poste (nouveau, C5 (a), T1) | — | `scion/sys/user/<nom>/lepton-poste.json` du greffon projet ; schéma `schemas/poste.schema.json` (`version` 1, `outils` : `chaine`, `gdb`, `cmake`, `ctest`, `clangd`, `qemu`, `openocd`, `lepton`, chemins absolus ou `~/…`) ; `.gitignore` du greffon et `scion/.scion/.scion.ignored.grafted` (écrits par `seed new` pour le greffon créé, par `generate` s'ils manquent) ; un fichier par rootstock et par projet |
+| GRA-1, interface §3.2 (`seed new`) | greffon projet créé : manifeste | en plus : `.gitignore` et déclaration de scion du fichier de poste, dans le commit initial ; le fichier lui-même est créé au premier `generate` |
+| GRF-5, interface §3.9 (`check`) | manifestes, graine, XML | en plus : fichier de poste du greffon projet, s'il existe, validé par son schéma, désigné par le trunk |
+| Interface (nouvelle commande) | — | `lepton poste init [--force] [--clangd PATH]` : crée le fichier de poste par détection ; existant : refus sans `--force` ; aucun greffon projet : refus |
+| `generate --clangd` | clangd de l'espace pour cette génération | écrit dans le fichier de poste (`outils.clangd`) |
+| CFG-6, `files.exclude` | `project/scion` (ancien format) | retiré (H8) |
+| `SCION_MIN_VERSION` | (0, 6, 2, 0) | (0, 6, 4, 0) (déclaration des ignorés greffés, EP-2) |
+| INS-6 (`lepton --version`) | 0.2.1 | 0.3.0 |
+| Extension | `clangd.arguments` lu tel quel (`--compile-commands-dir`) ; 0.5.5 | `${workspaceFolder}` et `${workspaceFolder:<nom>}` développés pour la relance de clangd ; réglages `lepton.poste.*` déclarés ; 0.5.6 |

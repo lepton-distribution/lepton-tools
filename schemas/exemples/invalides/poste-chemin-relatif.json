@@ -1,0 +1,7 @@
+{
+  "$schema": "../../poste.schema.json",
+  "version": 1,
+  "outils": {
+    "cmake": "bin/cmake"
+  }
+}

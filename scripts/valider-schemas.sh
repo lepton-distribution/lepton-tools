@@ -32,6 +32,7 @@ v=$(xmllint --version 2>&1 | sed -n 's/.*libxml version \([0-9]*\).*/\1/p' | hea
 schema_de() {
   case $(basename "$1") in
     graine*) echo "$schemas/graine.schema.json" ;;
+    poste*)  echo "$schemas/poste.schema.json" ;;
     *)       echo "$schemas/greffon.schema.json" ;;
   esac
 }

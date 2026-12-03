@@ -17,17 +17,18 @@ import json
 import os
 import re
 import shutil
-import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 
 from lepton.checks import KERNEL_PRESETS, board_presets, check_seed_options
-from lepton.errors import EXIT_OK, EXIT_TOOL, LeptonError
-from lepton.rootstock import PROJECT_SUBPATH, STEM_DIR, Rootstock, SOURCE_ROOT, expand_user
+from lepton.errors import EXIT_OK, LeptonError
+from lepton.poste import (BASE_TOOLS, GCC, TOOL_KEYS, Poste, _gdb_has_python, find_clangd,  # noqa: F401
+                          find_gdb, require_tool, resolve_tools, store)
+from lepton.rootstock import STEM_DIR, Rootstock, SOURCE_ROOT
 from lepton.scion_runner import run
 from lepton.seed import (_git_root, _info, _remind_commit, _warn, finish, graft_project, load_graine, project_entry,
                          project_stem)
-from lepton.validation import SCHEMA_FILES, SCION_MANIFEST, SEED_MANIFEST, schemas_dir
+from lepton.validation import POSTE_MANIFEST, SCHEMA_FILES, SCION_MANIFEST, SEED_MANIFEST, schemas_dir
 
 PRESETS_FILE = "CMakeUserPresets.json"
 BASE_PRESET = "cross"              # preset caché du CMakePresets.json du noyau (chaîne croisée)
@@ -57,97 +58,17 @@ GCC_MATCHER = {"owner": "lepton-gcc", "source": "gcc",
 API_QUERY = Path(".cmake/api/v1/query/client-lepton/query.json")
 API_REQUESTS = {"requests": [{"kind": "codemodel", "version": 2}]}
 _PROBE_SERIAL = re.compile(r"""^[^\s"'\\]+$""")
+# EP-4 (PA-E8) : espace portable. Chemins du rootstock par variable ; outils du poste dans le bloc de
+# réglages lepton.poste.<outil>, cités ailleurs par ${config:…} ; schémas copiés hors du venv.
+TRUNK_VAR = "${workspaceFolder:trunk}"       # tâches, launch, CMake Tools (résolus par VSCodium)
+FIRST_VAR = "${workspaceFolder}"             # clangd, vscode-xml : premier dossier = trunk (PA-1)
+POSTE_SETTING = "lepton.poste."
+SCHEMAS_DIR = Path(".lepton") / "schemas"    # <rootstock>/.lepton/schemas/, non versionné
 
 # Cœur (enum du schéma) → famille d'ISA du noyau (cmake/isa/) et cœur QEMU (-cpu)
 ISA_OF_CORE = {"cortex-m0plus": "armv6m", "cortex-m3": "armv7m", "cortex-m4f": "armv7m", "cortex-m7": "armv7m"}
 QEMU_CPU_OF_CORE = {"cortex-m0plus": "cortex-m0", "cortex-m3": "cortex-m3", "cortex-m4f": "cortex-m4",
                     "cortex-m7": "cortex-m7"}
-
-_CLANGD_NAME = re.compile(r"^clangd(?:-mp)?(?:-(\d+))?$")
-_CLANGD_VERSION = re.compile(r"clangd version (\d+)\.")
-
-
-# --------------------------------------------------------------------------
-# outils de l'hôte (NF-3 : résolus par le PATH, aucun préfixe codé en dur)
-# --------------------------------------------------------------------------
-def require_tool(name: str, why: str, *fallbacks: str) -> str:
-    """Premier de `name`, `fallbacks` trouvé dans le PATH ; sinon code 2 (EXIT_TOOL)."""
-    for candidate in (name, *fallbacks):
-        path = shutil.which(candidate)
-        if path is not None:
-            return path
-    names = " ou ".join((name, *fallbacks))
-    raise LeptonError(f"{name} absent du PATH ({why})", f"installer {names} et vérifier le PATH", EXIT_TOOL)
-
-
-def _gdb_has_python(gdb: str) -> bool:
-    try:
-        out = subprocess.run([gdb, "-nx", "-batch", "-ex", "python print('ok')"],
-                             capture_output=True, text=True, timeout=30).stdout
-    except (OSError, subprocess.SubprocessError):
-        return False
-    return out.strip() == "ok"
-
-
-def find_gdb() -> str:
-    """gdb de débogage (O9) : parmi les `arm-none-eabi-gdb` puis `gdb-multiarch` du PATH, le premier
-    construit avec Python (lepton-stacks de debug/gdbinit-lepton ; le gdb de l'Arm GNU Toolchain n'en a
-    pas) ; à défaut, le premier trouvé (avertissement) ; aucun : code 2."""
-    candidates: list[str] = []
-    seen = set()
-    for name in ("arm-none-eabi-gdb", "gdb-multiarch"):
-        for d in os.environ.get("PATH", "").split(os.pathsep):
-            path = shutil.which(name, path=d) if d else None
-            if path is not None and os.path.realpath(path) not in seen:
-                seen.add(os.path.realpath(path))
-                candidates.append(path)
-    if not candidates:
-        return require_tool("arm-none-eabi-gdb", "débogage", "gdb-multiarch")   # code 2 (EXIT_TOOL)
-    for gdb in candidates:
-        if _gdb_has_python(gdb):
-            return gdb
-    _warn(f"aucun gdb avec Python dans le PATH ; {candidates[0]} retenu (lepton-stacks indisponible ; "
-          "MacPorts arm-none-eabi-gdb +python313, Debian gdb-multiarch)")
-    return candidates[0]
-
-
-def find_clangd(explicit: str | None) -> str | None:
-    """clangd LLVM (PA-1) : `--clangd`, sinon le plus récent des `clangd`, `clangd-N`, `clangd-mp-N` du
-    PATH dont la version n'est pas celle d'Apple ; à défaut, `clangd` tel quel (avertissement)."""
-    if explicit:
-        if explicit.startswith("~"):   # D21 : chemin développé ; nom sans `/` cherché dans le PATH
-            explicit = str(expand_user(explicit, "--clangd"))
-        if "/" in explicit:            # D30 (PA-123) : relatif rendu absolu depuis le répertoire courant
-            explicit = os.path.abspath(explicit)
-        path = shutil.which(explicit) or (explicit if Path(explicit).is_file() else None)
-        if path is None:
-            raise LeptonError(f"--clangd « {explicit} » introuvable", "donner le chemin d'un exécutable clangd")
-        return path
-    best: tuple[int, str] | None = None
-    seen = set()
-    for d in os.environ.get("PATH", "").split(os.pathsep):
-        if not d or not Path(d).is_dir():
-            continue
-        for p in sorted(Path(d).iterdir()):
-            if not _CLANGD_NAME.match(p.name) or p.name in seen or not os.access(p, os.X_OK):
-                continue
-            seen.add(p.name)
-            try:
-                out = subprocess.run([str(p), "--version"], capture_output=True, text=True, timeout=10).stdout
-            except (OSError, subprocess.SubprocessError):
-                continue
-            m = _CLANGD_VERSION.search(out)
-            if m is None or "Apple" in out:
-                continue
-            if best is None or int(m.group(1)) > best[0]:
-                best = (int(m.group(1)), str(p))
-    if best is not None:
-        return best[1]
-    fallback = shutil.which("clangd")
-    _warn("aucun clangd LLVM trouvé dans le PATH" + (f" ; {fallback} retenu" if fallback else " ; clangd.path omis")
-          + " (PA-1 : clangd LLVM, ex. MacPorts clang-21, Debian clangd)")
-    return fallback
-
 
 # --------------------------------------------------------------------------
 # contexte : graine, BSP, presets du noyau
@@ -364,58 +285,99 @@ def workspace_folders(ctx: Context) -> list[dict]:
     return folders
 
 
+def _ws(ctx: Context, path: Path) -> str:
+    """Chemin d'un fichier du rootstock pour l'espace (EP-4, PA-E8) : sous le trunk, par
+    `${workspaceFolder:trunk}` ; ailleurs dans le rootstock, par `${workspaceFolder:trunk}/..` ; hors du
+    rootstock, absolu (exception du PA-E8)."""
+    for base, var in ((ctx.rs.trunk, TRUNK_VAR), (ctx.rs.path, f"{TRUNK_VAR}/..")):
+        try:
+            rel = path.relative_to(base)
+        except ValueError:
+            continue
+        return var if rel == Path(".") else f"{var}/{rel.as_posix()}"
+    return str(path)
+
+
+def _tool(key: str) -> str:
+    """Outil du poste cité par son réglage d'espace (`lepton.poste.<clé>`)."""
+    return "${config:" + POSTE_SETTING + key + "}"
+
+
+GCC_REF = f"{_tool('chaine')}/{GCC}"
+
+
+def poste_settings(tools: dict) -> dict:
+    """Bloc des valeurs du poste (fichier de poste, ou PATH sans greffon projet) : seules valeurs
+    propres à la machine dans l'espace ; lepton introuvable : commande `lepton` telle quelle."""
+    block = {POSTE_SETTING + k: tools[k] for k in TOOL_KEYS if tools.get(k) and k != "lepton"}
+    block[POSTE_SETTING + "lepton"] = tools.get("lepton") or "lepton"
+    return block
+
+
 def schema_settings(ctx: Context) -> dict:
-    """CFG-7 (N4) : manifestes JSON et XML mklepton associés aux schémas du paquet lepton (chemin
-    absolu résolu à la génération) ; complétion à la saisie (JSON intégré, lemminx), validation XML
+    """CFG-7 (N4) : manifestes JSON, fichier de poste et XML mklepton associés aux schémas copiés dans
+    `<rootstock>/.lepton/schemas/` (EP-4 : hors du venv de lepton) ; JSON relatif au fichier d'espace,
+    XML par le premier dossier (`trunk`). Complétion à la saisie (JSON intégré, lemminx), validation XML
     par lemminx. Validation JSON intégrée coupée (ENV-12 lot 4) : elle ne signale qu'en avertissement,
     l'extension Lepton signale en erreur (`lepton check --stdin`)."""
-    schemas = schemas_dir()
     patterns = [MKCONF_PATTERN]
     # graine de référence : XML du noyau seuls, tous de la forme mkconf_*.xml
     if ctx.graine is not None and not Path(ctx.graine["mklepton_xml"]).match(MKCONF_PATTERN.removeprefix("**/")):
         patterns.append(f"**/{ctx.graine['mklepton_xml']}")
     return {
-        "json.schemas": [{"fileMatch": [f"**/{name}"], "url": (schemas / SCHEMA_FILES[kind]).as_uri()}
-                         for name, kind in ((SCION_MANIFEST, "scion"), (SEED_MANIFEST, "seed"))],
-        "xml.fileAssociations": [{"pattern": p, "systemId": str(schemas / SCHEMA_FILES["mklepton"])}
+        "json.schemas": [{"fileMatch": [f"**/{name}"], "url": f"./{(SCHEMAS_DIR / SCHEMA_FILES[kind]).as_posix()}"}
+                         for name, kind in ((SCION_MANIFEST, "scion"), (SEED_MANIFEST, "seed"),
+                                            (POSTE_MANIFEST, "poste"))],
+        "xml.fileAssociations": [{"pattern": p,
+                                  "systemId": f"{FIRST_VAR}/../{(SCHEMAS_DIR / SCHEMA_FILES['mklepton']).as_posix()}"}
                                  for p in patterns],
         "json.validate.enable": False,
     }
 
 
+def write_schemas(rs: Rootstock) -> bool:
+    """Schémas du paquet lepton copiés dans `<rootstock>/.lepton/schemas/` (écriture si changé) : l'espace
+    ne cite plus le venv, une réinstallation de lepton ne le rend pas faux."""
+    changed = False
+    for name in SCHEMA_FILES.values():
+        text = (schemas_dir() / name).read_text(encoding="utf-8")
+        changed = _write_if_changed(rs.path / SCHEMAS_DIR / name, text) or changed
+    return changed
+
+
 def workspace_settings(ctx: Context, tools: dict, probe_serial: str | None = None) -> dict:
-    active = ctx.rs.build / ACTIVE_DIR
+    active = f"{TRUNK_VAR}/../build/{ACTIVE_DIR}"
     settings = {
         # Dossiers « git · … » : fichiers greffés masqués (ouverts par le trunk seul, IDE-4) ; restent
-        # visibles les fichiers non greffés et `scion/.scion/` de la graine. Le trunk n'a ni `scion/`
-        # ni `project/` à sa racine (`project/scion` : ancien format, retiré à EP-4).
-        "files.exclude": {"**/.DS_Store": True, "**/._*": True, f"{STEM_DIR}/[!.]*": True,
-                          f"{PROJECT_SUBPATH}/{STEM_DIR}": True},
+        # visibles les fichiers non greffés et `scion/.scion/` de la graine. Le trunk n'a pas de `scion/`.
+        "files.exclude": {"**/.DS_Store": True, "**/._*": True, f"{STEM_DIR}/[!.]*": True},
         "cmake.useCMakePresets": "always",
         "cmake.configureOnOpen": False,
         "cmake.ignoreCMakeListsMissing": True,
         "cmake.options.statusBarVisibility": "visible",   # sélecteur de preset (IDE-5, O11)
-        "cmake.copyCompileCommands": str(active / COMPILE_COMMANDS),
+        "cmake.copyCompileCommands": f"{active}/{COMPILE_COMMANDS}",
         # sources déclarées par les manifestes : CMake Tools n'édite aucun CMakeLists (O-b, ENV-12)
         "cmake.modifyLists.addNewSourceFiles": "no",
         "cmake.modifyLists.removeDeletedSourceFiles": "no",
-        "clangd.arguments": [f"--compile-commands-dir={active}", "--background-index",
-                             f"--query-driver={tools['gcc']}"],
-        "cortex-debug.armToolchainPath": str(Path(tools["gcc"]).parent),   # objdump, nm (gdb : gdbPath)
-        "cortex-debug.gdbPath": tools["gdb"],
+        # clangd ne développe pas ${workspaceFolder:trunk} (EP-0) : premier dossier
+        "clangd.arguments": [f"--compile-commands-dir={FIRST_VAR}/../build/{ACTIVE_DIR}", "--background-index",
+                             f"--query-driver={GCC_REF}"],
+        "cortex-debug.armToolchainPath": _tool("chaine"),   # objdump, nm (gdb : gdbPath)
+        "cortex-debug.gdbPath": _tool("gdb"),
     }
     if tools.get("clangd"):
-        settings["clangd.path"] = tools["clangd"]
+        settings["clangd.path"] = _tool("clangd")
     if tools.get("openocd"):
-        settings["cortex-debug.openocdPath"] = tools["openocd"]
+        settings["cortex-debug.openocdPath"] = _tool("openocd")
     if probe_serial:
         settings[PROBE_SERIAL_SETTING] = probe_serial
     settings.update(schema_settings(ctx))
+    settings.update(poste_settings(tools))
     return settings
 
 
 def _elf(ctx: Context, c: Configuration) -> str:
-    return str(ctx.build_dir(c) / "lepton.elf")
+    return _ws(ctx, ctx.build_dir(c) / "lepton.elf")
 
 
 def launch_configurations(ctx: Context, tools: dict, probe_serial: str | None = None) -> list[dict]:
@@ -424,20 +386,20 @@ def launch_configurations(ctx: Context, tools: dict, probe_serial: str | None = 
         if c.execution not in ("qemu", "carte"):
             continue                     # BSP non greffé (graine de référence) : aucun lancement
         preset = c.preset
-        common = {"type": "cortex-debug", "request": "launch", "cwd": str(ctx.rs.trunk),
-                  "executable": _elf(ctx, c), "gdbPath": tools["gdb"], "runToEntryPoint": "main",
+        common = {"type": "cortex-debug", "request": "launch", "cwd": TRUNK_VAR,
+                  "executable": _elf(ctx, c), "gdbPath": _tool("gdb"), "runToEntryPoint": "main",
                   "preLaunchTask": f"lepton : construire {preset}"}
         svd = ctx.svd_file(c)
         if svd is not None:
-            common["svdFile"] = str(svd)
+            common["svdFile"] = _ws(ctx, svd)
         if c.execution == "qemu":
             configs.append({"name": f"Déboguer {preset} (QEMU {c.bsp['qemu']['machine']})", **common,
-                            "servertype": "qemu", "serverpath": tools["qemu"],
+                            "servertype": "qemu", "serverpath": _tool("qemu"),
                             "cpu": QEMU_CPU_OF_CORE[c.bsp["coeur"]], "machine": c.bsp["qemu"]["machine"]})
         else:
             board = {"name": f"Déboguer {preset} (carte, OpenOCD)", **common,
-                     "servertype": "openocd", "serverpath": tools["openocd"],
-                     "configFiles": [str(ctx.bsp_file(c, f)) for f in c.bsp["openocd"]]}
+                     "servertype": "openocd", "serverpath": _tool("openocd"),
+                     "configFiles": [_ws(ctx, ctx.bsp_file(c, f)) for f in c.bsp["openocd"]]}
             if probe_serial:   # O8 : Cortex-Debug n'applique pas serialNumber à OpenOCD
                 board["openOCDLaunchCommands"] = [f"adapter serial {probe_serial}"]
             configs.append(board)
@@ -464,40 +426,40 @@ def mklepton_launch(ctx: Context, c: Configuration) -> dict:
     """Lancement hôte de mklepton (CodeLLDB) : arguments de lepton_generate() du noyau
     (cmake/mklepton.cmake), sauf -o et cwd, hors des sorties du preset ; le binaire peut manquer :
     la tâche préalable le construit."""
-    out = _mklepton_out(ctx, c)
-    args = ["-s", str(ctx.rs.trunk), "-o", str(out)]
+    out = _ws(ctx, _mklepton_out(ctx, c))
+    args = ["-s", TRUNK_VAR, "-o", out]
     if c.bsp.get("frequence_cpu"):
         args += ["--cpu-freq", str(c.bsp["frequence_cpu"])]
     if c.bsp.get("entete_config_noyau"):           # relatif au trunk, comme LEPTON_BOARD_KERNEL_CONFIG_HEADER
         header = SOURCE_ROOT / c.bsp["destination"] / c.bsp["entete_config_noyau"]
         args += ["--kernel-config-header", header.as_posix()]
     return {"name": f"Déboguer mklepton {c.board} ({PurePosixPath(c.mkconf).name})", "type": "lldb",
-            "request": "launch", "program": str(ctx.rs.build / HOST_PRESET / "mklepton"),
-            "args": [*args, c.mkconf], "cwd": str(out), "env": {"SOURCE_DATE_EPOCH": "0"},
+            "request": "launch", "program": _ws(ctx, ctx.rs.build / HOST_PRESET / "mklepton"),
+            "args": [*args, c.mkconf], "cwd": out, "env": {"SOURCE_DATE_EPOCH": "0"},
             "preLaunchTask": MKLEPTON_PREPARE}
 
 
-def _task(label: str, command: str, args: list[str], cwd: Path, **extra) -> dict:
+def _task(label: str, command: str, args: list[str], cwd: str, **extra) -> dict:
     task = {"label": label, "type": "process", "command": command, "args": args,
-            "options": {"cwd": str(cwd)}, "problemMatcher": []}
+            "options": {"cwd": cwd}, "problemMatcher": []}
     task.update(extra)
     return task
 
 
 def tasks(ctx: Context, tools: dict, probe_serial: str | None = None) -> list[dict]:
-    trunk = ctx.rs.trunk
-    cmake = tools["cmake"]
+    trunk, root = TRUNK_VAR, f"{TRUNK_VAR}/.."
+    cmake, lepton = _tool("cmake"), _tool("lepton")
     mk = MKLEPTON_TASK
-    gcc = {**GCC_MATCHER, "fileLocation": ["autoDetect", str(trunk)]}
+    gcc = {**GCC_MATCHER, "fileLocation": ["autoDetect", trunk]}
     result = [
-        _task("lepton : regreffer", tools["lepton"], ["graft", "-C", str(ctx.rs.path)], ctx.rs.path),
-        _task("lepton : vérifier", tools["lepton"], ["check", "-C", str(ctx.rs.path)], ctx.rs.path,
-              problemMatcher={**CHECK_MATCHER, "fileLocation": ["autoDetect", str(ctx.rs.path)]}),
+        _task("lepton : regreffer", lepton, ["graft", "-C", root], root),
+        _task("lepton : vérifier", lepton, ["check", "-C", root], root,
+              problemMatcher={**CHECK_MATCHER, "fileLocation": ["autoDetect", root]}),
         _task("lepton : configurer host", cmake, ["--preset", HOST_PRESET], trunk),
         _task(mk, cmake, ["--build", "--preset", HOST_PRESET, "--target", "mklepton"], trunk,
               dependsOn=["lepton : configurer host"], dependsOrder="sequence", problemMatcher=gcc),
     ]
-    outs = [str(_mklepton_out(ctx, c)) for c in mklepton_runs(ctx)]
+    outs = [_ws(ctx, _mklepton_out(ctx, c)) for c in mklepton_runs(ctx)]
     if outs:                                       # DBG-5 : répertoires de sortie des lancements hôtes
         result.append(_task(MKLEPTON_PREPARE, cmake, ["-E", "make_directory", *outs], trunk, dependsOn=[mk]))
     env = {"env": {"PYTHONDONTWRITEBYTECODE": "1"}}   # tests servis par le trunk : aucun __pycache__
@@ -508,7 +470,7 @@ def tasks(ctx: Context, tools: dict, probe_serial: str | None = None) -> list[di
         result.append(_task(build, cmake, ["--build", "--preset", preset], trunk,
                             dependsOn=[configure], group="build", problemMatcher=gcc))
         if c.execution == "qemu":
-            result.append(_task(f"lepton : QEMU {preset} (console série)", tools["qemu"],
+            result.append(_task(f"lepton : QEMU {preset} (console série)", _tool("qemu"),
                                 ["-M", c.bsp["qemu"]["machine"], "-kernel", _elf(ctx, c), "-nographic",
                                  "-monitor", "none", "-serial", "stdio"], trunk,
                                 dependsOn=[build], isBackground=False,
@@ -517,14 +479,14 @@ def tasks(ctx: Context, tools: dict, probe_serial: str | None = None) -> list[di
             if ctx.greffon_tests(c):                   # TST-2 : étiquette greffon:<nom> (PA-47 d'ENV-30)
                 suites.append(("tests des greffons", "greffon:"))
             for label, test_label in suites:
-                result.append(_task(f"lepton : {label} {preset}", tools["ctest"],
+                result.append(_task(f"lepton : {label} {preset}", _tool("ctest"),
                                     ["--preset", preset, "-L", test_label, "--output-on-failure"], trunk,
-                                    dependsOn=[build], group="test", options={"cwd": str(trunk), **env}))
+                                    dependsOn=[build], group="test", options={"cwd": trunk, **env}))
         elif c.execution == "carte":
-            cfgs = [a for f in c.bsp["openocd"] for a in ("-f", str(ctx.bsp_file(c, f)))]
+            cfgs = [a for f in c.bsp["openocd"] for a in ("-f", _ws(ctx, ctx.bsp_file(c, f)))]
             if probe_serial:
                 cfgs += ["-c", f"adapter serial {probe_serial}"]
-            result.append(_task(f"lepton : flasher {preset}", tools["openocd"],
+            result.append(_task(f"lepton : flasher {preset}", _tool("openocd"),
                                 [*cfgs, "-c", f"program {_elf(ctx, c)} verify reset exit"], trunk,
                                 dependsOn=[build]))
     return result
@@ -542,18 +504,11 @@ def render_workspace(ctx: Context, tools: dict, probe_serial: str | None = None)
     return f"// {NOTE}\n" + json.dumps(data, ensure_ascii=False, indent=2) + "\n"
 
 
-def host_tools(ctx: Context, clangd: str | None) -> dict:
+def needed_tools(ctx: Context) -> set[str]:
+    """Outils nécessaires à l'espace : de base, plus qemu ou openocd selon les exécutions."""
     executions = {c.execution for c in ctx.configurations}
-    tools = {"cmake": require_tool("cmake", "presets"), "ctest": require_tool("ctest", "tests"),
-             "gcc": require_tool("arm-none-eabi-gcc", "clangd --query-driver"),
-             "gdb": find_gdb(),
-             "lepton": shutil.which("lepton") or "lepton",
-             "clangd": find_clangd(clangd)}
-    if "qemu" in executions:
-        tools["qemu"] = require_tool("qemu-system-arm", "configuration qemu")
-    if "carte" in executions:
-        tools["openocd"] = require_tool("openocd", "configuration carte")
-    return tools
+    return set(BASE_TOOLS) | ({"qemu"} if "qemu" in executions else set()) | \
+        ({"openocd"} if "carte" in executions else set())
 
 
 # --------------------------------------------------------------------------
@@ -624,17 +579,24 @@ def write_api_queries(ctx: Context) -> None:
 def generate(args) -> int:
     rs = Rootstock.discover(args.rootstock)
     ctx = Context(rs)
-    tools = host_tools(ctx, args.clangd)
+    # EP-4 (PA-E8) : outils du fichier de poste du greffon projet, les absents détectés dans le PATH ;
+    # aucun greffon projet greffé (T11) : PATH à chaque génération. Détection avant toute écriture.
+    poste = Poste.of(rs, None if ctx.reference else ctx.graine["projet"]["nom"])
+    tools, creating = resolve_tools(poste, needed_tools(ctx), args.clangd)
+    workspace = rs.path / f"{ctx.project}.code-workspace"
+    serial = probe_serial(ctx, workspace, args.probe_serial)
 
+    if poste is not None:            # regreffe ci-dessous (graine de projet) ou par store (référence)
+        store(rs, poste, tools, creating, graft=ctx.reference)
     project_changed = False
     if not ctx.reference:            # graine de référence : rien n'est écrit (PA-23 Q3 ; T8, PA-E2 d'EP-1)
         presets = project_stem(rs, project_entry(rs, ctx.graine)) / PRESETS_FILE
         presets_changed = _write_if_changed(presets, json.dumps(render_presets(ctx), ensure_ascii=False, indent=2) + "\n")
-        project_changed = graft_project(rs, project_entry(rs, ctx.graine)) or presets_changed
+        grafted = graft_project(rs, project_entry(rs, ctx.graine))    # presets, fichier de poste nouveaux
+        project_changed = presets_changed or (grafted and not creating)
         if presets_changed:
             touch_link(rs.trunk / PRESETS_FILE)
-    workspace = rs.path / f"{ctx.project}.code-workspace"
-    serial = probe_serial(ctx, workspace, args.probe_serial)
+    write_schemas(rs)
     ws_changed = _write_if_changed(workspace, render_workspace(ctx, tools, serial))
     prime_active(ctx)
     write_api_queries(ctx)
@@ -656,6 +618,10 @@ def generate(args) -> int:
         else:
             _warn("configuration carte sans --probe-serial : OpenOCD prend la première sonde, "
                   "une seule carte branchée à la fois")
+    if poste is None:
+        _info("aucun greffon projet greffé : outils détectés dans le PATH, sans fichier de poste")
+    else:
+        _info(f"outils du poste : {rs.trunk / poste.rel} (lepton poste init --force pour les re-détecter)")
     if project_changed:
         _remind_commit(_git_root(presets.parent), "greffon projet")
     return EXIT_OK
