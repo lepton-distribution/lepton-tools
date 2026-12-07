@@ -21,7 +21,7 @@
       "Bash(git clone*-u *)",
       "Bash(git clone*--config*)",
       "Bash(git clone*-c *)",
-      "Bash(git clone*ext::*)"
+      "Bash(git clone*ext::* *)"
     ]
   },
   "hooks": {
