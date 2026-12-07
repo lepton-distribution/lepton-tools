@@ -3,7 +3,10 @@
 import * as path from "node:path";
 import * as vscode from "vscode";
 import { Diagnostics } from "./diagnostics";
-import { EXIT_OK, OwnerResult, ScionRef, StatusResult, inputPath, parseJson } from "./lepton";
+import {
+  EXIT_OK, OwnerResult, ProbeListResult, ScionRef, StatusResult, inputPath, parseJson, probeListArgs, probeSetArgs,
+  soleProbe, suggestCardName,
+} from "./lepton";
 import { LeptonRunner } from "./runner";
 
 const t = (message: string, ...args: (string | number)[]) => vscode.l10n.t(message, ...args);
@@ -32,6 +35,8 @@ export class Commands {
       // L3-5 : résultat dans *Problèmes* (F5), annoncé par une notification
       ["lepton.check", () => this.diagnostics.checkAll(true)],
       ["lepton.generate", () => this.runner.run(t("generate"), ["generate"])],
+      // EP-6 : inputs de type command des lancements et des tâches « flasher » sans carte déclarée
+      ["lepton.choisirSonde", (args?: { bsp?: string; sonde?: string }) => this.choisirSonde(args)],
     ];
     for (const [id, fn] of table) {
       context.subscriptions.push(vscode.commands.registerCommand(id, fn));
@@ -93,6 +98,58 @@ export class Commands {
       return undefined;
     }
     return [...(version ? ["--version", version] : []), ...(sub ? ["--path", sub] : [])];
+  }
+
+  // ------------------------------------------------------------------ sondes (EP-6)
+
+  /** Numéro de série de la sonde d'un lancement sans carte déclarée (`${input:…}`) : une seule sonde
+   *  du type connectée → sans question ; plusieurs → liste, puis mémorisation facultative par
+   *  `lepton probe set` (lepton régénère l'espace) ; aucune → message, lancement annulé. */
+  private async choisirSonde(args?: { bsp?: string; sonde?: string }): Promise<string | undefined> {
+    const result = await this.runner.exec(probeListArgs(args?.sonde));
+    const list = result && result.code === EXIT_OK ? parseJson<ProbeListResult>(result) : undefined;
+    if (!list?.sondes) {
+      vscode.window.showErrorMessage(t("lepton probe list --json: unreadable output"));
+      return undefined;
+    }
+    const sole = soleProbe(list.sondes);
+    if (sole === null) {
+      vscode.window.showErrorMessage(t("No {0} probe connected: launch cancelled (lepton probe list).",
+        args?.sonde ?? ""));
+      return undefined;
+    }
+    if (sole) {
+      return sole;
+    }
+    const items = list.sondes.map((p) => ({
+      label: p.serie,
+      description: [p.modele, p.port].filter(Boolean).join(" · "),
+      detail: p.carte ? t("board {0} ({1})", p.carte, p.bsp.join(", ")) : t("board not declared"),
+      probe: p,
+    }));
+    const chosen = await vscode.window.showQuickPick(items, {
+      placeHolder: t("Several probes connected: probe of {0}", args?.bsp ?? "?"), ignoreFocusOut: true });
+    if (!chosen) {
+      return undefined;
+    }
+    if (args?.bsp) {
+      const remember = t("Remember for {0} (lepton probe set)", args.bsp);
+      const answer = await this.pick([remember, t("This time only")], t("Probe {0}", chosen.label));
+      if (answer === remember) {
+        let name = chosen.probe.carte ?? undefined;
+        if (!name) {
+          const taken = [...list.sondes.map((p) => p.carte), ...list.absentes.map((c) => c.nom)];
+          name = (await vscode.window.showInputBox({
+            prompt: t("Board name (lowercase letters, digits, hyphens), shown in launch names"),
+            value: suggestCardName(args.bsp, taken), ignoreFocusOut: true }))?.trim();
+        }
+        if (name) {
+          await this.runner.run(t("remember probe {0}", chosen.label),
+            probeSetArgs(chosen.probe, args.bsp, name, args.sonde));
+        }
+      }
+    }
+    return chosen.label;
   }
 
   // ------------------------------------------------------------------ graine (GRA)

@@ -5,7 +5,8 @@ import { tmpdir, userInfo } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import {
-  EXIT_FAILURE, EXIT_INTERRUPT, diagnosticMessage, foreignHome, inputPath, lastMessage, parseJson, placeOf,
+  EXIT_FAILURE, EXIT_INTERRUPT, ProbeInfo, diagnosticMessage, foreignHome, inputPath, lastMessage, parseJson, placeOf,
+  probeListArgs, probeSetArgs, soleProbe, suggestCardName,
   resolveLepton, runLepton,
 } from "../src/lepton";
 
@@ -138,4 +139,32 @@ test("sortie JSON de check lue telle quelle", () => {
   const out = { files: ["g.json"], anomalies: [{ file: "g.json", location: "/", message: "m", line: 1, column: 1,
     end_line: 1, end_column: 2 }] };
   assert.deepEqual(parseJson({ code: 1, stdout: JSON.stringify(out), stderr: "" }), out);
+});
+
+// ---------------------------------------------------------------- EP-6 : choix de la sonde au lancement
+const probe = (serie: string, carte: string | null = null, bsp: string[] = []): ProbeInfo =>
+  ({ sonde: "stlink", modele: "STLINK-V3", serie, vid_pid: "0483:374E", port: null, carte, bsp });
+
+test("probeListArgs : filtre du type de sonde du BSP", () => {
+  assert.deepEqual(probeListArgs("cmsis-dap"), ["probe", "list", "--json", "--sonde", "cmsis-dap"]);
+  assert.deepEqual(probeListArgs(""), ["probe", "list", "--json"]);
+  assert.deepEqual(probeListArgs(), ["probe", "list", "--json"]);
+});
+
+test("soleProbe : aucune → null, une → son numéro, plusieurs → liste", () => {
+  assert.equal(soleProbe([]), null);
+  assert.equal(soleProbe([probe("A1")]), "A1");
+  assert.equal(soleProbe([probe("A1"), probe("B2")]), undefined);
+});
+
+test("suggestCardName : nom du BSP, suffixé s'il est pris", () => {
+  assert.equal(suggestCardName("nucleo-wl55jc1", [null, "f429"]), "nucleo-wl55jc1");
+  assert.equal(suggestCardName("nucleo-wl55jc1", ["nucleo-wl55jc1", "nucleo-wl55jc1-2"]), "nucleo-wl55jc1-3");
+});
+
+test("probeSetArgs : carte nouvelle, ou BSP ajouté à la carte qui nomme déjà la sonde", () => {
+  assert.deepEqual(probeSetArgs(probe("B2"), "nucleo-wl55jc1", "wl55-b"),
+    ["probe", "set", "wl55-b", "--bsp", "nucleo-wl55jc1", "--serie", "B2"]);
+  assert.deepEqual(probeSetArgs(probe("C3", "f429", ["nucleo-f429zi"]), "nucleo-f439zi", "ignoré", "stlink"),
+    ["probe", "set", "f429", "--bsp", "nucleo-f429zi,nucleo-f439zi", "--serie", "C3", "--sonde", "stlink"]);
 });
