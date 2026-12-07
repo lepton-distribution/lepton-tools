@@ -214,3 +214,87 @@ après sur la copie (binaires identiques en sections et symboles).
    test du BSP `nucleo-wl55jc1` prend la seconde carte du BSP dans `.lepton/sondes.cmake` quand
    `LEPTON_RADIO_PEER_STLINK_SERIAL` est vide. Le BSP est touché et publié.
 6. Reste du §2 (§2.2, §2.5, §2.8, §2.9) tel quel.
+
+## 4. Implémentation
+
+### 4.1 lepton-tools (`espace-projet/ep-6`)
+- Schéma `poste` : bloc `cartes` (`propertyNames` `^[a-z0-9][a-z0-9-]*$` ; `serie`, `bsp` liste non
+  vide, `sonde` facultative), exemple valide complété, 3 exemples invalides (nom, numéro, BSP vide) ;
+  numéros factices.
+- `lepton/probes.py` (nouveau) : énumération `ioreg` (plist, arbre entier, port du descendant) et
+  `/sys/bus/usb/devices` ; type par VID:PID ; cartes, `render_cmake` ; commandes `probe list`, `set`,
+  `unset` (`set` et `unset` régénèrent).
+- `lepton/poste.py` : lecture brute validée (`read_data`), bloc `cartes` conservé par toute réécriture
+  des outils, `set_card`.
+- `lepton/generate.py` : `board_targets` (par sonde admise : une cible par carte ; sans carte :
+  `--probe-serial`, sinon `${input:…}`), `inputs` de `launch` et `tasks`, `.lepton/sondes.cmake`
+  écrit à chaque génération (en-tête seul sans carte), messages par carte.
+- lepton **0.5.0** ; `--probe-serial` et `lepton.probeSerial` gardés (PA-E12 (4)).
+- Extension **0.6.0** : `lepton.choisirSonde` (`src/commands.ts`), fonctions pures `probeListArgs`,
+  `soleProbe`, `suggestCardName`, `probeSetArgs` (`src/lepton.ts`, 4 tests `node:test`), commande
+  masquée de la palette, traductions ; `dist/lepton-0.6.0.vsix`.
+- Tests : `tests/test_probes.py` (10 tests : énumération simulée, cartes, surcharge, choix au
+  lancement, `probe set/list/unset`, aucun numéro versionné) ; `test_probe_serial_kept_in_workspace`
+  adapté (sans numéro : choix au lancement au lieu de l'avertissement).
+
+### 4.2 Noyau et BSP (copie d'essai `essais/ep-6-copie`, branches `espace-projet/ep-6`)
+| Dépôt | Commit |
+| --- | --- |
+| noyau | 601f89e `_lepton_sonde_cfg` : `LEPTON_POSTE_SONDES`, `LEPTON_BOARD_PROBE_SERIALS` (3495f9e corrigé par `--amend`, §5) |
+| `nucleo-wl55jc1` | c7b0dad test radio : carte paire = seconde carte (manifeste inchangé, 1.1.0) |
+
+### 4.3 Essais sans flash sur la copie
+Cinq cartes déclarées par `lepton probe set` (samd21 sans `--serie` : seule sonde CMSIS-DAP
+connectée) ; `lepton probe list` : chaque sonde avec sa carte. Configuration (`cmake --preset`) :
+| Preset | Relevé |
+| --- | --- |
+| `nucleo-f439zi-embos` | carte f429zi (même carte que `nucleo-f429zi`), cfg à numéro « carte f429zi, fichier de sondes du poste » |
+| `stm32f746g-disco-embos` | carte f746g |
+| `samd21-xplained-pro-freertos` | carte samd21, interface `sonde-cmsis-dap.cfg` |
+| `nucleo-wl55jc1-embos` | carte wl55-a ; test radio : paire wl55-b (cfg `openocd-nucleo-wl55jc1-paire.cfg`) |
+| idem, `-DLEPTON_BOARD_PROBE_SERIAL=<B>` | B retenue (« LEPTON_BOARD_PROBE_SERIAL ») ; paire A |
+| idem, `-DLEPTON_POSTE_SONDES=/nonexistent` | cfg composée sans numéro (comportement d'EP-5) |
+`sondes.cmake` figure dans les dépendances de reconfiguration de `build.ninja`.
+
+## 5. Oracle (skill `lepton-oracle`, `scripts/oracle/rejouer-oracle.sh` sur la copie)
+`oracles/ep-6-avant/` (avant toute écriture dans les clones de la copie) et `oracles/ep-6-apres/`,
+mêmes arguments qu'en EP-5 (6 presets `--qemu`, 10 `--carte`).
+
+Premier passage après : **10 presets carte en échec de construction** — `ninja: error: build.ninja:2023:
+…/.lepton/sondes.cmake is defined as an output multiple times`. Cause : le lecteur ajoutait le fichier à
+`CMAKE_CONFIGURE_DEPENDS` alors que `include()` l'inscrit déjà aux dépendances de configuration ; le
+doublon est refusé par ninja. Les essais du §4.3 n'avaient fait que configurer. Correction : ligne
+retirée (commit de la copie modifié, 3495f9e → 601f89e, branche non publiée) ; construction de
+`nucleo-f429zi-embos` verte, `touch .lepton/sondes.cmake` relance CMake (« Re-running CMake »).
+
+Second passage après : **tout a réussi**.
+
+| Preset | Sections/symboles | Empreinte | Fumée | Banc KAL | Écarts expliqués |
+| --- | --- | --- | --- | --- | --- |
+| 10 presets carte | identiques (`comparer-oracle.py` code 0) | non comparée | — | — | — |
+| 6 presets QEMU | identiques (code 0) | non comparée | verte | vert | — |
+| host | — | empreintes de mklepton identiques | — | ctest hôte vert | — |
+
+Les journaux `construction.log` des presets carte d'après portent le message « sonde de la carte » :
+numéros abrégés après coup (`sed`, numéros seulement) pour le critère « aucun numéro versionné ».
+
+## 6. Validation à plusieurs sondes (PA-E13, 2026-12-07)
+Écriture flash autorisée (`STATUS.md` §Décisions, PA-E13 (flash)). Cinq cartes branchées ensemble ;
+binaires de `essais/ep-6-copie` (oracle après) ; lepton 0.5.0 (pipx, branche), extension 0.6.0.
+Cartes déclarées par `lepton probe set` (§4.3).
+
+### 6.1 Ligne de commande (session)
+- `lepton probe list` : 5 sondes, chacune avec son type, son port et sa carte.
+- Les 12 tâches « lepton : flasher … » de l'espace, arguments développés comme par VSCodium : code 0,
+  `** Verified OK **` ; chaque tâche annonce « Lepton : carte <carte>, sonde <n°> » et OpenOCD détecte
+  le cœur attendu (f429zi ×4 dont les 2 images `nucleo-f439zi` : Cortex-M4 `stm32f4x` ; f746g ×2 :
+  Cortex-M7 ; samd21 ×2 : `Serial# = ATML…3505`, Cortex-M0+ ; wl55-a ×2 et wl55-b ×2 : `stm32wlx.cpu0`).
+- Cible CMake `flash`, cache sans `-DLEPTON_BOARD_PROBE_SERIAL` : `nucleo-f429zi-embos`,
+  `stm32f746g-disco-freertos`, `samd21-xplained-pro-embos`, `nucleo-wl55jc1-freertos` : « sonde demandée
+  <n°> (carte <carte>, fichier de sondes du poste) », bon cœur, `Verified OK`.
+- Test radio `nucleo-wl55jc1.radio` (embOS), ports console seuls en `-D` : carte paire wl55-b tirée
+  du fichier de sondes ; **Passed** (81 s).
+
+### 6.2 VSCodium (utilisateur)
+(à faire : un lancement par carte ; choix au lancement et mémorisation sur f746g, retirée du fichier
+par `lepton probe unset` ; non-régression une carte branchée, aucune carte déclarée)
