@@ -294,3 +294,137 @@ lepton **0.4.0** (champ de schéma, lancements et tâches par sonde) ; noyau : a
 Par carte : flash et débogage par la voie composée (sonde intégrée) depuis VSCodium, et cible CMake
 `flash` (`cmake --build --preset <preset> --target flash`) ; F746G : durée du flash avant/après.
 Non-régression : `launch` et tâches QEMU identiques ; oracle binaire ; `lepton check` 0.
+
+## 5. Implémentation
+
+### 5.1 lepton-tools (`espace-projet/ep-5`)
+- Schéma `greffon` : `openocd_cible` (BSP seulement ; exige `openocd` et `sonde`) ; `sonde` texte ou
+  liste sans doublon (`$defs/famille_sonde`) ; liste de plus d'une sonde → `openocd_cible` exigé.
+  Exemples : `greffon-bsp-nucleo-f429zi-cible.json` (valide), `invalides/bsp-sondes-sans-cible.json`,
+  `invalides/bsp-cible-sans-openocd.json`. `dependentRequired` écarté au profit de `if`/`then` : le
+  test des mots-clés traduits (`test_diagnostics.py`) le refusait.
+- `generate.py` : `bsp_probes`, `board_runs`, `missing_probe_files` ; un lancement « Déboguer <preset>
+  (carte, OpenOCD, <sonde>) » et une tâche « lepton : flasher <preset> (<sonde>) » par sonde ;
+  avertissement si une interface manque au trunk. `checks.py` : `openocd_cible` contrôlé comme
+  `openocd` (fichier présent). Gabarit BSP et `scion new --from` : `openocd_cible` repris.
+- lepton **0.4.0** ; README, `EXIGENCES.md` §EP-5.
+- Tests : 3 nouveaux dans `test_generate.py` (composition, noyau antérieur, forme antérieure) ;
+  libellés mis à jour dans 3 fichiers. Rejoués sur `main` : les 3 nouveaux et les 4 adaptés échouent.
+- Écart : code écrit avant les tests (comme en EP-4) ; preuve d'échec sur `main` faite ensuite.
+
+### 5.2 Noyau et BSP (copie d'essai `essais/ep-5-copie`, branches `espace-projet/ep-5`)
+Faits relevés à l'implémentation :
+- Le `.gitignore` racine du noyau ignore tout répertoire `debug/` (`[Dd]ebug/`, l. 426) :
+  `gdbinit-lepton` y est suivi par ajout forcé ; les 3 fichiers de sonde aussi (`git add -f`). Sans
+  cela scion ne les greffe pas (filtre E1).
+- H9 touche aussi les BSP QEMU an386 et an500 (ils posent la référence FTP) : **7 BSP** modifiés au
+  total, et non 5 comme écrit au §4.6 (5 pour la cible, 5 pour H9, 3 pour les deux).
+- OpenOCD 0.12 (Jim Tcl) : `[file dirname [info script]]` donne le répertoire du fichier en cours, chemin
+  du trunk ; le `source` relatif de la cible marche (essai sans matériel).
+
+| Dépôt | Commits |
+| --- | --- |
+| noyau | cc9a942 interfaces de sonde, lecteur (`openocd_cible`, `sonde`, `LEPTON_BOARD_PROBE`, `_lepton_sonde_composee`) ; cad7376 H9 (`firmware.cmake`) |
+| nucleo-f429zi, nucleo-f439zi, stm32f746g-disco | cible + cfg `openocd` + manifeste 1.1.0 ; H9 |
+| nucleo-wl55jc1, samd21-xplained-pro | cible + cfg `openocd` + manifeste 1.1.0 |
+| qemu-mps2-an386, qemu-mps2-an500 | H9 |
+
+### 5.3 Essais sur la copie (sans matériel)
+- Configuration (5 presets carte et QEMU) : cible `flash` = `openocd -f <build>/openocd-<bsp>-<sonde>.cfg`
+  (interface du trunk + cible du BSP) ; avec `LEPTON_BOARD_PROBE_SERIAL` : cfg à numéro qui source la
+  cfg composée ; `LEPTON_BOARD_PROBE=jlink` sur nucleo-f429zi : erreur « sonde non admise ». Avant :
+  `oracles/ep-5-avant/flash-commandes.txt`.
+- H9 : références dérivées = références d'avant (f429zi → `etc/nucleo-f439zi/.boot`, f746g, qemu-mps2).
+- OpenOCD sans matériel (`-c shutdown`) : 4 cfg composées et 7 cfg `openocd` réécrites lues sans
+  erreur ; composition `sonde-jlink.cfg` + cible F4 lue sans erreur.
+- `lepton check` (0.4.0) : code 0. `lepton generate` : lancements et tâches hors carte identiques à
+  ceux de lepton 0.3.0 (13 lancements, 59 tâches), réglages et dossiers identiques ; 10 lancements et
+  10 tâches carte par la voie composée.
+
+### 5.4 Oracle (skill `lepton-oracle`, `scripts/oracle/rejouer-oracle.sh` sur la copie)
+`oracles/ep-5-avant/` (avant toute écriture dans les clones de la copie) et `oracles/ep-5-apres/`,
+mêmes arguments (6 presets `--qemu`, 10 `--carte`) : **tout a réussi** les deux fois.
+
+| Preset | Sections/symboles | Empreinte | Fumée | Banc KAL | Écarts expliqués |
+| --- | --- | --- | --- | --- | --- |
+| 10 presets carte | identiques (`comparer-oracle.py` code 0) | différente | — | — | date de construction (comme EP-3 §5, hors date figée) |
+| 6 presets QEMU | identiques (code 0) | différente | verte | an386 19/19 (embos, freertos), `-soft` 15/15, an500 18/18 | idem |
+| host | — | empreintes de mklepton identiques | — | ctest hôte vert | — |
+
+Aucun écart de section ni de symbole : la cfg OpenOCD et la référence FTP n'entrent pas dans la
+construction.
+
+## 6. Validation sur cartes (PA-E11, 2026-12-07)
+Copie `essais/ep-5-copie` (noyau et BSP des branches `espace-projet/ep-5`), lepton 0.4.0 (pipx, branche),
+extension 0.5.6, Cortex-Debug 1.13.0-pre6, OpenOCD 0.12.0 ; espace ouvert dans VSCodium par
+l'utilisateur ; une carte branchée à la fois, sans `lepton.probeSerial`. Presets `embos`.
+
+### 6.1 NUCLEO-F429ZI (ST-LINK/V2-1 0672FF495252717267243842, `/dev/cu.usbmodem1454303`)
+- Cible CMake `flash` (session) : `openocd -f <build>/openocd-nucleo-f429zi-stlink.cfg -c "program …
+  verify reset exit"` → `** Verified OK **`, 7,0 s.
+- Tâche « lepton : flasher nucleo-f429zi-embos (ST-LINK) » (utilisateur) : conforme.
+- « Déboguer nucleo-f429zi-embos (carte, OpenOCD, ST-LINK) » (utilisateur) : arrêt sur `main`,
+  périphériques lisibles (SVD) ; serveur : `/opt/local/bin/openocd -c "gdb_port 50000" … -s <trunk>
+  -f …/openocd-helpers.tcl -f <trunk>/debug/openocd/sonde-stlink.cfg
+  -f <trunk>/sys/root/src/kernel/dev/bsp/nucleo-f429zi/debug/openocd-nucleo-f429zi-cible.cfg` ;
+  objdump et nm de la chaîne (`armToolchainPath`), gdb `/opt/local/bin/arm-none-eabi-gdb`.
+- Premier lancement de l'utilisateur fait par erreur sur « Déboguer nucleo-f439zi-embos » : conforme
+  aussi sur cette carte (cible `nucleo-f439zi/…/openocd-nucleo-f439zi-cible.cfg`) ; la F439ZI n'a pas
+  d'autre validation sur carte.
+- Essai `openocdPath` (§2.8) : lancement d'essai sans `serverpath` →
+  `Launching gdb-server: /opt/local/bin/openocd …` : `cortex-debug.openocdPath` =
+  `${config:lepton.poste.openocd}` **développé** ; la forme reste telle quelle (PA-E1 « openocdPath »
+  clos). Lancement d'essai retiré à la prochaine génération.
+
+### 6.2 STM32F746G-DISCO (ST-LINK/V2-1 0671FF495351885087181231)
+- Durée du flash (§4.7) : ancienne cfg de `<ROOTSTOCK>` (`board/stm32f746g-disco.cfg`) 4,8 s, adaptateur
+  à 1800 kHz tout du long (le `reset-init` de la carte remplace celui de la cible) ; nouvelle, cible
+  CMake `flash` (cfg composée) 5,0 s, cmake et ninja compris, adaptateur monté à 4000 kHz par le
+  `reset-init` de `target/stm32f7x.cfg`. Les deux `** Verified OK **`. **Pas de ralentissement** :
+  la réserve du §4.7 tombe.
+- Tâche « lepton : flasher stm32f746g-disco-embos (ST-LINK) » (utilisateur) : conforme.
+- « Déboguer stm32f746g-disco-embos (carte, OpenOCD, ST-LINK) » (utilisateur) : arrêt sur `main`,
+  périphériques lisibles ; serveur `… -f <trunk>/debug/openocd/sonde-stlink.cfg
+  -f <trunk>/sys/root/src/kernel/dev/bsp/stm32f746g-disco/debug/openocd-stm32f746g-disco-cible.cfg`.
+
+### 6.3 NUCLEO-WL55JC1, carte B (STLINK-V3 004F003E3431510937393937)
+- Cible CMake `flash` (session) : cfg composée `openocd-nucleo-wl55jc1-stlink.cfg` → `** Verified OK **`, 6,4 s.
+- Tâche « lepton : flasher nucleo-wl55jc1-embos (ST-LINK) » (utilisateur) : conforme.
+- « Déboguer nucleo-wl55jc1-embos (carte, OpenOCD, ST-LINK) » (utilisateur) : arrêt sur `main`,
+  périphériques lisibles ; serveur `… -f <trunk>/debug/openocd/sonde-stlink.cfg
+  -f <trunk>/sys/root/src/kernel/dev/bsp/nucleo-wl55jc1/debug/openocd-nucleo-wl55jc1-cible.cfg`.
+- Test radio à deux cartes (cfg de la carte paire sur `LEPTON_BOARD_OPENOCD_CFG_BSP`) : non rejoué
+  (une carte à la fois) ; la cfg paire source désormais la cfg composée (§4.4).
+
+### 6.4 SAMD21 Xplained Pro (EDBG CMSIS-DAP ATML2130021800003505)
+- Cible CMake `flash` (session) : cfg composée `openocd-samd21-xplained-pro-cmsis-dap.cfg`, SWD (transport
+  fixé par la cible) → `** Verified OK **`, 23,0 s (EDBG, CMSIS-DAP v1 par HID).
+- Tâche « lepton : flasher samd21-xplained-pro-embos (CMSIS-DAP) » (utilisateur) : conforme.
+- « Déboguer samd21-xplained-pro-embos (carte, OpenOCD, CMSIS-DAP) » (utilisateur) : arrêt sur `main`,
+  périphériques lisibles ; serveur `… -f <trunk>/debug/openocd/sonde-cmsis-dap.cfg
+  -f <trunk>/sys/root/src/kernel/dev/bsp/samd21-xplained-pro/debug/openocd-samd21-xplained-pro-cible.cfg`.
+
+ST-LINK (3 cartes) et CMSIS-DAP (1 carte) couverts.
+
+### 6.5 Non-régression QEMU
+- « Déboguer qemu-mps2-an386-embos (QEMU mps2-an386) » (utilisateur) : arrêt sur `main` ; serveur
+  `/opt/local/bin/qemu-system-arm -cpu cortex-m4 -machine mps2-an386 … -kernel <build>/qemu-mps2-an386-embos/lepton.elf`.
+- Lancements et tâches QEMU de l'espace : identiques à ceux de lepton 0.3.0 (§5.3) ; fumée et banc KAL
+  verts (§5.4).
+
+## 7. Propositions pour le PA-E11, second temps (non validées)
+1. Rapport accepté : critères de l'étape atteints (§5 et §6). Écarts : code avant tests (§5.1) ;
+   7 BSP touchés et non 5 (§5.2) ; fichiers de sonde du noyau ajoutés par `git add -f` (§5.2) ;
+   F439ZI validée par un lancement fait par erreur sur la carte F429ZI (§6.1).
+2. Publication (PA-P), dans l'ordre du §4.6 :
+   (a) lepton-tools : commit de fin de session, fusion `--no-ff` d'`espace-projet/ep-5` dans `main`,
+   push de `main` ;
+   (b) noyau : branche `espace-projet/ep-5` rapatriée de la copie par `fetch` dans le clone de
+   `<ROOTSTOCK>`, fusion `--no-ff` dans `master`, push ;
+   (c) 7 BSP : idem, un par un ;
+   (d) `<ROOTSTOCK>` : `scion graft` (fichiers nouveaux), `lepton generate`, `lepton check` 0 ;
+   pipx depuis `main`.
+3. Essais : `essais/ep-5-copie` supprimé par `scripts/supprimer-essai.sh` après la publication.
+4. Hors-plan : H1 mis à jour (sonde `jlink` = OpenOCD libellé J-Link ; interface `sonde-jlink.cfg`
+   prête, non validée ; ajout de `jlink` à la liste `sonde` d'un BSP quand une sonde sera validée) ;
+   H9 fait ; H10 ajouté (serveurs `stlink`, `pyocd`, `stutil`, `bmp`, `pe`).
