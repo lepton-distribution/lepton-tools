@@ -26,7 +26,7 @@ from lepton.validation import POSTE_MANIFEST, Anomaly, locate, validate_data, va
 
 KERNEL_PRESETS = "CMakePresets.json"   # presets du greffon noyau, à la racine du trunk
 # Champs de manifeste qui désignent des fichiers relatifs à la destination
-FILE_FIELDS = ("vecteurs", "remplacants_forts", "demarrage", "openocd")
+FILE_FIELDS = ("vecteurs", "remplacants_forts", "demarrage", "openocd", "openocd_cible")
 SINGLE_FILE_FIELDS = ("script_liens", "entete_config_noyau", "svd")
 OBJECT_FIELDS = ("demarrage", "vecteurs", "remplacants_forts")
 # Caractères qu'une définition de compilation ne transmet pas (O16) : séparateur de liste CMake,

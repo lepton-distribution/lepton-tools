@@ -16,6 +16,7 @@
   "sources": {{sources}},
   "dependances": {{dependencies}},
   "openocd": {{openocd}},
+  "openocd_cible": {{openocd_target}},
   "sonde": {{probe}},
   "svd": {{svd}},
   "qemu": {{qemu}},

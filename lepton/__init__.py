@@ -1,6 +1,6 @@
 """Outil lepton : environnement de développement Lepton, client de scion (ENV-8)."""
 
-__version__ = "0.3.0"   # EP-4 : espace portable, fichier de poste, lepton poste init (PA-E8)
+__version__ = "0.4.0"   # EP-5 : sonde et cible OpenOCD composées, un lancement par sonde (PA-E10)
 
 # Version minimale de scion (ENV-7 : seed-scion-add/remove, graft --scion, graft-remove ;
 # ENV-15 : fichiers ignorés par git non greffés, fichiers tolérés du trunk ;

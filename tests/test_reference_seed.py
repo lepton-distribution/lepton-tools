@@ -75,16 +75,16 @@ def test_reference_generate(reference, tools, capsys):  # noqa: F811
     assert ws["folders"][1]["name"] == "git · graine graine"   # nom du répertoire de la graine (Q2)
     launch = {c["name"]: c for c in ws["launch"]["configurations"] if c["type"] == "cortex-debug"}
     assert set(launch) == {"Déboguer board-q-freertos (QEMU mps2-an386)", "Déboguer board-q-embos (QEMU mps2-an386)",
-                           "Déboguer board-c-embos (carte, OpenOCD)"}
+                           "Déboguer board-c-embos (carte, OpenOCD, ST-LINK)"}
     q = launch["Déboguer board-q-embos (QEMU mps2-an386)"]
     assert q["cpu"] == "cortex-m4" and q["executable"] == str(reference / "build" / "board-q-embos" / "lepton.elf")
-    assert launch["Déboguer board-c-embos (carte, OpenOCD)"]["configFiles"] == [
+    assert launch["Déboguer board-c-embos (carte, OpenOCD, ST-LINK)"]["configFiles"] == [
         str(reference / "trunk/sys/root/src/kernel/dev/bsp/board-c/openocd/board-c.cfg")]
     labels = [t["label"] for t in ws["tasks"]["tasks"]]
     assert [l for l in labels if "absente" in l] == ["lepton : configurer absente-embos",
                                                      "lepton : construire absente-embos"]
     assert "lepton : QEMU board-q-freertos (console série)" in labels
-    assert "lepton : flasher board-c-embos" in labels
+    assert "lepton : flasher board-c-embos (ST-LINK)" in labels
     configure = next(t for t in ws["tasks"]["tasks"] if t["label"] == "lepton : configurer board-q-embos")
     assert configure["args"] == ["--preset", "board-q-embos"]     # preset du noyau tel quel
     assert ws["settings"]["xml.fileAssociations"][0]["pattern"] == "**/mkconf_*.xml"

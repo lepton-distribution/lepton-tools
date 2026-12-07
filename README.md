@@ -113,7 +113,12 @@ SPUSBDataType`, Debian : `lsusb -v`), conservé dans l'espace aux générations 
 `--probe-serial ""` le retire (`doc/devenv/rapports/env-9-r4.md`). Ce réglage vaut pour l'éditeur
 (lancement, tâche « flasher ») ; la construction a le sien, `-DLEPTON_BOARD_PROBE_SERIAL=SERIE` à la
 configuration du preset (cible `flash`, tests sur carte ; tout BSP à champ `openocd`, ENV-45,
-`doc/devenv/rapports/env-45-sonde.md`) : donner le même numéro aux deux. gdb : le premier
+`doc/devenv/rapports/env-45-sonde.md`) : donner le même numéro aux deux. Sonde (EP-5) : un
+lancement « Déboguer <preset> (carte, OpenOCD, <sonde>) » et une tâche « lepton : flasher <preset>
+(<sonde>) » par sonde admise par le BSP (`sonde`, chaîne ou liste) ; le choix se fait dans la liste
+de lancement ou de tâches. Un BSP à `openocd_cible` (cfg de la cible seule) est composé avec
+l'interface du noyau `debug/openocd/sonde-<sonde>.cfg` ; la construction choisit la sonde par
+`-DLEPTON_BOARD_PROBE=<sonde>` (défaut : la première). Sonde `jlink` : serveur OpenOCD. gdb : le premier
 `arm-none-eabi-gdb` ou `gdb-multiarch` du PATH construit avec Python (commande `lepton-stacks` de
 `debug/gdbinit-lepton`), sinon le premier trouvé, avec un avertissement.
 

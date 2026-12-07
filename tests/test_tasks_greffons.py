@@ -88,7 +88,7 @@ def test_board_configuration_no_task(project, repos, tools):  # noqa: F811
                 configurations=[{"nom": "debug-board", "construction": "Debug", "execution": "carte"}])
     assert main(["generate", "-C", str(project)]) == 0
     ws = _workspace(project)
-    assert "lepton : flasher demo-debug-board" in _tasks(ws)
+    assert "lepton : flasher demo-debug-board (ST-LINK)" in _tasks(ws)
     assert _greffon_tasks(ws) == []
 
 

@@ -376,6 +376,56 @@ def workspace_settings(ctx: Context, tools: dict, probe_serial: str | None = Non
     return settings
 
 
+# EP-5 (PA-E10) : interface OpenOCD d'une sonde, fichier du noyau relatif au trunk, composé avec la
+# cible seule du BSP (`openocd_cible`) ; libellé affiché dans les lancements et les tâches.
+PROBE_DIR = PurePosixPath("debug/openocd")
+PROBE_LABELS = {"stlink": "ST-LINK", "cmsis-dap": "CMSIS-DAP", "jlink": "J-Link"}
+
+
+def bsp_probes(bsp: dict) -> list[str]:
+    """Sondes admises par le BSP (`sonde` : chaîne ou liste ; la première est celle du cfg `openocd`)."""
+    probe = bsp.get("sonde")
+    return [probe] if isinstance(probe, str) else list(probe or [])
+
+
+def probe_file(ctx: Context, probe: str) -> Path:
+    return ctx.rs.trunk / PROBE_DIR / f"sonde-{probe}.cfg"
+
+
+def board_runs(ctx: Context, c: Configuration) -> list[tuple[str, list[Path]]]:
+    """(sonde, fichiers OpenOCD) par sonde admise. Avec `openocd_cible` : interface du noyau + cible,
+    sonde intégrée comprise (PA-E10) ; interface absente du trunk (noyau antérieur) : première sonde par
+    le cfg `openocd`, les autres omises. Sans `openocd_cible` : première sonde, cfg `openocd`."""
+    probes = bsp_probes(c.bsp) or [""]
+    whole = [ctx.bsp_file(c, f) for f in c.bsp["openocd"]]
+    target = [ctx.bsp_file(c, f) for f in c.bsp.get("openocd_cible", [])]
+    if not target:
+        return [(probes[0], whole)]
+    runs = []
+    for i, probe in enumerate(probes):
+        if probe_file(ctx, probe).is_file():
+            runs.append((probe, [probe_file(ctx, probe), *target]))
+        elif i == 0:
+            runs.append((probe, whole))
+    return runs
+
+
+def missing_probe_files(ctx: Context) -> list[str]:
+    """Interfaces de sonde citées par un BSP à `openocd_cible` et absentes du trunk."""
+    missing = []
+    for c in ctx.configurations:
+        if c.execution == "carte" and c.bsp.get("openocd_cible"):
+            for probe in bsp_probes(c.bsp):
+                rel = str(PROBE_DIR / f"sonde-{probe}.cfg")
+                if not probe_file(ctx, probe).is_file() and rel not in missing:
+                    missing.append(rel)
+    return missing
+
+
+def _probe_label(probe: str) -> str:
+    return PROBE_LABELS.get(probe, probe)
+
+
 def _elf(ctx: Context, c: Configuration) -> str:
     return _ws(ctx, ctx.build_dir(c) / "lepton.elf")
 
@@ -396,13 +446,14 @@ def launch_configurations(ctx: Context, tools: dict, probe_serial: str | None = 
             configs.append({"name": f"Déboguer {preset} (QEMU {c.bsp['qemu']['machine']})", **common,
                             "servertype": "qemu", "serverpath": _tool("qemu"),
                             "cpu": QEMU_CPU_OF_CORE[c.bsp["coeur"]], "machine": c.bsp["qemu"]["machine"]})
-        else:
-            board = {"name": f"Déboguer {preset} (carte, OpenOCD)", **common,
-                     "servertype": "openocd", "serverpath": _tool("openocd"),
-                     "configFiles": [_ws(ctx, ctx.bsp_file(c, f)) for f in c.bsp["openocd"]]}
-            if probe_serial:   # O8 : Cortex-Debug n'applique pas serialNumber à OpenOCD
-                board["openOCDLaunchCommands"] = [f"adapter serial {probe_serial}"]
-            configs.append(board)
+        else:                            # EP-5 : un lancement par sonde admise (T6 : jlink par OpenOCD)
+            for probe, files in board_runs(ctx, c):
+                board = {"name": f"Déboguer {preset} (carte, OpenOCD, {_probe_label(probe)})", **common,
+                         "servertype": "openocd", "serverpath": _tool("openocd"),
+                         "configFiles": [_ws(ctx, f) for f in files]}
+                if probe_serial:   # O8 : Cortex-Debug n'applique pas serialNumber à OpenOCD
+                    board["openOCDLaunchCommands"] = [f"adapter serial {probe_serial}"]
+                configs.append(board)
     configs.extend(mklepton_launch(ctx, c) for c in mklepton_runs(ctx))
     return configs
 
@@ -482,13 +533,14 @@ def tasks(ctx: Context, tools: dict, probe_serial: str | None = None) -> list[di
                 result.append(_task(f"lepton : {label} {preset}", _tool("ctest"),
                                     ["--preset", preset, "-L", test_label, "--output-on-failure"], trunk,
                                     dependsOn=[build], group="test", options={"cwd": trunk, **env}))
-        elif c.execution == "carte":
-            cfgs = [a for f in c.bsp["openocd"] for a in ("-f", _ws(ctx, ctx.bsp_file(c, f)))]
-            if probe_serial:
-                cfgs += ["-c", f"adapter serial {probe_serial}"]
-            result.append(_task(f"lepton : flasher {preset}", _tool("openocd"),
-                                [*cfgs, "-c", f"program {_elf(ctx, c)} verify reset exit"], trunk,
-                                dependsOn=[build]))
+        elif c.execution == "carte":     # EP-5 : une tâche par sonde admise
+            for probe, files in board_runs(ctx, c):
+                cfgs = [a for f in files for a in ("-f", _ws(ctx, f))]
+                if probe_serial:
+                    cfgs += ["-c", f"adapter serial {probe_serial}"]
+                result.append(_task(f"lepton : flasher {preset} ({_probe_label(probe)})", _tool("openocd"),
+                                    [*cfgs, "-c", f"program {_elf(ctx, c)} verify reset exit"], trunk,
+                                    dependsOn=[build]))
     return result
 
 
@@ -618,6 +670,9 @@ def generate(args) -> int:
         else:
             _warn("configuration carte sans --probe-serial : OpenOCD prend la première sonde, "
                   "une seule carte branchée à la fois")
+    for rel in missing_probe_files(ctx):
+        _warn(f"{rs.trunk / rel} absent (noyau antérieur à EP-5) : première sonde par le cfg « openocd » "
+              "du BSP, autres sondes sans lancement ni tâche")
     if poste is None:
         _info("aucun greffon projet greffé : outils détectés dans le PATH, sans fichier de poste")
     else:

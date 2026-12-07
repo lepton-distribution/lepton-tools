@@ -30,7 +30,7 @@ BSP_QEMU = {
     "float_abi": None, "mcu": "ARMCM4", "cpu_frequency": 25000000,
     "kernel_config_header": "include/user_kernel_mkconf.h", "link_script": "ld/mem_my-board.ld",
     "startup": ["qemu_mps2_board.c"], "sources": None, "dependencies": None,
-    "openocd": None, "probe": None, "svd": None, "qemu": {"machine": "mps2-an386"},
+    "openocd": None, "openocd_target": None, "probe": None, "svd": None, "qemu": {"machine": "mps2-an386"},
     "compilation": None, "options": None, "tests": "tests",
 }
 BSP_BOARD = dict(BSP_QEMU, qemu=None, openocd=["openocd/my-board.cfg"], probe="stlink", float_abi="soft")

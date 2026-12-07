@@ -1,0 +1,10 @@
+== nucleo-f429zi-embos
+cd <COPIE>/build/nucleo-f429zi-embos && /opt/local/bin/openocd -f <COPIE>/trunk/sys/root/src/kernel/dev/bsp/nucleo-f429zi/debug/openocd-nucleo-f439zi.cfg -c "program <COPIE>/build/nucleo-f429zi-embos/lepton.elf verify reset exit"
+== nucleo-f439zi-embos
+cd <COPIE>/build/nucleo-f439zi-embos && /opt/local/bin/openocd -f <COPIE>/trunk/sys/root/src/kernel/dev/bsp/nucleo-f439zi/debug/openocd-nucleo-f439zi.cfg -c "program <COPIE>/build/nucleo-f439zi-embos/lepton.elf verify reset exit"
+== nucleo-wl55jc1-embos
+cd <COPIE>/build/nucleo-wl55jc1-embos && /opt/local/bin/openocd -f <COPIE>/trunk/sys/root/src/kernel/dev/bsp/nucleo-wl55jc1/debug/openocd-nucleo-wl55jc1.cfg -c "program <COPIE>/build/nucleo-wl55jc1-embos/lepton.elf verify reset exit"
+== samd21-xplained-pro-embos
+cd <COPIE>/build/samd21-xplained-pro-embos && /opt/local/bin/openocd -f <COPIE>/trunk/sys/root/src/kernel/dev/bsp/samd21-xplained-pro/debug/openocd-samd21-xplained-pro.cfg -c "program <COPIE>/build/samd21-xplained-pro-embos/lepton.elf verify reset exit"
+== stm32f746g-disco-embos
+cd <COPIE>/build/stm32f746g-disco-embos && /opt/local/bin/openocd -f <COPIE>/trunk/sys/root/src/kernel/dev/bsp/stm32f746g-disco/debug/openocd-stm32f746g-disco.cfg -c "program <COPIE>/build/stm32f746g-disco-embos/lepton.elf verify reset exit"

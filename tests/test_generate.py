@@ -236,10 +236,80 @@ def test_board_configuration_uses_bsp_openocd(project, repos, tools):
     assert launch["servertype"] == "openocd" and launch["configFiles"] == [str(cfg)]
     assert launch["serverpath"] == str(tools / "openocd")
     tasks = {t["label"]: t for t in _workspace(project)["tasks"]["tasks"]}
-    flash = tasks["lepton : flasher demo-debug-board"]
+    flash = tasks["lepton : flasher demo-debug-board (ST-LINK)"]
     assert flash["args"][:2] == ["-f", str(cfg)] and "verify reset exit" in flash["args"][-1]
     presets = json.loads((project / "trunk" / gen.PRESETS_FILE).read_text(encoding="utf-8"))
     assert presets["configurePresets"][0]["cacheVariables"]["LEPTON_BOARD"] == "board-c"
+
+
+def _kernel_scion(root: Path) -> Path:
+    """Racine `scion/` du clone du noyau greffé."""
+    m = next(m for m in Rootstock(root).manifests().values() if m.data.get("type") == "noyau")
+    return m.path.parents[3]
+
+
+def _probe_files(root: Path, *probes: str) -> None:
+    """Interfaces de sonde du noyau (EP-5) : debug/openocd/sonde-<sonde>.cfg, greffées."""
+    for probe in probes:
+        path = _kernel_scion(root) / "debug" / "openocd" / f"sonde-{probe}.cfg"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(f"# interface {probe}\n", encoding="utf-8")
+    assert main(["graft", "-C", str(root)]) == 0
+
+
+def test_board_probes_composed_with_target(project, repos, tools, capsys):
+    """EP-5 (PA-E10) : BSP à `openocd_cible` → un lancement et une tâche « flasher » par sonde admise,
+    interface du noyau puis cible du BSP, sonde intégrée comprise ; libellé de la sonde (T6 : J-Link
+    par OpenOCD, jamais servertype jlink)."""
+    _board_project(project, repos)
+    _set_bsp(project, "board-c", sonde=["stlink", "jlink"], openocd_cible=["openocd/board-c-cible.cfg"])
+    _probe_files(project, "stlink", "jlink")
+    assert main(["generate", "-C", str(project)]) == 0
+    assert "absent (noyau antérieur" not in capsys.readouterr().err
+    ws = _workspace(project)
+    trunk = project / "trunk"
+    target = trunk / "sys/root/src/kernel/dev/bsp/board-c/openocd/board-c-cible.cfg"
+    launches = {c["name"]: c for c in _target_launches(ws)}
+    assert list(launches) == ["Déboguer demo-debug-board (carte, OpenOCD, ST-LINK)",
+                              "Déboguer demo-debug-board (carte, OpenOCD, J-Link)"]
+    for probe, launch in zip(("stlink", "jlink"), launches.values()):
+        assert launch["servertype"] == "openocd"
+        assert launch["configFiles"] == [str(trunk / "debug/openocd" / f"sonde-{probe}.cfg"), str(target)]
+    tasks = {t["label"]: t for t in ws["tasks"]["tasks"]}
+    flash = tasks["lepton : flasher demo-debug-board (J-Link)"]
+    assert flash["args"][:4] == ["-f", str(trunk / "debug/openocd/sonde-jlink.cfg"), "-f", str(target)]
+    assert "lepton : flasher demo-debug-board (ST-LINK)" in tasks
+    assert "lepton : flasher demo-debug-board" not in tasks
+    assert_trunk_clean(project)
+    capsys.readouterr()
+    main(["check", "-C", str(project)])                  # cible absente du clone : signalée
+    assert "fichier « openocd/board-c-cible.cfg » introuvable" in capsys.readouterr().out
+
+
+def test_board_probes_without_kernel_interfaces(project, repos, tools, capsys):
+    """EP-5 : noyau antérieur (aucune interface de sonde dans le trunk) → avertissement ; première
+    sonde par le cfg `openocd` complet, autres sondes omises."""
+    _board_project(project, repos)
+    _set_bsp(project, "board-c", sonde=["stlink", "jlink"], openocd_cible=["openocd/board-c-cible.cfg"])
+    assert main(["generate", "-C", str(project)]) == 0
+    err = capsys.readouterr().err
+    assert "debug/openocd/sonde-stlink.cfg absent (noyau antérieur à EP-5)" in err
+    assert "debug/openocd/sonde-jlink.cfg absent" in err
+    [launch] = _target_launches(_workspace(project))
+    assert launch["name"] == "Déboguer demo-debug-board (carte, OpenOCD, ST-LINK)"
+    assert launch["configFiles"] == [str(project / "trunk/sys/root/src/kernel/dev/bsp/board-c/openocd/board-c.cfg")]
+
+
+def test_board_probe_single_label(project, repos, tools):
+    """EP-5 : BSP sans `openocd_cible` (forme antérieure) : cfg `openocd` seul, sonde nommée
+    (CMSIS-DAP), interface du noyau ignorée même présente."""
+    _board_project(project, repos)
+    _set_bsp(project, "board-c", sonde="cmsis-dap")
+    _probe_files(project, "cmsis-dap")
+    assert main(["generate", "-C", str(project)]) == 0
+    [launch] = _target_launches(_workspace(project))
+    assert launch["name"] == "Déboguer demo-debug-board (carte, OpenOCD, CMSIS-DAP)"
+    assert launch["configFiles"] == [str(project / "trunk/sys/root/src/kernel/dev/bsp/board-c/openocd/board-c.cfg")]
 
 
 def test_svd_file_of_bsp_or_family(project, repos, tools):
@@ -331,7 +401,7 @@ def test_probe_serial_kept_in_workspace(project, repos, tools, capsys):
     assert ws["settings"][gen.PROBE_SERIAL_SETTING] == "066DFF3A"
     [launch] = _target_launches(ws)
     assert launch["openOCDLaunchCommands"] == ["adapter serial 066DFF3A"]
-    flash = {t["label"]: t for t in ws["tasks"]["tasks"]}["lepton : flasher demo-debug-board"]
+    flash = {t["label"]: t for t in ws["tasks"]["tasks"]}["lepton : flasher demo-debug-board (ST-LINK)"]
     cfg = project / "trunk" / "sys/root/src/kernel/dev/bsp/board-c/openocd/board-c.cfg"
     assert flash["args"][:4] == ["-f", str(cfg), "-c", "adapter serial 066DFF3A"]
     assert flash["args"][-2] == "-c" and flash["args"][-1].startswith("program ")

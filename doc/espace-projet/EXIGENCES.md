@@ -53,3 +53,15 @@ Rapport : `rapports/ep-4-generation.md`. Décision : PA-E8 (`STATUS.md` §Décis
 | `SCION_MIN_VERSION` | (0, 6, 2, 0) | (0, 6, 4, 0) (déclaration des ignorés greffés, EP-2) |
 | INS-6 (`lepton --version`) | 0.2.1 | 0.3.0 |
 | Extension | `clangd.arguments` lu tel quel (`--compile-commands-dir`) ; 0.5.5 | `${workspaceFolder}` et `${workspaceFolder:<nom>}` développés pour la relance de clangd ; réglages `lepton.poste.*` déclarés ; 0.5.6 |
+
+## EP-5 — Débogage : sonde et cible OpenOCD composées (lepton 0.4.0)
+Rapport : `rapports/ep-5-debogage.md`. Décisions : PA-E10 (`STATUS.md` §Décisions).
+
+| Réf. amendée | Avant | Après |
+| --- | --- | --- |
+| GRF-3 (champ `sonde`) | une famille (`stlink`, `jlink`, `cmsis-dap`), jamais lue par `generate` | une famille ou la liste des familles admises, la première étant la sonde du cfg `openocd` (sonde intégrée) ; plus d'une sonde : `openocd_cible` obligatoire |
+| GRF-3 (configuration OpenOCD) | `openocd` : cfg complet de la carte (interface et cible) | en plus, `openocd_cible` (facultatif) : cfg de la cible seule ; `openocd` reste le cfg complet, lu par les lecteurs antérieurs ; interface d'une sonde : `debug/openocd/sonde-<famille>.cfg` du noyau |
+| DBG-3, IDE-3 (contenu de l'espace) | un lancement « Déboguer <preset> (carte, OpenOCD) » et une tâche « lepton : flasher <preset> » par configuration carte, cfg `openocd` | un lancement « Déboguer <preset> (carte, OpenOCD, <sonde>) » et une tâche « lepton : flasher <preset> (<sonde>) » par sonde admise ; BSP à `openocd_cible` : interface du noyau puis cible, sonde intégrée comprise ; interface absente du trunk : avertissement, première sonde par le cfg `openocd` ; sonde `jlink` : serveur OpenOCD (jamais `servertype: jlink`, H1) ; choix de la sonde : liste de lancement ou de tâches de VSCodium |
+| Construction (lecteur CMake du noyau) | `LEPTON_BOARD_OPENOCD_CFG` = cfg `openocd`, ou cfg générée avec `adapter serial` | `LEPTON_BOARD_PROBE` (défaut : première sonde du BSP) ; BSP à `openocd_cible` : cfg composée générée (interface + cible) dans `LEPTON_BOARD_OPENOCD_CFG_BSP`, base de `LEPTON_BOARD_OPENOCD_CFG` |
+| Tests réseau (`board.net`, `net.ping_ftpd`) | référence FTP posée par le BSP (`LEPTON_NET_TEST_FTP_REFERENCE`, chemin du greffon projet de la graine de référence) | dérivée par le noyau du XML utilisé (`src_file` de l'entrée de `LEPTON_NET_TEST_FTP_FILE`) quand le BSP ne la pose pas ; lignes retirées des BSP (H9) |
+| INS-6 (`lepton --version`) | 0.3.0 | 0.4.0 |
