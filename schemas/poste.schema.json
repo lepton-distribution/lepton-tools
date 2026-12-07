@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:lepton:schema:poste:1",
   "title": "Fichier de poste Lepton",
-  "description": "Valeurs propres à la machine de développement, lues par lepton generate et projetées dans le bloc de réglages lepton.poste.* de l'espace VSCodium. Fichier lepton-poste.json du greffon projet (scion/sys/user/<nom>/), ignoré par git, greffé par scion (déclaration scion/.scion/.scion.ignored.grafted) ; créé par détection dans le PATH (lepton seed new, lepton generate, lepton poste init).",
-  "$comment": "EP-4 du chantier espace-projet, PA-E8 du 2026-12-03 (C5 (a), T1 : un fichier par rootstock et par projet). Contenu limité à la chaîne et aux outils hôtes ; sondes : EP-6.",
+  "description": "Valeurs propres à la machine de développement, lues par lepton generate : outils projetés dans le bloc de réglages lepton.poste.* de l'espace VSCodium ; cartes (numéro de série de leur sonde) projetées dans les lancements, les tâches « flasher » et <rootstock>/.lepton/sondes.cmake (lecteur CMake du noyau). Fichier lepton-poste.json du greffon projet (scion/sys/user/<nom>/), ignoré par git, greffé par scion (déclaration scion/.scion/.scion.ignored.grafted) ; créé par détection dans le PATH (lepton seed new, lepton generate, lepton poste init).",
+  "$comment": "EP-4 du chantier espace-projet, PA-E8 du 2026-12-03 (C5 (a), T1 : un fichier par rootstock et par projet) ; bloc cartes : EP-6, PA-E12 du 2026-12-07 (T7 : une carte nommée par sonde physique ; un BSP peut avoir plusieurs cartes, une carte servir plusieurs BSP).",
   "type": "object",
   "required": ["version", "outils"],
   "additionalProperties": false,
@@ -30,12 +30,28 @@
         "openocd": {"description": "openocd.", "$ref": "#/$defs/chemin"},
         "lepton": {"description": "lepton (tâches « regreffer » et « vérifier »).", "$ref": "#/$defs/chemin"}
       }
+    },
+    "cartes": {
+      "description": "Cartes du poste, par nom (repris dans les libellés des lancements et des tâches) : numéro de série de leur sonde et BSP dont elles portent l'image. Écrit par lepton probe set.",
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z0-9][a-z0-9-]*$"},
+      "additionalProperties": {"$ref": "#/$defs/carte"}
     }
   },
   "$defs": {
     "chemin": {
       "type": "string",
       "pattern": "^(/|~)"
+    },
+    "carte": {
+      "type": "object",
+      "required": ["serie", "bsp"],
+      "additionalProperties": false,
+      "properties": {
+        "serie": {"description": "Numéro de série de la sonde, tel qu'OpenOCD le lit (adapter serial) : lepton probe list.", "type": "string", "pattern": "^[A-Za-z0-9._:-]+$"},
+        "bsp": {"description": "BSP (champ nom de leur manifeste) dont l'image tourne sur cette carte.", "type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"}},
+        "sonde": {"description": "Sonde de la carte parmi celles qu'admet le BSP ; absente : la première admise (sonde intégrée).", "enum": ["stlink", "cmsis-dap", "jlink"]}
+      }
     }
   }
 }

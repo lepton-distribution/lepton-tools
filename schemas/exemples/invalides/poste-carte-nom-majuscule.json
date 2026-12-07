@@ -1,0 +1,8 @@
+{
+  "$schema": "../../poste.schema.json",
+  "version": 1,
+  "outils": {},
+  "cartes": {
+    "WL55-A": {"serie": "0027000000000000000000A1", "bsp": ["nucleo-wl55jc1"]}
+  }
+}
