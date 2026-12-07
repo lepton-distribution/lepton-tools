@@ -150,10 +150,18 @@
       "$comment": "GRF-3 (configuration OpenOCD).",
       "$ref": "#/$defs/liste_fichiers"
     },
+    "openocd_cible": {
+      "description": "Fichiers de configuration OpenOCD de la cible seule (MCU, reset), sans interface, relatifs à destination : composés par lepton et par le lecteur CMake du noyau avec le fichier d'interface de la sonde choisie (debug/openocd/sonde-<sonde>.cfg du noyau). Absent : le champ openocd sert seul.",
+      "$comment": "EP-5 du chantier espace-projet, PA-E10 du 2026-12-07 (option (b), T3).",
+      "$ref": "#/$defs/liste_fichiers"
+    },
     "sonde": {
-      "description": "Famille de sonde de débogage de la carte (pour launch.json).",
-      "$comment": "GRF-3 (sonde).",
-      "enum": ["stlink", "jlink", "cmsis-dap"]
+      "description": "Sonde de débogage de la carte : une famille, ou la liste des familles admises, la première étant la sonde du fichier openocd (sonde intégrée). Plus d'une sonde : openocd_cible obligatoire.",
+      "$comment": "GRF-3 (sonde) ; liste admise depuis EP-5 (PA-E10 du 2026-12-07).",
+      "anyOf": [
+        { "$ref": "#/$defs/famille_sonde" },
+        { "type": "array", "items": { "$ref": "#/$defs/famille_sonde" }, "minItems": 1, "uniqueItems": true }
+      ]
     },
     "svd": {
       "description": "Fichier SVD du MCU (vue des périphériques au débogage) : chemin relatif à destination (fichier du BSP), ou {\"famille\": chemin relatif à la destination de la famille du BSP}.",
@@ -198,7 +206,7 @@
           "bibliotheque": false, "mcu": false, "vecteurs": false, "remplacants_forts": false,
           "famille": false, "coeur": false, "abi_flottante": false, "frequence_cpu": false,
           "entete_config_noyau": false, "script_liens": false, "demarrage": false,
-          "openocd": false, "sonde": false, "svd": false, "qemu": false, "tests": false
+          "openocd": false, "openocd_cible": false, "sonde": false, "svd": false, "qemu": false, "tests": false
         }
       }
     },
@@ -213,7 +221,7 @@
           "mcu": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true },
           "backends": false, "famille": false, "coeur": false, "abi_flottante": false,
           "frequence_cpu": false, "entete_config_noyau": false, "script_liens": false,
-          "demarrage": false, "openocd": false, "sonde": false, "svd": false, "qemu": false
+          "demarrage": false, "openocd": false, "openocd_cible": false, "sonde": false, "svd": false, "qemu": false
         }
       }
     },
@@ -231,6 +239,18 @@
         "anyOf": [
           { "required": ["openocd", "sonde"] },
           { "required": ["qemu"] }
+        ],
+        "allOf": [
+          {
+            "$comment": "EP-5 : plus d'une sonde admise → cible seule obligatoire (interface composée).",
+            "if": { "required": ["sonde"], "properties": { "sonde": { "type": "array", "minItems": 2 } } },
+            "then": { "required": ["openocd_cible"] }
+          },
+          {
+            "$comment": "EP-5 : openocd reste le fichier complet lu par les lecteurs antérieurs (compatibilité).",
+            "if": { "required": ["openocd_cible"] },
+            "then": { "required": ["openocd", "sonde"] }
+          }
         ]
       }
     },
@@ -266,7 +286,7 @@
           "compilation": false, "options": false, "coeurs": false, "backends": false, "mcu": false,
           "vecteurs": false, "remplacants_forts": false, "famille": false, "coeur": false,
           "abi_flottante": false, "frequence_cpu": false, "entete_config_noyau": false,
-          "script_liens": false, "demarrage": false, "openocd": false, "sonde": false, "svd": false,
+          "script_liens": false, "demarrage": false, "openocd": false, "openocd_cible": false, "sonde": false, "svd": false,
           "qemu": false, "tests": false
         }
       }
@@ -274,6 +294,10 @@
   ],
   "additionalProperties": false,
   "$defs": {
+    "famille_sonde": {
+      "$comment": "GRF-3 ; interface OpenOCD : debug/openocd/sonde-<famille>.cfg du noyau (EP-5).",
+      "enum": ["stlink", "jlink", "cmsis-dap"]
+    },
     "identifiant": {
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9._-]*$"
@@ -385,7 +409,7 @@
         "coeurs": false, "backends": false, "mcu": false, "vecteurs": false,
         "remplacants_forts": false, "famille": false, "coeur": false, "abi_flottante": false,
         "frequence_cpu": false, "entete_config_noyau": false, "script_liens": false,
-        "demarrage": false, "openocd": false, "sonde": false, "svd": false, "qemu": false
+        "demarrage": false, "openocd": false, "openocd_cible": false, "sonde": false, "svd": false, "qemu": false
       }
     }
   }
