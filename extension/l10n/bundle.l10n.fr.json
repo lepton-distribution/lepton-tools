@@ -106,5 +106,15 @@
   "{0} files were deleted from the trunk only: their scions still have them, and the next regraft brings them back.": "{0} fichiers n'ont été supprimés que du trunk : leurs greffons les contiennent toujours, et la prochaine regreffe les rétablit.",
   "restore {0} link(s)": "restaurer {0} lien(s)",
   "not built": "hors construction",
-  "The clone of {0} is not a folder of this workspace: {1}": "Le clone de {0} n'est pas un dossier de cet espace : {1}"
+  "The clone of {0} is not a folder of this workspace: {1}": "Le clone de {0} n'est pas un dossier de cet espace : {1}",
+  "lepton probe list --json: unreadable output": "lepton probe list --json : sortie illisible",
+  "No {0} probe connected: launch cancelled (lepton probe list).": "Aucune sonde {0} connectée : lancement annulé (lepton probe list).",
+  "board {0} ({1})": "carte {0} ({1})",
+  "board not declared": "carte non déclarée",
+  "Several probes connected: probe of {0}": "Plusieurs sondes connectées : sonde de {0}",
+  "Remember for {0} (lepton probe set)": "Mémoriser pour {0} (lepton probe set)",
+  "This time only": "Cette fois seulement",
+  "Probe {0}": "Sonde {0}",
+  "Board name (lowercase letters, digits, hyphens), shown in launch names": "Nom de la carte (minuscules, chiffres, tirets), repris dans les noms des lancements",
+  "remember probe {0}": "mémoriser la sonde {0}"
 }

@@ -65,3 +65,16 @@ Rapport : `rapports/ep-5-debogage.md`. Décisions : PA-E10 (`STATUS.md` §Décis
 | Construction (lecteur CMake du noyau) | `LEPTON_BOARD_OPENOCD_CFG` = cfg `openocd`, ou cfg générée avec `adapter serial` | `LEPTON_BOARD_PROBE` (défaut : première sonde du BSP) ; BSP à `openocd_cible` : cfg composée générée (interface + cible) dans `LEPTON_BOARD_OPENOCD_CFG_BSP`, base de `LEPTON_BOARD_OPENOCD_CFG` |
 | Tests réseau (`board.net`, `net.ping_ftpd`) | référence FTP posée par le BSP (`LEPTON_NET_TEST_FTP_REFERENCE`, chemin du greffon projet de la graine de référence) | dérivée par le noyau du XML utilisé (`src_file` de l'entrée de `LEPTON_NET_TEST_FTP_FILE`) quand le BSP ne la pose pas ; lignes retirées des BSP (H9) |
 | INS-6 (`lepton --version`) | 0.3.0 | 0.4.0 |
+
+## EP-6 — Sondes par carte (lepton 0.5.0, extension 0.6.0)
+
+Décisions : `STATUS.md` §Décisions, PA-E12 ; rapport `rapports/ep-6-sondes.md`.
+
+| Réf. amendée | Avant | Après |
+| --- | --- | --- |
+| Fichier de poste (`poste.schema.json`) | `version`, `outils` | en plus, `cartes` (facultatif) : `{<carte>: {serie, bsp: [...], sonde?}}` ; `version` reste 1 |
+| DBG-3, IDE-3 (contenu de l'espace) | numéro de série unique de l'espace (`lepton.probeSerial`, `--probe-serial`) pour toutes les configurations carte | par sonde admise, un lancement et une tâche « flasher » par carte du fichier de poste, numéro fixé (`echo` puis `adapter serial`) ; sans carte : `--probe-serial` de l'espace (surcharge gardée), sinon `adapter serial ${input:lepton-sonde-<bsp>-<sonde>}` servi par la commande `lepton.choisirSonde` de l'extension (`inputs` de `launch` et `tasks`) |
+| Construction (lecteur CMake du noyau) | numéro par `-DLEPTON_BOARD_PROBE_SERIAL` seulement | `LEPTON_BOARD_PROBE_SERIAL` prioritaire ; sinon première carte du BSP pour la sonde retenue dans `LEPTON_POSTE_SONDES` (défaut `<trunk>/../.lepton/sondes.cmake`, écrit par `lepton generate`, dépendance de configuration) ; sinon première sonde trouvée ; `LEPTON_BOARD_PROBE_SERIALS` (numéro retenu, puis les autres cartes du BSP) offert aux tests |
+| Test radio du BSP `nucleo-wl55jc1` | carte paire par `LEPTON_RADIO_PEER_STLINK_SERIAL` | vide : seconde carte de `LEPTON_BOARD_PROBE_SERIALS` |
+| Commandes (NF-1) | — | `lepton probe list [--json] [--sonde S]`, `lepton probe set CARTE --bsp B[,B…] [--serie N] [--sonde S]`, `lepton probe unset CARTE` ; codes 0 / 1 (2 : hôte non pris en charge, `ioreg` en échec) |
+| INS-6 (`lepton --version`) | 0.4.0 | 0.5.0 |

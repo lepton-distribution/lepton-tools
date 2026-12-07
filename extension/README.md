@@ -41,6 +41,12 @@ Version 0.5.0 (lot 6) :
   trunk, et non sous le chemin du clone que rend gdb (`stem` et `trunk` de
   `lepton seed status --json`).
 
+Version 0.6.0 (EP-6 du chantier espace-projet) : commande `lepton.choisirSonde`, servie par les
+`inputs` de type `command` que `lepton generate` (0.5.0) émet pour un lancement ou une tâche « flasher »
+sans carte déclarée : `lepton probe list --json` filtré par le type de sonde du BSP ; une seule sonde
+connectée → rendue sans question ; plusieurs → liste (numéro, modèle, port, carte), puis
+« Mémoriser pour <BSP> » (`lepton probe set`, l'espace est régénéré) ; aucune → lancement annulé.
+
 Version 0.5.5 (EP-1 du chantier espace-projet) : libellé de « importer un XML mklepton de
 référence » : le XML va dans le greffon projet (lepton 0.2.0). Version 0.5.4 (ENV-69) : liste des greffons observés par la regreffe automatique rafraîchie
 quand `trunk/.scion.grafted.list` change, donc aussi après un greffon ajouté ou retiré au terminal

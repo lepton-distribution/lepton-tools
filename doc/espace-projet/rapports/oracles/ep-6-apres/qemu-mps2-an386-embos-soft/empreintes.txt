@@ -1,0 +1,3 @@
+1cd0af0d38d3b9abc8e8b77e95344af5e4af8712d79eebe40ccab87b277036f6  lepton.elf
+3690f79d0cea7ffab8f8165708ed7b9c2798063f7883dd5f52893a86d78edaac  lepton.bin
+2ba5cae22bd0db82dc2ed54d99f2f3d4afcc617275faf5d4f2293cb991cf4865  lepton.hex

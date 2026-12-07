@@ -194,6 +194,58 @@ export interface TreeResult {
   by_scion: TreeScion[];
 }
 
+/** Sonde connectée, sortie de `lepton probe list --json` (EP-6) ; `carte` : carte du fichier de poste. */
+export interface ProbeInfo {
+  sonde: string;
+  modele: string;
+  serie: string;
+  vid_pid: string;
+  port: string | null;
+  carte: string | null;
+  bsp: string[];
+}
+
+/** Sortie de `lepton probe list --json` : sondes connectées, cartes du fichier de poste absentes. */
+export interface ProbeListResult {
+  sondes: ProbeInfo[];
+  absentes: { nom: string; serie: string; bsp: string[]; sonde: string | null }[];
+}
+
+/** Arguments de `lepton probe list` pour le choix au lancement : type de sonde du BSP, s'il est donné. */
+export function probeListArgs(sonde?: string): string[] {
+  return ["probe", "list", "--json", ...(sonde ? ["--sonde", sonde] : [])];
+}
+
+/** Choix sans question (comme IAR, qui ne demande que si plusieurs sondes répondent) : numéro de la seule
+ *  sonde ; aucune : `null` (lancement annulé) ; plusieurs : `undefined` (liste). */
+export function soleProbe(probes: ProbeInfo[]): string | null | undefined {
+  if (probes.length === 0) {
+    return null;
+  }
+  return probes.length === 1 ? probes[0].serie : undefined;
+}
+
+/** Nom de carte proposé à la mémorisation : celui du BSP, suffixé -2, -3… s'il est déjà pris. */
+export function suggestCardName(bsp: string, taken: (string | null)[]): string {
+  const used = new Set(taken.filter((n): n is string => !!n));
+  if (!used.has(bsp)) {
+    return bsp;
+  }
+  let i = 2;
+  while (used.has(`${bsp}-${i}`)) {
+    i++;
+  }
+  return `${bsp}-${i}`;
+}
+
+/** `lepton probe set` qui mémorise `probe` pour `bsp` : sonde déjà nommée par une carte → BSP ajouté à
+ *  cette carte (une carte sert plusieurs BSP) ; sinon carte nouvelle `name`. */
+export function probeSetArgs(probe: ProbeInfo, bsp: string, name: string, sonde?: string): string[] {
+  const card = probe.carte ?? name;
+  const bsps = probe.carte ? [...probe.bsp.filter((b) => b !== bsp), bsp] : [bsp];
+  return ["probe", "set", card, "--bsp", bsps.join(","), "--serie", probe.serie, ...(sonde ? ["--sonde", sonde] : [])];
+}
+
 /** JSON de la sortie standard de lepton ; `undefined` si elle n'en est pas. */
 export function parseJson<T>(result: LeptonResult): T | undefined {
   try {

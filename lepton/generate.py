@@ -21,6 +21,7 @@ from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 
 from lepton.checks import KERNEL_PRESETS, board_presets, check_seed_options
+from lepton import probes as probes_mod
 from lepton.errors import EXIT_OK, LeptonError
 from lepton.poste import (BASE_TOOLS, GCC, TOOL_KEYS, Poste, _gdb_has_python, find_clangd,  # noqa: F401
                           find_gdb, require_tool, resolve_tools, store)
@@ -37,7 +38,9 @@ NOTE = "généré par lepton generate, ne pas éditer"
 ACTIVE_DIR = ".active"             # build/.active : compile_commands.json du preset actif (clangd)
 OPTION_PREFIX = "LEPTON_OPTION_"   # + <greffon>_<NOM> : valeur d'option de la graine (CFG-4)
 COMPILE_COMMANDS = "compile_commands.json"
-PROBE_SERIAL_SETTING = "lepton.probeSerial"   # réglage de l'espace : série de sonde conservée (O8)
+PROBE_SERIAL_SETTING = "lepton.probeSerial"   # réglage de l'espace : série de sonde conservée (O8) ; EP-6 :
+                                              # surcharge des seules configurations sans carte (PA-E12 (4))
+PICK_PROBE_COMMAND = "lepton.choisirSonde"    # EP-6 : choix au lancement (extension), inputs de type command
 MKCONF_PATTERN = "**/mkconf_*.xml"            # XML mklepton du noyau (xml.fileAssociations, CFG-7)
 # DBG-5 (PA-37 d'ENV-25) : débogage hôte de mklepton par CodeLLDB, sorties hors de celles des presets
 MKLEPTON_DIR = ".mklepton"                    # build/.mklepton/<BSP> : sortie (-o) et cwd du lancement
@@ -410,6 +413,64 @@ def board_runs(ctx: Context, c: Configuration) -> list[tuple[str, list[Path]]]:
     return runs
 
 
+@dataclass
+class BoardTarget:
+    """Lancement et tâche « flasher » d'une configuration carte (EP-6) : sonde, fichiers OpenOCD, carte du
+    fichier de poste (None : sans carte), commandes OpenOCD après les fichiers (`-c`)."""
+    probe: str
+    files: list[Path]
+    card: str | None
+    commands: list[str]
+    input: dict | None = None    # inputs de type command (choix au lancement)
+
+    def launch_suffix(self) -> str:
+        return ", ".join(x for x in (self.card, "OpenOCD", _probe_label(self.probe)) if x)
+
+    def task_suffix(self) -> str:
+        return ", ".join(x for x in (self.card, _probe_label(self.probe)) if x)
+
+
+def _input_id(board: str, probe: str) -> str:
+    return f"lepton-sonde-{board}-{probe}"
+
+
+def board_targets(ctx: Context, c: Configuration, cards: list, probe_serial: str | None = None) -> list[BoardTarget]:
+    """EP-6 (PA-E12) : par sonde admise (EP-5), une cible par carte du fichier de poste (numéro fixé, sans
+    question) ; sans carte : `--probe-serial` de l'espace (surcharge), sinon choix au lancement par la
+    commande de l'extension (`${input:…}`)."""
+    targets = []
+    admitted = bsp_probes(c.bsp)
+    for probe, files in board_runs(ctx, c):
+        matched = probes_mod.cards_for(cards, c.board, admitted, probe)
+        for card in matched:
+            targets.append(BoardTarget(probe, files, card.nom, [
+                f'echo "Lepton : carte {card.nom}, sonde {card.serie}"', f"adapter serial {card.serie}"]))
+        if matched:
+            continue
+        if probe_serial:
+            targets.append(BoardTarget(probe, files, None, [f"adapter serial {probe_serial}"]))
+        else:
+            ident = _input_id(c.board, probe)
+            targets.append(BoardTarget(probe, files, None, [
+                f'echo "Lepton : sonde ${{input:{ident}}} (choisie au lancement)"', f"adapter serial ${{input:{ident}}}"],
+                {"id": ident, "type": "command", "command": PICK_PROBE_COMMAND,
+                 "args": {"bsp": c.board, "sonde": probe}}))
+    return targets
+
+
+def board_inputs(ctx: Context, cards: list, probe_serial: str | None = None) -> list[dict]:
+    """`inputs` des lancements et des tâches : un par (BSP, sonde) sans carte, dans l'ordre des configurations."""
+    seen, inputs = set(), []
+    for c in ctx.configurations:
+        if c.execution != "carte":
+            continue
+        for t in board_targets(ctx, c, cards, probe_serial):
+            if t.input is not None and t.input["id"] not in seen:
+                seen.add(t.input["id"])
+                inputs.append(t.input)
+    return inputs
+
+
 def missing_probe_files(ctx: Context) -> list[str]:
     """Interfaces de sonde citées par un BSP à `openocd_cible` et absentes du trunk."""
     missing = []
@@ -430,7 +491,8 @@ def _elf(ctx: Context, c: Configuration) -> str:
     return _ws(ctx, ctx.build_dir(c) / "lepton.elf")
 
 
-def launch_configurations(ctx: Context, tools: dict, probe_serial: str | None = None) -> list[dict]:
+def launch_configurations(ctx: Context, tools: dict, probe_serial: str | None = None,
+                          cards: list | None = None) -> list[dict]:
     configs = []
     for c in ctx.configurations:
         if c.execution not in ("qemu", "carte"):
@@ -446,13 +508,13 @@ def launch_configurations(ctx: Context, tools: dict, probe_serial: str | None = 
             configs.append({"name": f"Déboguer {preset} (QEMU {c.bsp['qemu']['machine']})", **common,
                             "servertype": "qemu", "serverpath": _tool("qemu"),
                             "cpu": QEMU_CPU_OF_CORE[c.bsp["coeur"]], "machine": c.bsp["qemu"]["machine"]})
-        else:                            # EP-5 : un lancement par sonde admise (T6 : jlink par OpenOCD)
-            for probe, files in board_runs(ctx, c):
-                board = {"name": f"Déboguer {preset} (carte, OpenOCD, {_probe_label(probe)})", **common,
-                         "servertype": "openocd", "serverpath": _tool("openocd"),
-                         "configFiles": [_ws(ctx, f) for f in files]}
-                if probe_serial:   # O8 : Cortex-Debug n'applique pas serialNumber à OpenOCD
-                    board["openOCDLaunchCommands"] = [f"adapter serial {probe_serial}"]
+        else:                            # EP-5 : un lancement par sonde admise (T6 : jlink par OpenOCD) ;
+            for t in board_targets(ctx, c, cards or [], probe_serial):        # EP-6 : et par carte
+                board = {"name": f"Déboguer {preset} ({'carte, ' if t.card is None else ''}{t.launch_suffix()})",
+                         **common, "servertype": "openocd", "serverpath": _tool("openocd"),
+                         "configFiles": [_ws(ctx, f) for f in t.files]}
+                if t.commands:   # O8 : Cortex-Debug n'applique pas serialNumber à OpenOCD
+                    board["openOCDLaunchCommands"] = t.commands
                 configs.append(board)
     configs.extend(mklepton_launch(ctx, c) for c in mklepton_runs(ctx))
     return configs
@@ -497,7 +559,7 @@ def _task(label: str, command: str, args: list[str], cwd: str, **extra) -> dict:
     return task
 
 
-def tasks(ctx: Context, tools: dict, probe_serial: str | None = None) -> list[dict]:
+def tasks(ctx: Context, tools: dict, probe_serial: str | None = None, cards: list | None = None) -> list[dict]:
     trunk, root = TRUNK_VAR, f"{TRUNK_VAR}/.."
     cmake, lepton = _tool("cmake"), _tool("lepton")
     mk = MKLEPTON_TASK
@@ -533,27 +595,38 @@ def tasks(ctx: Context, tools: dict, probe_serial: str | None = None) -> list[di
                 result.append(_task(f"lepton : {label} {preset}", _tool("ctest"),
                                     ["--preset", preset, "-L", test_label, "--output-on-failure"], trunk,
                                     dependsOn=[build], group="test", options={"cwd": trunk, **env}))
-        elif c.execution == "carte":     # EP-5 : une tâche par sonde admise
-            for probe, files in board_runs(ctx, c):
-                cfgs = [a for f in files for a in ("-f", _ws(ctx, f))]
-                if probe_serial:
-                    cfgs += ["-c", f"adapter serial {probe_serial}"]
-                result.append(_task(f"lepton : flasher {preset} ({_probe_label(probe)})", _tool("openocd"),
+        elif c.execution == "carte":     # EP-5 : une tâche par sonde admise ; EP-6 : et par carte
+            for t in board_targets(ctx, c, cards or [], probe_serial):
+                cfgs = [a for f in t.files for a in ("-f", _ws(ctx, f))]
+                cfgs += [a for cmd in t.commands for a in ("-c", cmd)]
+                result.append(_task(f"lepton : flasher {preset} ({t.task_suffix()})", _tool("openocd"),
                                     [*cfgs, "-c", f"program {_elf(ctx, c)} verify reset exit"], trunk,
                                     dependsOn=[build]))
     return result
 
 
-def render_workspace(ctx: Context, tools: dict, probe_serial: str | None = None) -> str:
+def render_workspace(ctx: Context, tools: dict, probe_serial: str | None = None, cards: list | None = None) -> str:
     recommendations = ["llvm-vs-code-extensions.vscode-clangd", "ms-vscode.cmake-tools", "marus25.cortex-debug"]
     if mklepton_runs(ctx):
         recommendations.append(CODELLDB)
+    launch = {"version": "0.2.0", "configurations": launch_configurations(ctx, tools, probe_serial, cards)}
+    task_block = {"version": "2.0.0", "tasks": tasks(ctx, tools, probe_serial, cards)}
+    inputs = board_inputs(ctx, cards or [], probe_serial)
+    if inputs:                       # EP-6 : choix de la sonde au lancement (extension Lepton)
+        launch["inputs"] = inputs
+        task_block["inputs"] = inputs
     data = {"folders": workspace_folders(ctx),
             "settings": workspace_settings(ctx, tools, probe_serial),
-            "launch": {"version": "0.2.0", "configurations": launch_configurations(ctx, tools, probe_serial)},
-            "tasks": {"version": "2.0.0", "tasks": tasks(ctx, tools, probe_serial)},
+            "launch": launch, "tasks": task_block,
             "extensions": {"recommendations": recommendations}}
     return f"// {NOTE}\n" + json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
+def write_probes_cmake(ctx: Context, cards: list, source: str) -> bool:
+    """EP-6 (PA-E12 (2)) : `<rootstock>/.lepton/sondes.cmake`, cartes par BSP greffé, lu par le lecteur
+    CMake du noyau (`LEPTON_POSTE_SONDES`) ; écrit à chaque génération, sans carte : en-tête seul."""
+    admitted = {n: bsp_probes(m.data) for n, m in ctx.greffons.items() if m.kind == "bsp" and bsp_probes(m.data)}
+    return _write_if_changed(ctx.rs.path / probes_mod.CMAKE_FILE, probes_mod.render_cmake(cards, admitted, source))
 
 
 def needed_tools(ctx: Context) -> set[str]:
@@ -637,6 +710,7 @@ def generate(args) -> int:
     tools, creating = resolve_tools(poste, needed_tools(ctx), args.clangd)
     workspace = rs.path / f"{ctx.project}.code-workspace"
     serial = probe_serial(ctx, workspace, args.probe_serial)
+    cards = probes_mod.cards_of(poste.read_data()) if poste is not None else []   # EP-6 : avant toute écriture
 
     if poste is not None:            # regreffe ci-dessous (graine de projet) ou par store (référence)
         store(rs, poste, tools, creating, graft=ctx.reference)
@@ -649,7 +723,8 @@ def generate(args) -> int:
         if presets_changed:
             touch_link(rs.trunk / PRESETS_FILE)
     write_schemas(rs)
-    ws_changed = _write_if_changed(workspace, render_workspace(ctx, tools, serial))
+    write_probes_cmake(ctx, cards, str(rs.trunk / poste.rel) if poste is not None else "aucun fichier de poste")
+    ws_changed = _write_if_changed(workspace, render_workspace(ctx, tools, serial, cards))
     prime_active(ctx)
     write_api_queries(ctx)
     finish(rs, no_cmake=True)
@@ -664,12 +739,22 @@ def generate(args) -> int:
     for board, names in ctx.ungrafted.items():
         _info(f"BSP « {board} » non greffé : preset(s) {', '.join(names)} : tâches configurer et construire "
               "seulement, sans lancement")
-    if any(c.execution == "carte" for c in ctx.configurations):
-        if serial:
-            _info(f"sonde : adapter serial {serial} (lancement et tâche « flasher »)")
-        else:
-            _warn("configuration carte sans --probe-serial : OpenOCD prend la première sonde, "
-                  "une seule carte branchée à la fois")
+    boards = [c for c in ctx.configurations if c.execution == "carte"]
+    if boards:                       # EP-6 : cartes du fichier de poste ; sans carte : surcharge ou choix
+        targets = [(c, t) for c in boards for t in board_targets(ctx, c, cards, serial)]
+        for card in cards:
+            presets = sorted({c.preset for c, t in targets if t.card == card.nom})
+            if presets:
+                _info(f"carte {card.nom} : sonde {card.serie} ({', '.join(presets)})")
+            else:
+                _warn(f"carte {card.nom} : aucun BSP greffé de {', '.join(card.bsp)} n'admet sa sonde "
+                      f"({card.sonde or 'sonde intégrée'}) : sans lancement")
+        bare = sorted({c.preset for c, t in targets if t.card is None})
+        if bare and serial:
+            _info(f"sonde : adapter serial {serial} (lancement et tâche « flasher » sans carte : {', '.join(bare)})")
+        elif bare:
+            _info(f"sans carte déclarée ({', '.join(bare)}) : sonde choisie au lancement (extension Lepton, "
+                  "commande lepton.choisirSonde) ; lepton probe set pour la mémoriser")
     for rel in missing_probe_files(ctx):
         _warn(f"{rs.trunk / rel} absent (noyau antérieur à EP-5) : première sonde par le cfg « openocd » "
               "du BSP, autres sondes sans lancement ni tâche")

@@ -107,15 +107,22 @@ dans la barre d'état. La tâche « lepton : vérifier » lance `lepton check` e
 erreur dans le panneau *Problems* (manifestes désignés par le trunk). clangd lit `build/.active/compile_commands.json`, que `lepton generate`
 amorce depuis le premier preset déjà configuré : configurer un preset (tâche « lepton :
 configurer … ») avant la première génération, sinon *clangd: Restart language server* après la
-première configuration. Plusieurs sondes branchées : `lepton generate --probe-serial SERIE`
-(numéro de la sonde de la carte, `adapter serial` d'OpenOCD ; macOS : `system_profiler
-SPUSBDataType`, Debian : `lsusb -v`), conservé dans l'espace aux générations suivantes,
-`--probe-serial ""` le retire (`doc/devenv/rapports/env-9-r4.md`). Ce réglage vaut pour l'éditeur
-(lancement, tâche « flasher ») ; la construction a le sien, `-DLEPTON_BOARD_PROBE_SERIAL=SERIE` à la
-configuration du preset (cible `flash`, tests sur carte ; tout BSP à champ `openocd`, ENV-45,
-`doc/devenv/rapports/env-45-sonde.md`) : donner le même numéro aux deux. Sonde (EP-5) : un
-lancement « Déboguer <preset> (carte, OpenOCD, <sonde>) » et une tâche « lepton : flasher <preset>
-(<sonde>) » par sonde admise par le BSP (`sonde`, chaîne ou liste) ; le choix se fait dans la liste
+première configuration. Plusieurs sondes branchées (EP-6, `doc/espace-projet/rapports/ep-6-sondes.md`) :
+chaque carte se déclare une fois dans le fichier de poste, `lepton probe set <carte> --bsp <bsp>[,<bsp>…]
+[--serie <n°>] [--sonde <s>]` (bloc `cartes` de `lepton-poste.json`, non versionné ; sans `--serie` : la
+seule sonde compatible connectée ; une carte peut servir plusieurs BSP, un BSP avoir plusieurs cartes) ;
+`lepton probe list [--json]` liste les sondes connectées (macOS `ioreg`, Linux `/sys/bus/usb`), leur
+type, leur port et leur carte ; `lepton probe unset <carte>`. `lepton generate` en tire un lancement
+« Déboguer <preset> (<carte>, OpenOCD, <sonde>) » et une tâche « lepton : flasher <preset> (<carte>,
+<sonde>) » par carte, numéro fixé (`adapter serial`, annoncé par `echo`), et `<rootstock>/.lepton/sondes.cmake`,
+que le lecteur du noyau lit pour la construction (cible `flash`, tests sur carte ; la première carte du
+BSP ; la seconde sert de carte paire au test radio de `nucleo-wl55jc1`) : un seul endroit de saisie.
+Configuration sans carte : `lepton generate --probe-serial SERIE` (conservé dans l'espace, `""` le
+retire) s'il est donné, sinon choix au lancement par la commande `lepton.choisirSonde` de l'extension
+(une seule sonde du type connectée : sans question ; plusieurs : liste, puis mémorisation facultative par
+`lepton probe set`). `-DLEPTON_BOARD_PROBE_SERIAL=SERIE` à la configuration d'un preset reste
+prioritaire sur le fichier de sondes (ENV-45). Sonde (EP-5) : un
+lancement et une tâche « flasher » par sonde admise par le BSP (`sonde`, chaîne ou liste) ; le choix se fait dans la liste
 de lancement ou de tâches. Un BSP à `openocd_cible` (cfg de la cible seule) est composé avec
 l'interface du noyau `debug/openocd/sonde-<sonde>.cfg` ; la construction choisit la sonde par
 `-DLEPTON_BOARD_PROBE=<sonde>` (défaut : la première). Sonde `jlink` : serveur OpenOCD. gdb : le premier

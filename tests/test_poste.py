@@ -51,7 +51,7 @@ def _poste(root: Path) -> Path:
 
 
 def test_versions():
-    assert __version__ == "0.4.0"                 # EP-5 (PA-E10)
+    assert __version__ == "0.5.0"                 # EP-6 (PA-E12)
     assert SCION_MIN_VERSION == (0, 6, 4, 0)       # fichiers ignorés greffés sur déclaration (EP-2)
 
 

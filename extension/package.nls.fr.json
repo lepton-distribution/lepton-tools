@@ -16,6 +16,7 @@
   "command.dirRemove": "retirer le répertoire du greffon",
   "command.graft": "regreffer",
   "command.check": "vérifier",
+  "command.choisirSonde": "choisir la sonde d'un lancement (input de l'espace)",
   "command.generate": "générer presets et espace de travail",
   "displayName": "Lepton",
   "description": "Environnement de développement Lepton : commandes de l'outil lepton, vue de l'architecture, regreffe automatique, relance de clangd et erreurs des manifestes à la saisie dans VSCodium (ENV-12).",

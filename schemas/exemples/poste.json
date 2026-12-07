@@ -10,5 +10,11 @@
     "qemu": "/opt/local/bin/qemu-system-arm",
     "openocd": "/opt/local/bin/openocd",
     "lepton": "~/.local/bin/lepton"
+  },
+  "cartes": {
+    "f429zi": {"serie": "0670FF000000000000000001", "bsp": ["nucleo-f429zi", "nucleo-f439zi"]},
+    "wl55-a": {"serie": "0027000000000000000000A1", "bsp": ["nucleo-wl55jc1"]},
+    "wl55-b": {"serie": "004F000000000000000000B2", "bsp": ["nucleo-wl55jc1"]},
+    "samd21": {"serie": "ATML0000000000000001", "bsp": ["samd21-xplained-pro"], "sonde": "cmsis-dap"}
   }
 }
