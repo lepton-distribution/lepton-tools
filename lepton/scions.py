@@ -26,7 +26,7 @@ BSP_FIELDS = {
     "famille": "family", "coeur": "core", "abi_flottante": "float_abi", "mcu": "mcu",
     "frequence_cpu": "cpu_frequency", "entete_config_noyau": "kernel_config_header",
     "script_liens": "link_script", "demarrage": "startup", "sources": "sources",
-    "dependances": "dependencies", "openocd": "openocd", "sonde": "probe", "svd": "svd",
+    "dependances": "dependencies", "openocd": "openocd", "openocd_cible": "openocd_target", "sonde": "probe", "svd": "svd",
     "qemu": "qemu", "compilation": "compilation", "options": "options", "tests": "tests",
 }
 # Squelette de test du modèle BSP (TST-2, PA-41 d'ENV-27), écrit si le BSP source n'a pas de tests
