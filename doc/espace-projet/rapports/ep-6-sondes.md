@@ -296,5 +296,21 @@ Cartes déclarées par `lepton probe set` (§4.3).
   du fichier de sondes ; **Passed** (81 s).
 
 ### 6.2 VSCodium (utilisateur)
-(à faire : un lancement par carte ; choix au lancement et mémorisation sur f746g, retirée du fichier
-par `lepton probe unset` ; non-régression une carte branchée, aucune carte déclarée)
+Espace `essais/ep-6-copie/original-tree.code-workspace`, cinq cartes branchées (tests 1 à 3) :
+1. Lancements « Déboguer … (f429zi | wl55-a | wl55-b | samd21, OpenOCD, …) » : sans question, arrêt
+   sur `main`, ligne « Lepton : carte …, sonde … » ; wl55-a et wl55-b sur deux numéros distincts. **OK.**
+2. Tâche « lepton : flasher nucleo-wl55jc1-embos (wl55-b, ST-LINK) » : `Verified OK`. **OK.**
+3. Carte f746g retirée (`lepton probe unset`) : le lancement « Déboguer stm32f746g-disco-embos (carte,
+   …) » propose les 4 sondes ST-LINK ; choix de 0671FF…1231, « Mémoriser pour stm32f746g-disco », nom
+   proposé accepté ; arrêt sur `main` ; lancement « (stm32f746g-disco, OpenOCD, ST-LINK) » apparu,
+   relancé sans question. **OK.**
+
+Non-régression (test 4), seule la NUCLEO-F429ZI branchée, toutes les cartes retirées du fichier de
+poste (`sondes.cmake` réduit à son en-tête) :
+4. « Déboguer nucleo-f429zi-embos (carte, OpenOCD, ST-LINK) » : sans question (seule sonde du type),
+   arrêt sur `main`. **OK.** L'utilisateur a relevé dans la ligne « Launching gdb-server » de
+   Cortex-Debug `…(choisie au lancement)\\\"" -c "adapter serial …"` : c'est l'échappement des guillemets
+   à l'affichage de la commande ; rejouées hors de l'éditeur (`init`/`shutdown`, sans flash), les mêmes
+   commandes font afficher par OpenOCD « Lepton : sonde 0672FF…3842 (choisie au lancement) ».
+5. Cible CMake `flash` de `nucleo-f429zi-embos` : cfg composée sans numéro
+   (`openocd-nucleo-f429zi-stlink.cfg`, comportement d'EP-5), `Verified OK`.
