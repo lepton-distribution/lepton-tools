@@ -8,12 +8,10 @@ PA-E10 et PA-E11 clos.
 
 ## Prochaine action
 
-EP-6 (`etapes/EP-6-sondes-par-carte.md`), dans une nouvelle session, par la skill
-`espace-projet-session` (EP-7 possible à la place : ORCHESTRATION §6). Vérifier d'abord que `main` =
-`origin/main` dans lepton-tools, que le clone noyau de `<ROOTSTOCK>` est sur `master` 4b908d2 et les 7 BSP
-sur leur `master` d'EP-5 (§Versions), et que `lepton --version` donne 0.4.0. Au PA-E12 : partir de
-`LEPTON_BOARD_PROBE` (noyau) et des lancements par sonde (EP-5, `rapports/ep-5-debogage.md` §4.4) ;
-la cfg à numéro de série du noyau source désormais la cfg composée.
+EP-7 (`etapes/EP-7-lepton-trunk-incoherent.md`, D41 et D42), dans une nouvelle session, par la skill
+`espace-projet-session`. Vérifier d'abord que `main` = `origin/main` (1fc6d11 puis le commit de
+passation) dans lepton-tools, que le clone noyau de `<ROOTSTOCK>` est sur `master` 4665d75 et le BSP
+`nucleo-wl55jc1` sur `master` deb2da4, et que `lepton --version` donne 0.5.0.
 
 ## Étapes
 
@@ -26,7 +24,7 @@ la cfg à numéro de série du noyau source désormais la cfg composée.
 | EP-3 | Greffon `lepton-original-tree-project` (extraction de `lepton-basic`) | terminée (2026-12-03) | lepton-tools `espace-projet/ep-3` (depuis `main` 8c725c1 ; fusionnée `--no-ff` dans `main`, poussée) ; noyau, graine `original-tree`, 5 BSP : `espace-projet/ep-3` (faite dans la copie d'essai, rapatriée par `fetch`) fusionnée `--no-ff`, poussée ; greffon : dépôt neuf, `master` | `handoff/ep-3.md` |
 | EP-4 | `lepton generate` portable et fichier de poste | terminée (2026-12-03) | lepton-tools `espace-projet/ep-4` (depuis `main` f8ac507 ; fusionnée `--no-ff` dans `main`, poussée) ; greffon `lepton-original-tree-project` : `espace-projet/ep-4` (faite dans la copie d'essai, rapatriée par `fetch`) fusionnée `--no-ff` dans `master` (2d7ed5b), poussée | `handoff/ep-4.md` |
 | EP-5 | Débogage : serveur et interface par configuration | terminée (2026-12-07) | lepton-tools `espace-projet/ep-5` (depuis `main` 3eb3592 ; fusionnée `--no-ff` dans `main`, poussée) ; noyau et 7 BSP : `espace-projet/ep-5` (faite dans la copie d'essai, rapatriée par `fetch`) fusionnée `--no-ff` dans `master`, poussée | `handoff/ep-5.md` |
-| EP-6 | Sondes par carte | en cours (2026-12-07) | lepton-tools `espace-projet/ep-6` (depuis `main` 98afad1) ; noyau : copie d'essai `essais/ep-6-copie` (choix de l'utilisateur) | |
+| EP-6 | Sondes par carte | terminée (2026-12-07) | lepton-tools `espace-projet/ep-6` (depuis `main` 98afad1 ; fusionnée `--no-ff` dans `main`, poussée) ; noyau et BSP `nucleo-wl55jc1` : `espace-projet/ep-6` (faite dans la copie d'essai, rapatriée par `fetch`) fusionnée `--no-ff` dans `master`, poussée | `handoff/ep-6.md` |
 | EP-7 | lepton : trunk déjà incohérent, répertoire vide (D41, D42) | à faire | | |
 | EP-8 | Validation Debian groupée | à faire | | |
 
@@ -60,12 +58,12 @@ section.
 | lepton-tools | `main` e25a414 = `origin/main` | |
 | seed.scions | `master` 929c01a, tag 0.6.3.4 | EP-2 : `master` **c445a8f**, tag **0.6.4.0** (422facd), poussés le 2026-12-03 |
 | Graine `original-tree` | 15740f9 (14 entrées) | EP-3 : **057c0e5** (15 entrées, + `project-lepton-basic`), poussée le 2026-12-03 |
-| BSP (7) | an386 10a8889, an500 e98a482, f429zi b9fe2bf, f439zi 314f91b, f746g 6266908 ; wl55jc1 4d7cf80, samd21 f3cffa2 | EP-5 : f429zi **6619f84**, f439zi **8617061**, wl55jc1 **0e4d3d7**, f746g **e367b0a**, samd21 **d615d55** (cible OpenOCD seule, `openocd_cible`, manifestes 1.1.0), an386 **6e205f0**, an500 **bbe4392** (H9), poussés le 2026-12-07. EP-3 : an386 **8d751c7**, an500 **c5f067a**, f429zi **3110154**, f439zi **2ba6c2c**, f746g **a5985dd** (`LEPTON_NET_TEST_FTP_REFERENCE`), poussés le 2026-12-03 |
+| BSP (7) | an386 10a8889, an500 e98a482, f429zi b9fe2bf, f439zi 314f91b, f746g 6266908 ; wl55jc1 4d7cf80, samd21 f3cffa2 | EP-6 : wl55jc1 **deb2da4** (test radio : carte paire du fichier de sondes ; manifeste 1.2.0), poussé le 2026-12-07. EP-5 : f429zi **6619f84**, f439zi **8617061**, wl55jc1 **0e4d3d7**, f746g **e367b0a**, samd21 **d615d55** (cible OpenOCD seule, `openocd_cible`, manifestes 1.1.0), an386 **6e205f0**, an500 **bbe4392** (H9), poussés le 2026-12-07. EP-3 : an386 **8d751c7**, an500 **c5f067a**, f429zi **3110154**, f439zi **2ba6c2c**, f746g **a5985dd** (`LEPTON_NET_TEST_FTP_REFERENCE`), poussés le 2026-12-03 |
 | Greffon `lepton-original-tree-project` | — | EP-3 : `master` **4e48148**, créé et poussé le 2026-12-03 (public, MPL-2.0) ; EP-4 : `master` **2d7ed5b** (manifeste 1.0.1, `.gitignore`, `.scion.ignored.grafted`), poussé le 2026-12-03 |
-| Clone noyau | `master` 0c2e43e | EP-5 : `master` **4b908d2** (interfaces `debug/openocd/sonde-*.cfg`, `openocd_cible` et `LEPTON_BOARD_PROBE` dans le lecteur, H9), poussé le 2026-12-07 ; EP-2 : `master` **8195cfd** (`SCION_REF` 0.6.4.0), poussé le 2026-12-03 ; EP-3 : `master` **aaf650f** (15 fichiers repris, `tauon-basic` à 36 fichiers), poussé le 2026-12-03 ; aucun tag, `ver.h` 4.10.0.2 |
+| Clone noyau | `master` 0c2e43e | EP-6 : `master` **4665d75** (`LEPTON_POSTE_SONDES`, `LEPTON_BOARD_PROBE_SERIALS`), poussé le 2026-12-07 ; EP-5 : `master` **4b908d2** (interfaces `debug/openocd/sonde-*.cfg`, `openocd_cible` et `LEPTON_BOARD_PROBE` dans le lecteur, H9), poussé le 2026-12-07 ; EP-2 : `master` **8195cfd** (`SCION_REF` 0.6.4.0), poussé le 2026-12-03 ; EP-3 : `master` **aaf650f** (15 fichiers repris, `tauon-basic` à 36 fichiers), poussé le 2026-12-03 ; aucun tag, `ver.h` 4.10.0.2 |
 | scion | 0.6.3.4 (Mac) | EP-2 : **0.6.4.0** ; pipx réinstallé depuis le tag le 2026-12-03, 10 modules identiques ; `SCION_REF` 0.6.4.0 (lepton-tools, noyau) ; `SCION_MIN_VERSION` (0, 6, 2, 0), relevé en EP-4 à **(0, 6, 4, 0)** ; VM : non installé (EP-8) |
-| lepton | 0.1.0 | EP-5 : **0.4.0** (`openocd_cible`, `sonde` en liste, lancement et tâche par sonde) ; pipx réinstallé depuis `main` le 2026-12-07. EP-4 : **0.3.0** (espace portable, fichier de poste, `lepton poste init`) ; pipx réinstallé depuis `main` le 2026-12-03. EP-3 : **0.2.1** (`--mkconf` et `seed mkconf import` depuis le trunk d'un autre rootstock) ; pipx réinstallé depuis `main` le 2026-12-03. EP-1 : **0.2.0** (greffon de type `projet`, ancien format refusé) ; pipx réinstallé depuis `espace-projet/ep-1` c1aa189 le 2026-11-27, 18 modules, modèles et schémas identiques au dépôt |
-| Extension Lepton | 0.5.4 | EP-4 : **0.5.6** (`${workspaceFolder}` de `--compile-commands-dir` développé, réglages `lepton.poste.*`) ; `extension/dist/lepton-0.5.6.vsix`, installé le 2026-12-03. EP-1 : **0.5.5** (libellé de `seed mkconf import`, PA-E3) ; `extension/dist/lepton-0.5.5.vsix`, installé par `codium --install-extension … --force` le 2026-11-27 ; VM : non installé (EP-8) |
+| lepton | 0.1.0 | EP-6 : **0.5.0** (cartes du fichier de poste, `lepton probe`, `.lepton/sondes.cmake`, choix au lancement) ; pipx réinstallé depuis `main` le 2026-12-07. EP-5 : **0.4.0** (`openocd_cible`, `sonde` en liste, lancement et tâche par sonde) ; pipx réinstallé depuis `main` le 2026-12-07. EP-4 : **0.3.0** (espace portable, fichier de poste, `lepton poste init`) ; pipx réinstallé depuis `main` le 2026-12-03. EP-3 : **0.2.1** (`--mkconf` et `seed mkconf import` depuis le trunk d'un autre rootstock) ; pipx réinstallé depuis `main` le 2026-12-03. EP-1 : **0.2.0** (greffon de type `projet`, ancien format refusé) ; pipx réinstallé depuis `espace-projet/ep-1` c1aa189 le 2026-11-27, 18 modules, modèles et schémas identiques au dépôt |
+| Extension Lepton | 0.5.4 | EP-6 : **0.6.0** (`lepton.choisirSonde`) ; `extension/dist/lepton-0.6.0.vsix`, installé le 2026-12-07. EP-4 : **0.5.6** (`${workspaceFolder}` de `--compile-commands-dir` développé, réglages `lepton.poste.*`) ; `extension/dist/lepton-0.5.6.vsix`, installé le 2026-12-03. EP-1 : **0.5.5** (libellé de `seed mkconf import`, PA-E3) ; `extension/dist/lepton-0.5.5.vsix`, installé par `codium --install-extension … --force` le 2026-11-27 ; VM : non installé (EP-8) |
 | git | Mac 2.50.1 ; VM Debian 2.47.3 | |
 | Claude Code | Mac 2.1.331 (`CADRAGE.md`) ; `claude --version` : 2.1.332 le 2026-11-25 | |
 
@@ -221,3 +219,12 @@ C1 à C10 (utilisateur, 2026-11-25) : `CADRAGE.md` §5, non recopiées.
   `openocdPath` `${config:…}` développé ; session QEMU verte. Publication : lepton-tools `main`, noyau 4b908d2,
   7 BSP ; `<ROOTSTOCK>` regreffé (3899 liens), régénéré, `check` 0 ; pipx 0.4.0 depuis `main` ; essais
   supprimés (`supprimer-essai.sh`, rc 0). Écarts : §7 du rapport.
+- 2026-12-07 — EP-6 terminée (`rapports/ep-6-sondes.md`, `handoff/ep-6.md`). PA-E12 : cartes
+  nommées dans le fichier de poste, `.lepton/sondes.cmake` lu par le noyau, `lepton.choisirSonde`
+  (extension 0.6.0), surcharge `--probe-serial` gardée pour les configurations sans carte, test radio
+  WL55 dans l'étape. lepton 0.5.0 ; `pytest` 680 verts, schémas conformes ; oracle : 16 presets et
+  host identiques (second passage, après correction d'un doublon de dépendance qui faisait échouer
+  ninja). Validation à 5 sondes simultanées : 12 tâches « flasher », cible `flash` sans `-D`, test
+  radio A→B, lancements par carte, choix au lancement et mémorisation, non-régression une carte.
+  Publication : lepton-tools `main` 1fc6d11, noyau 4665d75, BSP wl55jc1 deb2da4 ; pipx 0.5.0 depuis
+  `main` ; espace réel régénéré (sans carte), `check` 0 ; copie supprimée. Hors-plan H11, H12.
