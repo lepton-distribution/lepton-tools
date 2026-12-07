@@ -386,17 +386,19 @@ def _board_project(project, repos) -> None:
 
 def test_probe_serial_kept_in_workspace(project, repos, tools, capsys):
     """DBG-3 (O8) : --probe-serial → adapter serial (lancement, tâche « flasher ») ; conservé sans
-    l'option ; "" le retire ; sans série : avertissement (une carte à la fois)."""
+    l'option ; "" le retire. EP-6 (PA-E12 (4)) : surcharge des configurations sans carte ; sans série ni
+    carte : choix au lancement (`${input:…}`, tests/test_probes.py)."""
+    choice = "adapter serial ${input:lepton-sonde-board-c-stlink}"
     _board_project(project, repos)
     assert main(["generate", "-C", str(project)]) == 0
-    assert "sans --probe-serial" in capsys.readouterr().err
+    assert "choisie au lancement" in capsys.readouterr().out
     [launch] = _target_launches(_workspace(project))
-    assert "openOCDLaunchCommands" not in launch
+    assert launch["openOCDLaunchCommands"][-1] == choice
 
     assert main(["generate", "-C", str(project), "--probe-serial", "066DFF3A"]) == 0
     capsys.readouterr()
     assert main(["generate", "-C", str(project)]) == 0                  # reprise sans l'option
-    assert "sans --probe-serial" not in capsys.readouterr().err
+    assert "choisie au lancement" not in capsys.readouterr().out
     ws = _workspace(project)
     assert ws["settings"][gen.PROBE_SERIAL_SETTING] == "066DFF3A"
     [launch] = _target_launches(ws)
@@ -409,7 +411,7 @@ def test_probe_serial_kept_in_workspace(project, repos, tools, capsys):
     assert main(["generate", "-C", str(project), "--probe-serial", ""]) == 0
     ws = _workspace(project)
     assert gen.PROBE_SERIAL_SETTING not in ws["settings"]
-    assert "openOCDLaunchCommands" not in _target_launches(ws)[0]
+    assert _target_launches(ws)[0]["openOCDLaunchCommands"][-1] == choice
 
     before = _snapshot(project)
     capsys.readouterr()

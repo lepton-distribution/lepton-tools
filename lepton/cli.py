@@ -19,6 +19,9 @@ Usage :
     lepton dir add PATH [--scion NAME] | dir remove PATH [--scion NAME]
     lepton graft [--scion NAME]... [--path P]... [--force] [--no-cmake]
     lepton generate [--clangd PATH] [--probe-serial SERIAL]
+    lepton poste init [--force] [--clangd PATH]
+    lepton probe list [--json] [--sonde S] | probe set CARTE --bsp B[,B...] [--serie N] [--sonde S]
+    lepton probe unset CARTE
 
 Codes de retour : 0 succès ; 1 utilisation, refus ou anomalie ; 2 échec ou absence d'un outil
 appelé ; 130 interruption.
@@ -29,7 +32,7 @@ import json
 import sys
 from pathlib import Path
 
-from lepton import __version__, checks, configs, files, generate, poste, scion_runner, scions, seed, tree
+from lepton import __version__, checks, configs, files, generate, poste, probes, scion_runner, scions, seed, tree
 from lepton.errors import EXIT_INTERRUPT, EXIT_OK, EXIT_TOOL, EXIT_USER, LeptonError
 from lepton.rootstock import Rootstock, expand_user
 from lepton.scion_runner import scion_status_line
@@ -282,8 +285,8 @@ def build_parser() -> argparse.ArgumentParser:
                    help="clangd à utiliser, écrit dans le fichier de poste (défaut : valeur du fichier, sinon "
                         "clangd LLVM le plus récent du PATH)")
     p.add_argument("--probe-serial", metavar="SERIAL",
-                   help="numéro de série de la sonde (adapter serial d'OpenOCD), conservé dans l'espace ; "
-                        "\"\" le retire")
+                   help="numéro de série de sonde des configurations carte sans carte déclarée (adapter serial "
+                        "d'OpenOCD ; lepton probe set pour une carte), conservé dans l'espace ; \"\" le retire")
     p.set_defaults(func=generate.generate)
 
     poste_p = sub.add_parser("poste", help="fichier de poste du greffon projet (EP-4)", parents=[common])
@@ -294,6 +297,28 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--force", action="store_true", help="remplace le fichier existant (nouvelle détection)")
     p.add_argument("--clangd", metavar="PATH", help="clangd à utiliser (défaut : clangd LLVM le plus récent du PATH)")
     p.set_defaults(func=poste.poste_init)
+
+    probe_p = sub.add_parser("probe", help="sondes connectées et cartes du fichier de poste (EP-6)", parents=[common])
+    probe_sub = probe_p.add_subparsers(dest="probe_command", metavar="COMMAND", required=True,
+                                       parser_class=_Parser)
+    sondes = ("stlink", "cmsis-dap", "jlink")
+    p = probe_sub.add_parser("list", parents=[common],
+                             help="sondes connectées (type, numéro, port) et carte du fichier de poste qui les nomme")
+    p.add_argument("--json", action="store_true", help="sortie JSON (extension)")
+    p.add_argument("--sonde", choices=sondes, help="seulement ce type de sonde")
+    p.set_defaults(func=probes.probe_list)
+    p = probe_sub.add_parser("set", parents=[common],
+                             help="déclare une carte (numéro de série de sa sonde, BSP) dans le fichier de poste, "
+                                  "puis régénère")
+    p.add_argument("carte", metavar="CARTE", help="nom de la carte (minuscules, chiffres, tirets), ex. wl55-a")
+    p.add_argument("--bsp", required=True, metavar="B[,B...]", help="BSP dont l'image tourne sur la carte")
+    p.add_argument("--serie", metavar="N",
+                   help="numéro de série (défaut : la seule sonde compatible connectée)")
+    p.add_argument("--sonde", choices=sondes, help="sonde de la carte (défaut : la première admise par le BSP)")
+    p.set_defaults(func=probes.probe_set)
+    p = probe_sub.add_parser("unset", parents=[common], help="retire une carte du fichier de poste, puis régénère")
+    p.add_argument("carte", metavar="CARTE")
+    p.set_defaults(func=probes.probe_unset)
 
     p = sub.add_parser("check", parents=[common],
                        help="valide les manifestes ; sans FILE : graine, greffons greffés, XML (GRA-2, GRF-5, CFG-5)")

@@ -166,29 +166,61 @@ class Poste:
         m = find_manifest(clone)
         return cls(clone, m.name if m is not None else (name or entry.name))
 
-    def read(self) -> dict[str, str] | None:
-        """Outils du fichier, `~` développé ; absent : None ; invalide : code 1."""
+    def read_data(self) -> dict | None:
+        """Contenu validé du fichier ; absent : None ; invalide : code 1."""
         if not self.path.is_file():
             return None
         anomalies = validate_json(self.path, "poste")
         if anomalies:
             raise LeptonError("fichier de poste invalide :\n" + "\n".join(f"  {a}" for a in anomalies),
                               f"corriger {self.path}, ou lepton poste init --force", EXIT_USER)
-        data = json.loads(self.path.read_text(encoding="utf-8"))
+        return json.loads(self.path.read_text(encoding="utf-8"))
+
+    def read(self) -> dict[str, str] | None:
+        """Outils du fichier, `~` développé ; absent : None ; invalide : code 1."""
+        data = self.read_data()
+        if data is None:
+            return None
         return {k: str(expand_user(v, f"{POSTE_FILE} : {k}")) if v.startswith("~") else v
                 for k, v in data["outils"].items()}
 
-    def render(self, tools: dict[str, str | None]) -> str:
-        outils = {k: tools[k] for k in TOOL_KEYS if tools.get(k)}
-        return json.dumps({"version": POSTE_VERSION, "outils": outils}, ensure_ascii=False, indent=2) + "\n"
+    def render(self, tools: dict[str, str | None], cards: dict | None = None) -> str:
+        """Outils dans l'ordre de TOOL_KEYS ; bloc `cartes` (EP-6) tel quel, omis s'il est vide."""
+        data = {"version": POSTE_VERSION, "outils": {k: tools[k] for k in TOOL_KEYS if tools.get(k)}}
+        if cards:
+            data["cartes"] = cards
+        return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
 
-    def write(self, tools: dict[str, str | None]) -> bool:
-        text = self.render(tools)
+    def _cards(self) -> dict:
+        """Bloc `cartes` du fichier existant (conservé par une réécriture des outils) ; illisible : vide."""
+        try:
+            return json.loads(self.path.read_text(encoding="utf-8")).get("cartes") or {}
+        except (OSError, ValueError, AttributeError):
+            return {}
+
+    def write(self, tools: dict[str, str | None], cards: dict | None = None) -> bool:
+        """Écrit les outils ; `cards` None : cartes du fichier existant conservées."""
+        text = self.render(tools, self._cards() if cards is None else cards)
         if self.path.is_file() and self.path.read_text(encoding="utf-8") == text:
             return False
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.path.write_text(text, encoding="utf-8")
         return True
+
+    def set_card(self, name: str, card: dict | None) -> None:
+        """EP-6 : crée, remplace (à sa place) ou retire (`card` None) une carte ; outils inchangés. Fichier
+        absent : créé par détection des outils de base (comme `lepton poste init`)."""
+        data = self.read_data()
+        if data is None:
+            tools, _ = resolve_tools(self, set(BASE_TOOLS) - {"clangd", "lepton"}, force=True)
+        else:
+            tools = data["outils"]
+        cards = dict(data.get("cartes") or {}) if data else {}
+        if card is None:
+            cards.pop(name, None)
+        else:
+            cards[name] = card
+        self.write(tools, cards)
 
     def ensure_declarations(self) -> list[Path]:
         """`.gitignore` du greffon et déclaration de scion : ligne du fichier de poste ajoutée si absente ;
