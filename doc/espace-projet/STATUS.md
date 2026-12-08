@@ -6,8 +6,12 @@ Dernière mise à jour : 2026-12-08 — EP-8 terminée : EP-1 à EP-7 validées 
 
 ## Prochaine action
 
-Plan terminé (EP-0 à EP-8). Aucune étape ouverte : une révision du plan ne se fait que sur une demande
-de l'utilisateur. Points restants : `HORS-PLAN.md` (H1 à H16, décisions du PA-E17).
+Révision du plan pour H14, H15 et H16 (décisions « Révision 2 (analyse) » ci-dessous), dans une
+nouvelle session : skill `lepton-portage-instructions` (étapes 2 à 9 ; l'analyse de l'étape 1 est
+validée), branche `espace-projet/plan-2` depuis `main`. Produire `etapes/EP-9-*.md`, les mises à jour
+d'`ORCHESTRATION.md` (§4 : PA-E18, PA-E19, et PA-E16 et PA-E17 passés à « clos » ; §6 : EP-9),
+de `STATUS.md` et de `HORS-PLAN.md` ; relecture par un agent indépendant (effort `xhigh`) avant le
+commit ; pas de push sans accord.
 
 ## Étapes
 
@@ -114,6 +118,7 @@ C1 à C10 (utilisateur, 2026-11-25) : `CADRAGE.md` §5, non recopiées.
 | PA-E16 | 2026-12-08 | Propositions de `rapports/ep-8-mac.md` §2 retenues toutes : consigne `consignes/ep-8-debian.md` validée (C1 à C7, C9 ; C8 écarté ; §0) ; C9 : suppression d'`essais/ep-8-essai`, `essais/ep-8-fixture`, `~/tmp-pytest/ep-8`, `~/env-72-journaux`, `~/tmp-pytest/env-72`, conservation de `$U`, `$E13`, `$R53`, `~/ep-8-journaux` ; `$C5` (VM), `env-9` et `env-11/*` (Mac), graines à l'ancien format et références protégées de l'enveloppe, laissés en l'état, sort au PA-E17 avec H7 ; tâche 3 réduite à `env-13-vierge` (fait) ; PA-P : commit de la préparation et push d'`espace-projet/ep-8` ; ordre `REP8-1` envoyé à la session VM que l'utilisateur désigne après le §0. | utilisateur, sur recommandation de la session |
 | PA-E16 (VM) | 2026-12-08 | Pendant `REP8-1`, sur questions de la VM : (1) session VM ouverte avant l'étape 1 du §0 : poursuite ; (2) C3 : variante git « point de montage » (D34) au résumé du `graft-update`, ×3 : admise ; (3) C4 : `pip show` 0.1.0 dans `venv-test` : lepton 0.5.1 réinstallé en éditable, pytest relancé (699) ; (4) C7 : diff de l'espace élargi par la surcharge PA-E12 (4) : admis, défaut de la consigne. | utilisateur |
 | PA-E17 | 2026-12-08 | Clôture : (1) `FIN-SUCCÈS REP8-1` vérifié (`rapports/ep-8-mac.md` §3bis) ; fusion d'`espace-projet/ep-8-debian` dans `espace-projet/ep-8`, puis `--no-ff` dans `main`, push de `main` et d'`espace-projet/ep-8` ; (2) hors-plan : H1 à H6, H8 à H10, H13 confirmés tels quels ; H7 : graines à l'ancien format abandonnées, répertoires laissés en place (Mac `env-9`, `env-11/*`, `env-72-essai` ; VM `env-53-c5`) ; H11, H12 gardés hors plan ; H14 (`lepton.probeSerial` non déclaré par l'extension), H15 (`comparer-releves.py` et UTF-8 coupé), H16 (ancien répertoire de l'extension) ajoutés, hors plan ; (3) tensions T1 à T11 : toutes arbitrées à leur point d'arrêt (§5 d'ORCHESTRATION) ; fin du plan. | utilisateur, sur recommandation de la session |
+| Révision 2 (analyse) | 2026-12-08 | Reprise de H14, H15, H16 : (1) une étape **EP-9** (archétype infrastructure, lepton-tools seul), trois tâches commitées séparément : H14 déclaration de `lepton.probeSerial` dans l'extension (0.6.1), H15 `comparer-releves.py` tolérant aux octets UTF-8 invalides (test de non-régression), H16 audit d'abord (mécanisme `.obsolete` de VSCodium : peut-être sans objet) ; PA-E18 (conception, après l'audit, avant tout code) et PA-E19 (publication) ; dépend d'EP-8 ; (2) validation au Mac seul ; validation Debian ajoutée au hors-plan, au prochain ordre VM ; (3) branche `espace-projet/plan-2` ; (4) rédaction dans une nouvelle session. Manques à cadrer dans l'étape : portée et libellé du réglage (H14), forme du rendu d'un octet invalide et empreinte du script dans les consignes futures (H15), suppression hors de `supprimer-essai.sh` (H16). | utilisateur, sur recommandation de la session |
 
 ## Journal
 
@@ -256,3 +261,5 @@ C1 à C10 (utilisateur, 2026-11-25) : `CADRAGE.md` §5, non recopiées.
   session, téléversée sur le compte claude.ai par l'utilisateur, synchronisée (`claude -p` hors du
   dépôt), importée par `scripts/importer-skills.sh lepton-cibles` (copie = fichier téléversé,
   sha256 `b5d67922…5ae9`).
+- 2026-12-08 — Révision du plan demandée (H14, H15, H16) : analyse de faisabilité (skill
+  `lepton-portage-instructions`, étape 1) validée ; rédaction reportée à une nouvelle session.
