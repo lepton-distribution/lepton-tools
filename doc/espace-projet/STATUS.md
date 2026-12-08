@@ -252,3 +252,7 @@ C1 à C10 (utilisateur, 2026-11-25) : `CADRAGE.md` §5, non recopiées.
   `env-72-debian`, mklepton = `ep-6-apres` ; VSCodium conforme. Quatre décisions en cours d'ordre
   (PA-E16 (VM)), dont trois défauts de consigne. Comparaisons refaites au Mac. PA-E17 : fusions, push,
   hors-plan H14 à H16 ; fin du plan.
+- 2026-12-08 — Après la fin du plan (hors étape) : H12 traité. Skill `lepton-cibles` révisée par la
+  session, téléversée sur le compte claude.ai par l'utilisateur, synchronisée (`claude -p` hors du
+  dépôt), importée par `scripts/importer-skills.sh lepton-cibles` (copie = fichier téléversé,
+  sha256 `b5d67922…5ae9`).
