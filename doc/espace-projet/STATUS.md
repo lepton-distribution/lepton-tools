@@ -1,16 +1,16 @@
 # État du chantier « espace-projet »
 
 Source unique de l'état. Mis à jour en fin de chaque session (ORCHESTRATION §3).
-Dernière mise à jour : 2026-12-08 — révision 2 du plan rédigée sur `espace-projet/plan-2` : étape EP-9
-(H14, H15, H16), PA-E18 et PA-E19, H17 ; EP-8 terminée, PA-E16 et PA-E17 clos.
+Dernière mise à jour : 2026-12-08 — révision 2 du plan fusionnée dans `main` et poussée (417444e) : étape
+EP-9 (H14, H15, H16) à faire, PA-E18 et PA-E19, H17.
 
 ## Prochaine action
 
-Fusion `--no-ff` d'`espace-projet/plan-2` dans `main` et push, sur accord de l'utilisateur (PA-P) ;
-puis EP-9 dans une nouvelle session : skill `espace-projet-session`, branche `espace-projet/ep-9` de
-lepton-tools depuis `main`, tâche 1 (audit, `rapports/ep-9-outillage.md`), arrêt au PA-E18. Tête
-attendue de `main` au départ d'EP-9 : cette fusion, au-dessus de 6f6ebd2. `handoff/ep-8.md` précède
-313ab7c, 4ff1138, 6f6ebd2 et la fusion : écart attendu, sans arrêt.
+EP-9 dans une nouvelle session : skill `espace-projet-session`, branche `espace-projet/ep-9` de
+lepton-tools depuis `main`, tâche 1 (audit, `rapports/ep-9-outillage.md`), arrêt au PA-E18. Tête de
+`main` au départ : le commit « espace-projet(plan-2): fin de session » au-dessus de la fusion 417444e
+(poussée) ; `handoff/ep-8.md` précède 313ab7c, 4ff1138, 6f6ebd2 et la révision 2 : écart attendu,
+sans arrêt.
 
 ## Étapes
 
@@ -276,3 +276,5 @@ C1 à C10 (utilisateur, 2026-11-25) : `CADRAGE.md` §5, non recopiées.
   passés à « clos »). Écartés : aucun. 3, 6 à 13 non rejoués par la session ;
   faits cités relus (skill `lepton-cibles` l. 120-128, `install-vscodium.sh` l. 355-358 et 524-536,
   `fd5f9bf:extension/dist/lepton-0.5.6.vsix`).
+- 2026-12-08 — `espace-projet/plan-2` fusionnée `--no-ff` dans `main` (417444e) et `main` poussé (PA-P,
+  accord de l'utilisateur) ; branche `plan-2` laissée locale. Fin de la session de révision.
