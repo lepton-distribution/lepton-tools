@@ -849,6 +849,37 @@ def declared_without_clone(rs: Rootstock, name: str) -> tuple[str, str] | None:
     return found.pop() if found else None
 
 
+def _expected_clone(rs: Rootstock, key: str) -> Path | None:
+    """Chemin du clone fait par scion pour `key` (version autre que `*`) : liste greffée, sinon graine
+    (`depots/<shelf>/<nom>/<version>`, convention de `seed-clone`)."""
+    for e in rs.grafted():
+        if e.key == key:
+            return rs.clone(e) if e.version != "*" else None
+    src = {s.key: s for s in rs.sources()}.get(key)
+    if src is None or src.version == "*":
+        return None
+    return rs.depots / src.shelf / src.name / src.version
+
+
+def _prune_clone_dirs(rs: Rootstock, clone: Path | None) -> None:
+    """D42 (EP-7, PA-E14) : clone absent, puis ses parents, retirés s'ils sont vides, par `rmdir` seul,
+    jusqu'à `depots/` exclu (règle de `scion graft-remove --purge`) ; un répertoire non vide est laissé."""
+    if clone is None or rs.depots not in clone.parents:
+        return
+    d = clone
+    while d != rs.depots:
+        if d.is_symlink():
+            return
+        if d.is_dir():
+            if any(d.iterdir()):
+                if d in (clone, clone.parent):
+                    _info(f"{d.relative_to(rs.path)} laissé : non vide")
+                return
+            d.rmdir()
+            _info(f"répertoire vide retiré : {d.relative_to(rs.path)}")
+        d = d.parent
+
+
 def seed_remove(args, command: str = "seed remove") -> int:
     rs, seed_root, graine_path, graine = _seed_context(args, command)
     watch_trunk(rs)
@@ -870,6 +901,7 @@ def seed_remove(args, command: str = "seed remove") -> int:
 
     unprovided = removal_unprovided(rs, graine, key)    # avant retrait : fichiers encore greffés
     declared = key in {s.key for s in rs.sources()}
+    expected = _expected_clone(rs, key) if without_clone else None   # D42 : avant retrait de la liste
     if without_clone:
         _warn(f"{name} ({key}) : clone absent, déclaration retirée de la graine"
               + (" ; --purge sans objet" if args.purge else ""))
@@ -889,6 +921,7 @@ def seed_remove(args, command: str = "seed remove") -> int:
             graine[field].remove(name)
     save_graine(graine_path, graine)
     _info(f"{name} retiré ({key})")
+    _prune_clone_dirs(rs, expected)
     if application and declare_application(rs, graine, name, add=False):
         # déclaration retirée du XML du projet (O5) : plus d'anomalie CFG-5 pour ce binaire
         unprovided = [a for a in unprovided if a.location != f"binaries/bin[@name='{c_identifier(name)}']"]

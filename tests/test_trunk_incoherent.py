@@ -155,3 +155,40 @@ def test_d41_trunk_coherent_inchange(project, repos, capsys, argv):
     res = capsys.readouterr()
     assert "lepton:" not in res.err, res.err
     assert "incohérent" not in res.out and "de nouveau cohérent" not in res.out, res.out
+
+
+# --- D42 ------------------------------------------------------------------------------------------
+def test_d42_repertoire_vide_retire(incoherent, capsys):
+    parent = incoherent / LIB_CLONE / ".."
+    assert parent.resolve().is_dir()
+    assert main(["seed", "remove", "my-lib", "--no-cmake", "-C", str(incoherent)]) == 0
+    assert not (incoherent / "depots/lepton/library-my-lib").exists()
+    assert "répertoire vide retiré : depots/lepton/library-my-lib" in capsys.readouterr().out
+    assert (incoherent / "depots/lepton").is_dir()          # autres clones : non touchés
+
+
+def test_d42_apres_scion_graft_remove(incoherent, capsys):
+    """Entrée déjà retirée de la liste greffée : chemin du clone tiré de la graine."""
+    subprocess.run(["scion", "graft-remove", scion_key("bibliotheque", "my-lib")], cwd=incoherent, check=True,
+                   capture_output=True)
+    assert main(["seed", "remove", "my-lib", "--no-cmake", "-C", str(incoherent)]) == 0
+    assert not (incoherent / "depots/lepton/library-my-lib").exists()
+
+
+def test_d42_repertoire_non_vide_laisse(incoherent, capsys):
+    autre = incoherent / "depots/lepton/library-my-lib/v2/fichier.txt"
+    autre.parent.mkdir(parents=True)
+    autre.write_text("autre version\n")
+    assert main(["seed", "remove", "my-lib", "--no-cmake", "-C", str(incoherent)]) == 0
+    assert autre.read_text() == "autre version\n"
+    out = capsys.readouterr().out
+    assert "depots/lepton/library-my-lib laissé : non vide" in out
+    assert "répertoire vide retiré" not in out
+
+
+def test_d42_greffon_clone_non_touche(project, repos, capsys):
+    """Retrait sans --purge d'un greffon cloné : le clone reste (aucun retrait de répertoire)."""
+    _add(project, repos, "my-lib", "bibliotheque")
+    assert main(["seed", "remove", "my-lib", "--no-cmake", "-C", str(project)]) == 0
+    assert (project / LIB_CLONE / ".git").exists()
+    assert "répertoire vide retiré" not in capsys.readouterr().out
