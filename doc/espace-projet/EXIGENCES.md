@@ -78,3 +78,14 @@ Décisions : `STATUS.md` §Décisions, PA-E12 ; rapport `rapports/ep-6-sondes.md
 | Test radio du BSP `nucleo-wl55jc1` | carte paire par `LEPTON_RADIO_PEER_STLINK_SERIAL` | vide : seconde carte de `LEPTON_BOARD_PROBE_SERIALS` |
 | Commandes (NF-1) | — | `lepton probe list [--json] [--sonde S]`, `lepton probe set CARTE --bsp B[,B…] [--serie N] [--sonde S]`, `lepton probe unset CARTE` ; codes 0 / 1 (2 : hôte non pris en charge, `ioreg` en échec) |
 | INS-6 (`lepton --version`) | 0.4.0 | 0.5.0 |
+
+## EP-7 — Trunk déjà incohérent, répertoire vide (lepton 0.5.1)
+
+Décisions : `STATUS.md` §Décisions, PA-E14 ; rapport `rapports/ep-7-lepton.md`.
+
+| Réf. amendée | Avant | Après |
+| --- | --- | --- |
+| FIC-3 (contrôle final des commandes qui écrivent : `seed add`, `remove`, `replace`, `mkconf import`, `lock --restore`, `file …`, `dir …`, `graft`, `generate`) | contrôle après l'opération seulement ; trunk incohérent : erreur « trunk incohérent après l'opération », code 1, suite sautée, que l'incohérence soit antérieure ou non | relevé avant l'opération, avertissement s'il est incohérent ; anomalie nouvelle : erreur « opération faite, mais elle a rendu le trunk incohérent » (nouvelles, puis antérieures), code 1, suite sautée ; antérieures seules : commande menée à son terme, dernière ligne `lepton: attention: opération faite ; trunk déjà incohérent avant elle, sans anomalie nouvelle`, code 1 ; trunk réparé : « trunk de nouveau cohérent », code 0 ; trunk cohérent : inchangé |
+| Action d'un lien cassé (contrôle final, `lepton check`) | `lepton graft` | lien vers le clone absent d'un greffon : `lepton seed remove <nom>, puis lepton seed add <nom> LOCATION` ; autre lien cassé : `lepton graft` |
+| `seed remove` d'un greffon déclaré sans clone (D37) | répertoire `depots/<shelf>/<préfixe>-<nom>/` vide laissé | clone attendu et parents vides retirés par `rmdir` jusqu'à `depots/` exclu (« répertoire vide retiré : … ») ; non vide : laissé (« … laissé : non vide ») |
+| INS-6 (`lepton --version`) | 0.5.0 | 0.5.1 |

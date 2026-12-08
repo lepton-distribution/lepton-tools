@@ -1,6 +1,6 @@
 """Outil lepton : environnement de développement Lepton, client de scion (ENV-8)."""
 
-__version__ = "0.5.0"   # EP-6 : cartes du fichier de poste, lepton probe, sondes.cmake, choix au lancement (PA-E12)
+__version__ = "0.5.1"   # EP-7 : trunk déjà incohérent (D41), répertoire vide d'un greffon retiré sans clone (D42) (PA-E14)
 
 # Version minimale de scion (ENV-7 : seed-scion-add/remove, graft --scion, graft-remove ;
 # ENV-15 : fichiers ignorés par git non greffés, fichiers tolérés du trunk ;
