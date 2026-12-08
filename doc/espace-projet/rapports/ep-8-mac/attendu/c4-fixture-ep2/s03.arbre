@@ -1,0 +1,11 @@
+-- liste greffée
+own proj master depots/own/proj/master <B>/s01/seed/scion/.scion
+own autre master depots/own/autre/master <B>/s01/seed/scion/.scion
+-- trunk : 7 entrée(s)
+trunk/.gitignore -> ../depots/own/proj/master/scion/.gitignore
+trunk/a.txt -> ../depots/own/proj/master/scion/a.txt
+trunk/c.txt -> ../depots/own/autre/master/scion/c.txt
+trunk/libre.txt -> ../depots/own/proj/master/scion/libre.txt
+trunk/nouveau.txt -> ../depots/own/proj/master/scion/nouveau.txt
+trunk/sub/
+trunk/sub/b.txt -> ../../depots/own/proj/master/scion/sub/b.txt

@@ -1,0 +1,14 @@
+depots/own/autre/master
+  branche : master
+  HEAD = refs/heads/master refs/remotes/origin/HEAD refs/remotes/origin/master
+  branches locales : master
+  fichiers suivis : 2
+  fichiers extraits : .gitignore scion/c.txt
+  git status : (propre)
+depots/own/proj/master
+  branche : master
+  HEAD = refs/heads/master refs/remotes/origin/HEAD refs/remotes/origin/master
+  branches locales : master
+  fichiers suivis : 3
+  fichiers extraits : scion/.gitignore scion/a.txt scion/sub/b.txt
+  git status : (propre)

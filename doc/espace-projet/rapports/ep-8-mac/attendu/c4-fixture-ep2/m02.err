@@ -1,0 +1,6 @@
+erreur : <B>/m01/rootstock/depots/own/proj/mauvais/scion/.scion/.scion.ignored.grafted:1 : « ../dehors.json » : segment « . » ou « .. » refusé
+<B>/m01/rootstock/depots/own/proj/mauvais/scion/.scion/.scion.ignored.grafted:2 : « /absolu.json » : chemin absolu refusé, le chemin est relatif à scion/
+<B>/m01/rootstock/depots/own/proj/mauvais/scion/.scion/.scion.ignored.grafted:3 : « **/poste.json » : « ** » refusé
+<B>/m01/rootstock/depots/own/proj/mauvais/scion/.scion/.scion.ignored.grafted:4 : « .scion/x » : segment « .scion » refusé
+<B>/m01/rootstock/depots/own/proj/mauvais/scion/.scion/.scion.ignored.grafted:5 : « sub/../poste.json » : segment « . » ou « .. » refusé
+trunk rétabli dans son état antérieur (0 lien(s)), .scion.grafted.list comprise

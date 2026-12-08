@@ -1,0 +1,8 @@
+/settings/lepton.poste.chaine	<HOME>/opt/arm-gnu-toolchain-14.2.rel1-darwin-x86_64-arm-none-eabi/bin
+/settings/lepton.poste.clangd	/opt/local/bin/clangd-mp-21
+/settings/lepton.poste.cmake	/opt/local/bin/cmake
+/settings/lepton.poste.ctest	/opt/local/bin/ctest
+/settings/lepton.poste.gdb	/opt/local/bin/arm-none-eabi-gdb
+/settings/lepton.poste.lepton	<HOME>/.local/bin/lepton
+/settings/lepton.poste.openocd	/opt/local/bin/openocd
+/settings/lepton.poste.qemu	/opt/local/bin/qemu-system-arm

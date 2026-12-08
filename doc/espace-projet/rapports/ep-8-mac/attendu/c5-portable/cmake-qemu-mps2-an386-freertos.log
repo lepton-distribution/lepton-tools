@@ -1,0 +1,40 @@
+Preset CMake variables:
+
+  CMAKE_BUILD_TYPE="Debug"
+  CMAKE_EXPORT_COMPILE_COMMANDS="ON"
+  CMAKE_TOOLCHAIN_FILE:FILEPATH="<B>/trunk/cmake/toolchains/arm-none-eabi.cmake"
+  LEPTON_BOARD="qemu-mps2-an386"
+  LEPTON_CPU="cortex-m4f"
+  LEPTON_EMBOS_ROOT="<HOME>/lepton/third_party/embos/cortexm-gcc/5.20.0.0"
+  LEPTON_FLOAT_ABI="hard"
+  LEPTON_ISA="armv7m"
+  LEPTON_KAL_BACKEND="freertos"
+  LEPTON_MKCONF="sys/user/lepton-basic/etc/mkconf_tauon_basic_qemu_mps2.xml"
+  LEPTON_MKLEPTON="<B>/trunk/../build/host/mklepton"
+
+-- The C compiler identification is GNU 14.2.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: <HOME>/opt/arm-gnu-toolchain-14.2.rel1-darwin-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- greffons : qemu-mps2;samd21;stm32f4xx;stm32f7xx;stm32wlxx;nucleo-f429zi;nucleo-f439zi;nucleo-wl55jc1;qemu-mps2-an386;qemu-mps2-an500;samd21-xplained-pro;stm32f746g-disco;lepton-noyau
+-- carte qemu-mps2-an386 : famille qemu-mps2, cœur cortex-m4f
+-- The ASM compiler identification is GNU
+-- Found assembler: <HOME>/opt/arm-gnu-toolchain-14.2.rel1-darwin-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc
+-- greffon qemu-mps2 : kernel (uart;eth)
+-- greffon qemu-mps2-an386 : aucune source
+-- Found Python3: /usr/local/Frameworks/Python.framework/Versions/3.11/bin/python3.11 (found version "3.11.0") found components: Interpreter
+-- test réseau : /usr/etc/.boot comparé à sys/user/lepton-basic/etc/qemu-mps2/.boot (sys/user/lepton-basic/etc/mkconf_tauon_basic_qemu_mps2.xml)
+-- net.ping_ftpd : non créé sur un hôte macOS (tap en espace de noms, Linux seul)
+-- greffon qemu-mps2-an386 : tests tests
+-- Configuring done (1.0s)
+-- Generating done (0.1s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    LEPTON_EMBOS_ROOT
+
+
+-- Build files have been written to: <B>/build/qemu-mps2-an386-freertos
+code=0

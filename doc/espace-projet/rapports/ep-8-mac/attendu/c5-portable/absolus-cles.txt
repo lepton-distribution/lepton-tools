@@ -1,0 +1,8 @@
+/settings/lepton.poste.chaine
+/settings/lepton.poste.clangd
+/settings/lepton.poste.cmake
+/settings/lepton.poste.ctest
+/settings/lepton.poste.gdb
+/settings/lepton.poste.lepton
+/settings/lepton.poste.openocd
+/settings/lepton.poste.qemu

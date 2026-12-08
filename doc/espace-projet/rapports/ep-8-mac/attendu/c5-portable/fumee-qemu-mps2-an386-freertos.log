@@ -1,0 +1,14 @@
+Test project <B>/build/qemu-mps2-an386-freertos
+    Start 1: smoke.lsh
+1/1 Test #1: smoke.lsh ........................   Passed    3.40 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+arch:cortex-m4f     =   3.40 sec*proc (1 test)
+backend:freertos    =   3.40 sec*proc (1 test)
+kal                 =   3.40 sec*proc (1 test)
+smoke               =   3.40 sec*proc (1 test)
+
+Total Test time (real) =   3.41 sec
+code=0

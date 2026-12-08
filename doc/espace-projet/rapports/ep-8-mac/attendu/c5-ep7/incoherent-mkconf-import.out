@@ -1,0 +1,4 @@
+XML du projet : sys/user/ep7/etc/mkconf_ep7.xml (copie de <REF>/trunk/sys/user/lepton-basic/etc/mkconf_tauon_basic_qemu_mps2.xml, avec .boot, .init)
+presets à régénérer (LEPTON_MKCONF) : lepton generate -C <P>/incoherent-mkconf-import/rs
+graine modifiée, non commitée : git -C <P>/incoherent-mkconf-import/rs/depots/lepton-seed/ep7 commit -am "…"
+greffon projet modifié, non commité : git -C <P>/incoherent-mkconf-import/rs/depots/lepton-project/ep7 add -A && git -C <P>/incoherent-mkconf-import/rs/depots/lepton-project/ep7 commit -m "…"

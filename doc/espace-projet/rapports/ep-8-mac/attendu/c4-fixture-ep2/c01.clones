@@ -1,0 +1,14 @@
+depots/own/autre/decl
+  branche : decl
+  HEAD = refs/heads/decl refs/remotes/origin/decl
+  branches locales : decl
+  fichiers suivis : 3
+  fichiers extraits : .gitignore scion/.scion/.scion.ignored.grafted scion/c.txt
+  git status : (propre)
+depots/own/proj/decl
+  branche : decl
+  HEAD = refs/heads/decl refs/remotes/origin/decl
+  branches locales : decl
+  fichiers suivis : 4
+  fichiers extraits : scion/.gitignore scion/.scion/.scion.ignored.grafted scion/a.txt scion/sub/b.txt
+  git status : (propre)

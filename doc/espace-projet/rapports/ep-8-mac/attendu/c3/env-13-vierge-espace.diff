@@ -1,0 +1,143 @@
+62a63,66
+>     },
+>     {
+>       "name": "git · lepton-basic",
+>       "path": "depots/lepton/project-lepton-basic/master"
+195c199,200
+<           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-f429zi/debug/openocd-nucleo-f439zi.cfg"
+---
+>           "${workspaceFolder:trunk}/debug/openocd/sonde-stlink.cfg",
+>           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-f429zi/debug/openocd-nucleo-f429zi-cible.cfg"
+215c220,221
+<           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-f429zi/debug/openocd-nucleo-f439zi.cfg"
+---
+>           "${workspaceFolder:trunk}/debug/openocd/sonde-stlink.cfg",
+>           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-f429zi/debug/openocd-nucleo-f429zi-cible.cfg"
+235c241,242
+<           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-f439zi/debug/openocd-nucleo-f439zi.cfg"
+---
+>           "${workspaceFolder:trunk}/debug/openocd/sonde-stlink.cfg",
+>           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-f439zi/debug/openocd-nucleo-f439zi-cible.cfg"
+255c262,263
+<           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-f439zi/debug/openocd-nucleo-f439zi.cfg"
+---
+>           "${workspaceFolder:trunk}/debug/openocd/sonde-stlink.cfg",
+>           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-f439zi/debug/openocd-nucleo-f439zi-cible.cfg"
+303c311,312
+<           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/stm32f746g-disco/debug/openocd-stm32f746g-disco.cfg"
+---
+>           "${workspaceFolder:trunk}/debug/openocd/sonde-stlink.cfg",
+>           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/stm32f746g-disco/debug/openocd-stm32f746g-disco-cible.cfg"
+323c332,333
+<           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/stm32f746g-disco/debug/openocd-stm32f746g-disco.cfg"
+---
+>           "${workspaceFolder:trunk}/debug/openocd/sonde-stlink.cfg",
+>           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/stm32f746g-disco/debug/openocd-stm32f746g-disco-cible.cfg"
+343c353,354
+<           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/samd21-xplained-pro/debug/openocd-samd21-xplained-pro.cfg"
+---
+>           "${workspaceFolder:trunk}/debug/openocd/sonde-cmsis-dap.cfg",
+>           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/samd21-xplained-pro/debug/openocd-samd21-xplained-pro-cible.cfg"
+363c374,375
+<           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/samd21-xplained-pro/debug/openocd-samd21-xplained-pro.cfg"
+---
+>           "${workspaceFolder:trunk}/debug/openocd/sonde-cmsis-dap.cfg",
+>           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/samd21-xplained-pro/debug/openocd-samd21-xplained-pro-cible.cfg"
+383c395,396
+<           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-wl55jc1/debug/openocd-nucleo-wl55jc1.cfg"
+---
+>           "${workspaceFolder:trunk}/debug/openocd/sonde-stlink.cfg",
+>           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-wl55jc1/debug/openocd-nucleo-wl55jc1-cible.cfg"
+403c416,417
+<           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-wl55jc1/debug/openocd-nucleo-wl55jc1.cfg"
+---
+>           "${workspaceFolder:trunk}/debug/openocd/sonde-stlink.cfg",
+>           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-wl55jc1/debug/openocd-nucleo-wl55jc1-cible.cfg"
+424c438
+<           "sys/user/tauon-basic/etc/mkconf_tauon_basic_qemu_mps2.xml"
+---
+>           "sys/user/lepton-basic/etc/mkconf_tauon_basic_qemu_mps2.xml"
+446c460
+<           "sys/user/tauon-basic/etc/mkconf_tauon_basic_nucleo_f439zi.xml"
+---
+>           "sys/user/lepton-basic/etc/mkconf_tauon_basic_nucleo_f439zi.xml"
+468c482
+<           "sys/user/tauon-basic/etc/mkconf_tauon_basic_nucleo_f439zi.xml"
+---
+>           "sys/user/lepton-basic/etc/mkconf_tauon_basic_nucleo_f439zi.xml"
+490c504
+<           "sys/user/tauon-basic/etc/mkconf_tauon_basic_qemu_mps2.xml"
+---
+>           "sys/user/lepton-basic/etc/mkconf_tauon_basic_qemu_mps2.xml"
+512c526
+<           "sys/user/tauon-basic/etc/mkconf_tauon_basic_stm32f746g_disco.xml"
+---
+>           "sys/user/lepton-basic/etc/mkconf_tauon_basic_stm32f746g_disco.xml"
+534c548
+<           "sys/user/tauon-basic/etc/mkconf_tauon_basic_samd21_xplained_pro.xml"
+---
+>           "sys/user/lepton-basic/etc/mkconf_tauon_basic_samd21_xplained_pro.xml"
+556c570
+<           "sys/user/tauon-basic/etc/mkconf_tauon_basic_nucleo_wl55jc1.xml"
+---
+>           "sys/user/lepton-basic/etc/mkconf_tauon_basic_nucleo_wl55jc1.xml"
+1368c1382,1384
+<           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-f429zi/debug/openocd-nucleo-f439zi.cfg",
+---
+>           "${workspaceFolder:trunk}/debug/openocd/sonde-stlink.cfg",
+>           "-f",
+>           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-f429zi/debug/openocd-nucleo-f429zi-cible.cfg",
+1439c1455,1457
+<           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-f429zi/debug/openocd-nucleo-f439zi.cfg",
+---
+>           "${workspaceFolder:trunk}/debug/openocd/sonde-stlink.cfg",
+>           "-f",
+>           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-f429zi/debug/openocd-nucleo-f429zi-cible.cfg",
+1510c1528,1530
+<           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-f439zi/debug/openocd-nucleo-f439zi.cfg",
+---
+>           "${workspaceFolder:trunk}/debug/openocd/sonde-stlink.cfg",
+>           "-f",
+>           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-f439zi/debug/openocd-nucleo-f439zi-cible.cfg",
+1581c1601,1603
+<           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-f439zi/debug/openocd-nucleo-f439zi.cfg",
+---
+>           "${workspaceFolder:trunk}/debug/openocd/sonde-stlink.cfg",
+>           "-f",
+>           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-f439zi/debug/openocd-nucleo-f439zi-cible.cfg",
+1898c1920,1922
+<           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/stm32f746g-disco/debug/openocd-stm32f746g-disco.cfg",
+---
+>           "${workspaceFolder:trunk}/debug/openocd/sonde-stlink.cfg",
+>           "-f",
+>           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/stm32f746g-disco/debug/openocd-stm32f746g-disco-cible.cfg",
+1969c1993,1995
+<           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/stm32f746g-disco/debug/openocd-stm32f746g-disco.cfg",
+---
+>           "${workspaceFolder:trunk}/debug/openocd/sonde-stlink.cfg",
+>           "-f",
+>           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/stm32f746g-disco/debug/openocd-stm32f746g-disco-cible.cfg",
+2040c2066,2068
+<           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/samd21-xplained-pro/debug/openocd-samd21-xplained-pro.cfg",
+---
+>           "${workspaceFolder:trunk}/debug/openocd/sonde-cmsis-dap.cfg",
+>           "-f",
+>           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/samd21-xplained-pro/debug/openocd-samd21-xplained-pro-cible.cfg",
+2111c2139,2141
+<           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/samd21-xplained-pro/debug/openocd-samd21-xplained-pro.cfg",
+---
+>           "${workspaceFolder:trunk}/debug/openocd/sonde-cmsis-dap.cfg",
+>           "-f",
+>           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/samd21-xplained-pro/debug/openocd-samd21-xplained-pro-cible.cfg",
+2182c2212,2214
+<           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-wl55jc1/debug/openocd-nucleo-wl55jc1.cfg",
+---
+>           "${workspaceFolder:trunk}/debug/openocd/sonde-stlink.cfg",
+>           "-f",
+>           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-wl55jc1/debug/openocd-nucleo-wl55jc1-cible.cfg",
+2253c2285,2287
+<           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-wl55jc1/debug/openocd-nucleo-wl55jc1.cfg",
+---
+>           "${workspaceFolder:trunk}/debug/openocd/sonde-stlink.cfg",
+>           "-f",
+>           "${workspaceFolder:trunk}/sys/root/src/kernel/dev/bsp/nucleo-wl55jc1/debug/openocd-nucleo-wl55jc1-cible.cfg",

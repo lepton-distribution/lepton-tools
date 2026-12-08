@@ -1,0 +1,9 @@
+créé      <E>/rootstock/depots/lepton-project/bout-en-bout/scion/sys/user/bout-en-bout/lepton-poste.json (fichier de poste, ignoré par git)
+scion: greffe : 1 fichier(s) ignoré(s) par git greffé(s) sur déclaration (détail avec -v)
+scion: greffe partielle : 6 feuilles liées dans <E>/rootstock/trunk
+lepton: attention: <E>/rootstock/build/.active/compile_commands.json absent, aucun preset configuré : clangd sans base à l'ouverture de l'espace ; configurer bout-en-bout-debug-qemu (tâche « lepton : configurer bout-en-bout-debug-qemu » ou CMake Tools), puis « clangd: Restart language server », ou relancer lepton generate avant l'ouverture
+écrit     <E>/rootstock/depots/lepton-project/bout-en-bout/scion/CMakeUserPresets.json (greffé : <E>/rootstock/trunk/CMakeUserPresets.json)
+écrit     <E>/rootstock/bout-en-bout.code-workspace
+presets : bout-en-bout-debug-qemu (cmake --list-presets dans <E>/rootstock/trunk)
+outils du poste : <E>/rootstock/trunk/sys/user/bout-en-bout/lepton-poste.json (lepton poste init --force pour les re-détecter)
+greffon projet modifié, non commité : git -C <E>/rootstock/depots/lepton-project/bout-en-bout add -A && git -C <E>/rootstock/depots/lepton-project/bout-en-bout commit -m "…"
