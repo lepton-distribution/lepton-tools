@@ -1,0 +1,5 @@
+lepton: attention: trunk déjà incohérent avant l'opération (3 lien(s) cassé(s)) ; opération menée quand même (lepton check : détail)
+lepton: erreur: échec de « scion graft » (code 1) :
+erreur : scion « lepton/library-ep7lib » : <P>/incoherent-graft/rs/depots/lepton/library-ep7lib/master/scion est absent
+trunk rétabli dans son état antérieur (3055 lien(s)), .scion.grafted.list comprise ; 3 lien(s) pointent vers des fichiers retirés des clones depuis : la prochaine greffe réussie les corrige
+  → corriger la cause signalée par scion, puis relancer

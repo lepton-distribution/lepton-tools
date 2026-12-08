@@ -1,0 +1,1 @@
+erreur : <B>/d01/rootstock/depots/own/proj/decl contient des fichiers ignorés déclarés (scion/cfg/poste.json, scion/poste.json, scion/x.local.json, scion/y.local.json), qui n'existent nulle part ailleurs ; --purge refusé

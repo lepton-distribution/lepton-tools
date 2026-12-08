@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "outils": {
+    "chaine": "/usr/bin",
+    "gdb": "/usr/bin/gdb-multiarch",
+    "cmake": "/usr/bin/cmake",
+    "ctest": "/usr/bin/ctest",
+    "clangd": "/usr/bin/clangd",
+    "qemu": "/usr/bin/qemu-system-arm",
+    "openocd": "/usr/bin/openocd",
+    "lepton": "<HOME>/.local/bin/lepton"
+  }
+}

@@ -1,0 +1,7 @@
+depots/own/proj/mauvais
+  branche : mauvais
+  HEAD = refs/heads/mauvais refs/remotes/origin/mauvais
+  branches locales : mauvais
+  fichiers suivis : 4
+  fichiers extraits : scion/.gitignore scion/.scion/.scion.ignored.grafted scion/a.txt scion/sub/b.txt
+  git status : (propre)

@@ -1,0 +1,4 @@
+ep7lib retiré (lepton@library-ep7lib)
+répertoire vide retiré : depots/lepton/library-ep7lib
+trunk de nouveau cohérent (incohérence d'avant l'opération résolue)
+graine modifiée, non commitée : git -C <P>/incoherent-remove-sans-clone-purge/rs/depots/lepton-seed/ep7 commit -am "…"
