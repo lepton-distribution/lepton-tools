@@ -1,0 +1,23 @@
+depots/generation
+depots/generation/building
+depots/generation/building/scion
+depots/lepton
+depots/lepton-project
+depots/lepton-project/ep7
+depots/lepton-project/ep7/scion
+depots/lepton-seed
+depots/lepton-seed/ep7
+depots/lepton-seed/ep7/scion
+depots/lepton/bsp-qemu-mps2-an386
+depots/lepton/bsp-qemu-mps2-an386/master
+depots/lepton/family-qemu-mps2
+depots/lepton/family-qemu-mps2/master
+depots/lepton/library-ep7lib
+depots/lepton/library-ep7lib/master
+depots/lepton/library-ep7lib2
+depots/lepton/library-ep7lib2/master
+depots/lepton/original
+depots/lepton/original/master
+depots/origin
+depots/origin/scion
+depots/origin/scion/sources (vide)

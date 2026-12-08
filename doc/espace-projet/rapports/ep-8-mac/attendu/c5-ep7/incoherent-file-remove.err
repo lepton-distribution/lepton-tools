@@ -1,0 +1,7 @@
+lepton: attention: trunk déjà incohérent avant l'opération (3 lien(s) cassé(s)) ; opération menée quand même (lepton check : détail)
+scion: greffe partielle : 2 feuilles liées dans <P>/incoherent-file-remove/rs/trunk
+lepton: attention: opération faite ; trunk déjà incohérent avant elle, sans anomalie nouvelle :
+  lien cassé : <P>/incoherent-file-remove/rs/trunk/sys/root/src/lib/ep7lib/ep7lib.c
+  lien cassé : <P>/incoherent-file-remove/rs/trunk/sys/root/src/lib/ep7lib/ep7lib.h
+  lien cassé : <P>/incoherent-file-remove/rs/trunk/sys/root/src/lib/ep7lib/lepton-greffon.json
+  → greffon ep7lib sans clone : lepton seed remove ep7lib, puis lepton seed add ep7lib LOCATION pour le rétablir

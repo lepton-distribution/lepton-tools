@@ -1,0 +1,3 @@
+lepton: erreur: graine à l'ancien format : /home/lepton-user/lepton-tools-dev/essais/env-53-c5/depots/lepton-seed/env11/project (greffon local du projet, remplacé par un greffon de type projet depuis lepton 0.2.0)
+  → recréer le projet par lepton seed new, ou suivre « Graine à l'ancien format » du README de lepton-tools
+code=1

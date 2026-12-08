@@ -1,0 +1,29 @@
+Obtaining file:///home/lepton-user/lepton-tools-dev/lepton-tools
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Installing backend dependencies: started
+  Installing backend dependencies: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: jsonschema==4.26.0 in /home/lepton-user/lepton-tools-dev/venv-test/lib/python3.13/site-packages (from lepton==0.5.1) (4.26.0)
+Requirement already satisfied: attrs>=22.2.0 in /home/lepton-user/lepton-tools-dev/venv-test/lib/python3.13/site-packages (from jsonschema==4.26.0->lepton==0.5.1) (26.1.0)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /home/lepton-user/lepton-tools-dev/venv-test/lib/python3.13/site-packages (from jsonschema==4.26.0->lepton==0.5.1) (2025.9.1)
+Requirement already satisfied: referencing>=0.28.4 in /home/lepton-user/lepton-tools-dev/venv-test/lib/python3.13/site-packages (from jsonschema==4.26.0->lepton==0.5.1) (0.37.0)
+Requirement already satisfied: rpds-py>=0.25.0 in /home/lepton-user/lepton-tools-dev/venv-test/lib/python3.13/site-packages (from jsonschema==4.26.0->lepton==0.5.1) (2026.9.1)
+Building wheels for collected packages: lepton
+  Building editable for lepton (pyproject.toml): started
+  Building editable for lepton (pyproject.toml): finished with status 'done'
+  Created wheel for lepton: filename=lepton-0.5.1-py3-none-any.whl size=18279 sha256=78c566f279d851d6bc81d3529a0766b94896d99ec2e2673f4ffaa4d167e5a0be
+  Stored in directory: /tmp/pip-ephem-wheel-cache-d6dvi8ut/wheels/c9/8d/ba/0dffa8fed33eda4c4ce1000a913eb65eceaed1dc663ff5659b
+Successfully built lepton
+Installing collected packages: lepton
+  Attempting uninstall: lepton
+    Found existing installation: lepton 0.1.0
+    Uninstalling lepton-0.1.0:
+      Successfully uninstalled lepton-0.1.0
+Successfully installed lepton-0.5.1
+code=0

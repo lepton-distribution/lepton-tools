@@ -1,0 +1,12 @@
+-- fichiers suivis
+.gitignore
+README.md
+scion/.scion/.scion.ignored.grafted
+scion/sys/user/bout-en-bout/etc/.boot
+scion/sys/user/bout-en-bout/etc/.init
+scion/sys/user/bout-en-bout/etc/mkconf_bout-en-bout.xml
+scion/sys/user/bout-en-bout/lepton-greffon.json
+-- .gitignore
+/scion/sys/user/bout-en-bout/lepton-poste.json
+-- scion/.scion/.scion.ignored.grafted
+sys/user/bout-en-bout/lepton-poste.json

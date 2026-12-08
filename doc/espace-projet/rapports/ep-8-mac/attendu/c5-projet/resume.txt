@@ -1,0 +1,9 @@
+hôte Darwin x86_64
+bout-en-bout code=0
+== bout en bout : succès
+100% tests passed, 0 tests failed out of 1
+generate code=0
+fichier de poste : présent ; lien oui ; suivi par git non ; greffon projet modifs 1
+espace bout-en-bout.code-workspace ; mentions du rootstock 0
+greffon projet modifié : ?? scion/CMakeUserPresets.json
+check code=0

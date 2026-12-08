@@ -1,0 +1,5 @@
+-- liste greffée
+own autre master depots/own/autre/master <B>/s01/seed/scion/.scion
+-- trunk : 2 entrée(s)
+trunk/c.txt -> ../depots/own/autre/master/scion/c.txt
+trunk/sub/

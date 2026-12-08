@@ -1,0 +1,3 @@
+ep7lib2 remplacé (lepton@library-ep7lib2 : master file://localhost<B>/d7lib2 → master file://localhost<B>/d7lib2b)
+trunk de nouveau cohérent (incohérence d'avant l'opération résolue)
+graine modifiée, non commitée : git -C <P>/incoherent-seed-replace/rs/depots/lepton-seed/ep7 commit -am "…"

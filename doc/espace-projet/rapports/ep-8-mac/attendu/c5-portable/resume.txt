@@ -1,0 +1,22 @@
+hôte Darwin x86_64
+copie origine code=0
+origine liens liens=3899 casses=0 reguliers=0
+generate-1 code=0
+generate-2 code=0
+régénération : espace identique
+check code=0
+chaînes absolues 8 ; hors /settings/lepton.poste.* 0
+mentions dans l'espace : origine 0 ; référence 0
+fichier de poste : présent ; lien oui
+copie code=0
+espace de la copie = espace de l'origine
+copie liens liens=3899 casses=0 reguliers=0
+copie : mentions de l'origine dans l'espace 0
+cmake host code=0
+build host code=0
+cmake qemu-mps2-an386-freertos code=0
+build qemu-mps2-an386-freertos code=0
+fumée qemu-mps2-an386-freertos code=0
+100% tests passed, 0 tests failed out of 1
+compile_commands : présent ; mentions de l'origine 0 ; de la référence 0
+copie trunk : réguliers 0 ; cassés 0 ; __pycache__ 0

@@ -1,0 +1,8 @@
+/settings/lepton.poste.chaine	/usr/bin
+/settings/lepton.poste.clangd	/usr/bin/clangd
+/settings/lepton.poste.cmake	/usr/bin/cmake
+/settings/lepton.poste.ctest	/usr/bin/ctest
+/settings/lepton.poste.gdb	/usr/bin/gdb-multiarch
+/settings/lepton.poste.lepton	<HOME>/.local/bin/lepton
+/settings/lepton.poste.openocd	/usr/bin/openocd
+/settings/lepton.poste.qemu	/usr/bin/qemu-system-arm

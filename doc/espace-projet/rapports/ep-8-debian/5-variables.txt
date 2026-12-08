@@ -1,0 +1,29 @@
+LEPTON_EMBOS_ROOT=/home/lepton-user/lepton/third_party/embos/cortexm-gcc/5.20.0.0
+SCION_REF absente
+SCION_SPEC absente
+LEPTON_CLONE absente
+XDG_CONFIG_HOME absente
+NM absente
+SIZE absente
+LEPTON absente
+LEPTON_REF_ROOTSTOCK absente
+ARM_GCC_BIN absente
+EP2_DECLARATION absente
+LANG=fr_FR.UTF-8
+LC_ALL absente
+-rw-rw-r-- 1 lepton-user lepton-user 220171 26 mars   2025 /home/lepton-user/lepton/third_party/embos/cortexm-gcc/5.20.0.0/Start/Inc/RTOS.h
+LANG=fr_FR.UTF-8
+LANGUAGE=
+LC_CTYPE="fr_FR.UTF-8"
+LC_NUMERIC="fr_FR.UTF-8"
+LC_TIME="fr_FR.UTF-8"
+LC_COLLATE="fr_FR.UTF-8"
+LC_MONETARY="fr_FR.UTF-8"
+LC_MESSAGES="fr_FR.UTF-8"
+LC_PAPER="fr_FR.UTF-8"
+LC_NAME="fr_FR.UTF-8"
+LC_ADDRESS="fr_FR.UTF-8"
+LC_TELEPHONE="fr_FR.UTF-8"
+LC_MEASUREMENT="fr_FR.UTF-8"
+LC_IDENTIFICATION="fr_FR.UTF-8"
+LC_ALL=

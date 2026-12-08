@@ -1,0 +1,11 @@
+== versions
+== lepton seed new
+== XML du projet greffé depuis le greffon projet (CFG-1, O5, EP-1)
+== lepton check (graine, manifestes, XML : GRA-2, GRF-5, CFG-5)
+== lepton seed lock puis --verify (GRA-5)
+== cmake host
+== cmake qemu-mps2-an386-freertos
+== fumée QEMU (ctest -L smoke)
+== lepton seed status (trunk sans fichier régulier ni lien cassé)
+== rootstock de référence inchangé
+== bout en bout : succès

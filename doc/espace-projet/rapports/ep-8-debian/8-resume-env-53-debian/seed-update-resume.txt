@@ -1,0 +1,9 @@
+graine <R>/depots/lepton-seed.scions/original-tree avancée : 15740f9 -> 057c0e5
+clone <R>/depots/lepton/original/master avancé : 0c2e43e -> 4665d75
+clone <R>/depots/lepton/bsp-qemu-mps2-an386/master avancé : 10a8889 -> 6e205f0
+clone <R>/depots/lepton/bsp-qemu-mps2-an500/master avancé : e98a482 -> bbe4392
+clone <R>/depots/lepton/bsp-nucleo-f429zi/master avancé : b9fe2bf -> 6619f84
+clone <R>/depots/lepton/bsp-nucleo-f439zi/master avancé : 314f91b -> 8617061
+clone <R>/depots/lepton/bsp-nucleo-wl55jc1/master avancé : 4d7cf80 -> deb2da4
+clone <R>/depots/lepton/bsp-stm32f746g-disco/master avancé : 6266908 -> e367b0a
+clone <R>/depots/lepton/bsp-samd21-xplained-pro/master avancé : f3cffa2 -> d615d55

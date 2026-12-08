@@ -1,0 +1,3 @@
+erreur : 1 conflit(s) de greffe, aucun fichier n'a été laissé :
+  poste.json : déjà fourni par « own/proj », réclamé par « own/autre »
+trunk rétabli dans son état antérieur (0 lien(s)), .scion.grafted.list comprise
