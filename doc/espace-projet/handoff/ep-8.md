@@ -30,9 +30,9 @@ C9 atteints, C8 écarté). Fin du plan du chantier espace-projet.
 
 ## Reste à faire dans l'étape
 - [x] Rien.
-- Proposition non validée : supprimer par `scripts/supprimer-essai.sh` les essais du Mac
-  `essais/ep-8-essai`, `essais/ep-8-fixture`, `essais/ep-8-mac` (journaux ; les attendus sont dans le
-  dépôt) ; `essais/env-72-essai`, `essais/env-72-fixture` restent d'ENV-72 (H7 pour `env-72-essai`).
+- Essais du Mac `essais/ep-8-essai`, `essais/ep-8-fixture`, `essais/ep-8-mac` et `~/tmp-pytest/ep-8-mac`
+  supprimés par `scripts/supprimer-essai.sh` (décision de l'utilisateur, 2026-12-08) ;
+  `essais/env-72-essai`, `essais/env-72-fixture` restent d'ENV-72 (H7 pour `env-72-essai`).
 
 ## Décisions
 | Décision | Auteur (utilisateur / proposition non validée) | Consignée dans STATUS ? |
