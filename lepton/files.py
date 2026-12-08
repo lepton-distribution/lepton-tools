@@ -15,7 +15,7 @@ from pathlib import Path
 from lepton.errors import EXIT_OK, EXIT_USER, LeptonError
 from lepton.rootstock import GRAFTED_LIST, STEM_DIR, Rootstock, expand_user, find_manifest, is_system_file
 from lepton.scion_runner import git, scion
-from lepton.seed import _info, finish, scion_on_trunk
+from lepton.seed import _info, finish, scion_on_trunk, watch_trunk
 
 # Fichiers dont l'ajout, le retrait ou le déplacement impose une reconfiguration CMake (§3.7)
 CMAKE_FILES = {"CMakeLists.txt", "lepton-greffon.json"}
@@ -234,6 +234,7 @@ def _refuse_existing(t: Target, owner: Owner) -> None:
 # --------------------------------------------------------------------------
 def file_add(args) -> int:
     rs = Rootstock.discover(args.rootstock)
+    watch_trunk(rs)
     owners = _owners(rs)
     t = _locate(rs, owners, args.path)
     if args.adopt:
@@ -307,6 +308,7 @@ def file_owner(args) -> int:
 
 def file_remove(args) -> int:
     rs = Rootstock.discover(args.rootstock)
+    watch_trunk(rs)
     t = _locate(rs, _owners(rs), args.path)
     owner = _in_seed(rs, _existing_owner(t, "fichier"))
     target = t.clone_path(owner)
@@ -322,6 +324,7 @@ def file_remove(args) -> int:
 
 def file_mv(args) -> int:
     rs = Rootstock.discover(args.rootstock)
+    watch_trunk(rs)
     owners = _owners(rs)
     src = _locate(rs, owners, args.source)
     owner = _in_seed(rs, _existing_owner(src, "fichier source"))
@@ -352,6 +355,7 @@ def file_mv(args) -> int:
 # --------------------------------------------------------------------------
 def dir_add(args) -> int:
     rs = Rootstock.discover(args.rootstock)
+    watch_trunk(rs)
     owners = _owners(rs)
     t = _locate(rs, owners, args.path)
     owner = _new_path_owner(rs, owners, t, args.scion)
@@ -365,6 +369,7 @@ def dir_add(args) -> int:
 
 def dir_remove(args) -> int:
     rs = Rootstock.discover(args.rootstock)
+    watch_trunk(rs)
     owners = _owners(rs)
     t = _locate(rs, owners, args.path)
     if t.owner is not None:
@@ -402,6 +407,7 @@ def dir_remove(args) -> int:
 # --------------------------------------------------------------------------
 def graft(args) -> int:
     rs = Rootstock.discover(args.rootstock)
+    watch_trunk(rs)
     owners = _owners(rs)
     chosen = [_by_name(rs, owners, n) for n in args.scion or []]
     paths = args.path or []

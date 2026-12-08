@@ -1,0 +1,6 @@
+lepton: attention: <P>/incoherent-generate/rs/build/.active/compile_commands.json absent, aucun preset configuré : clangd sans base à l'ouverture de l'espace ; configurer ep7-debug-qemu (tâche « lepton : configurer ep7-debug-qemu » ou CMake Tools), puis « clangd: Restart language server », ou relancer lepton generate avant l'ouverture
+lepton: erreur: trunk incohérent après l'opération :
+  lien cassé : <P>/incoherent-generate/rs/trunk/sys/root/src/lib/ep7lib/ep7lib.c
+  lien cassé : <P>/incoherent-generate/rs/trunk/sys/root/src/lib/ep7lib/ep7lib.h
+  lien cassé : <P>/incoherent-generate/rs/trunk/sys/root/src/lib/ep7lib/lepton-greffon.json
+  → déplacer les fichiers réguliers dans le clone de leur greffon, puis lepton graft

@@ -1,0 +1,3 @@
+cas	code	état changé	message
+coherent-mkconf-import	0	=	scion: greffe : 1 fichier(s) ignoré(s) par git greffé(s) sur déclaration (détail avec -v)
+incoherent-mkconf-import	1	=	scion: greffe : 1 fichier(s) ignoré(s) par git greffé(s) sur déclaration (détail avec -v)

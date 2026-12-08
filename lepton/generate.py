@@ -28,7 +28,7 @@ from lepton.poste import (BASE_TOOLS, GCC, TOOL_KEYS, Poste, _gdb_has_python, fi
 from lepton.rootstock import STEM_DIR, Rootstock, SOURCE_ROOT
 from lepton.scion_runner import run
 from lepton.seed import (_git_root, _info, _remind_commit, _warn, finish, graft_project, load_graine, project_entry,
-                         project_stem)
+                         project_stem, watch_trunk)
 from lepton.validation import POSTE_MANIFEST, SCHEMA_FILES, SCION_MANIFEST, SEED_MANIFEST, schemas_dir
 
 PRESETS_FILE = "CMakeUserPresets.json"
@@ -703,6 +703,7 @@ def write_api_queries(ctx: Context) -> None:
 
 def generate(args) -> int:
     rs = Rootstock.discover(args.rootstock)
+    watch_trunk(rs)
     ctx = Context(rs)
     # EP-4 (PA-E8) : outils du fichier de poste du greffon projet, les absents détectés dans le PATH ;
     # aucun greffon projet greffé (T11) : PATH à chaque génération. Détection avant toute écriture.

@@ -1,0 +1,7 @@
+scion: scion lepton/library-ep7lib2 retiré : 3 feuilles
+scion: scion lepton/library-ep7lib2 retiré de <P>/incoherent-seed-remove/rs/depots/lepton-seed/ep7/scion/.scion
+lepton: erreur: trunk incohérent après l'opération :
+  lien cassé : <P>/incoherent-seed-remove/rs/trunk/sys/root/src/lib/ep7lib/ep7lib.c
+  lien cassé : <P>/incoherent-seed-remove/rs/trunk/sys/root/src/lib/ep7lib/ep7lib.h
+  lien cassé : <P>/incoherent-seed-remove/rs/trunk/sys/root/src/lib/ep7lib/lepton-greffon.json
+  → déplacer les fichiers réguliers dans le clone de leur greffon, puis lepton graft

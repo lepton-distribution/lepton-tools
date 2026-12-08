@@ -1,0 +1,4 @@
+inchangé  <P>/incoherent-generate/rs/depots/lepton-project/ep7/scion/CMakeUserPresets.json (greffé : <P>/incoherent-generate/rs/trunk/CMakeUserPresets.json)
+écrit     <P>/incoherent-generate/rs/ep7.code-workspace
+presets : ep7-debug-qemu (cmake --list-presets dans <P>/incoherent-generate/rs/trunk)
+outils du poste : <P>/incoherent-generate/rs/trunk/sys/user/ep7/lepton-poste.json (lepton poste init --force pour les re-détecter)

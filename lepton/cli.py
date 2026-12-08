@@ -332,6 +332,18 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _conclude(code: int) -> int:
+    """Avis de fin de commande (D41, EP-7, PA-E14) : opération faite sur un trunk déjà incohérent ;
+    dernière ligne `lepton:` de la commande, code 1 (anomalie trouvée) à la place d'un succès."""
+    if seed.NOTICES:
+        sys.stdout.flush()          # sortie dans un tube : stdout tamponné, l'avis doit le suivre
+    for message, action in seed.NOTICES:
+        print(f"lepton: attention: {message}", file=sys.stderr)
+        if action:
+            print(f"  → {action}", file=sys.stderr)
+    return EXIT_USER if seed.NOTICES and code == EXIT_OK else code
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     try:
@@ -340,7 +352,8 @@ def main(argv: list[str] | None = None) -> int:
             parser.print_help(sys.stderr)
             return EXIT_USER
         scion_runner.VERBOSE = args.verbose
-        return args.func(args)
+        seed.NOTICES.clear()
+        return _conclude(args.func(args))
     except LeptonError as e:
         print(f"lepton: erreur: {e.message}", file=sys.stderr)
         if e.action:

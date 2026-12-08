@@ -1,0 +1,7 @@
+scion: greffe : 1 fichier(s) ignoré(s) par git greffé(s) sur déclaration (détail avec -v)
+scion: greffe partielle : 6 feuilles liées dans <P>/incoherent-mkconf-import/rs/trunk
+lepton: erreur: trunk incohérent après l'opération :
+  lien cassé : <P>/incoherent-mkconf-import/rs/trunk/sys/root/src/lib/ep7lib/ep7lib.c
+  lien cassé : <P>/incoherent-mkconf-import/rs/trunk/sys/root/src/lib/ep7lib/ep7lib.h
+  lien cassé : <P>/incoherent-mkconf-import/rs/trunk/sys/root/src/lib/ep7lib/lepton-greffon.json
+  → déplacer les fichiers réguliers dans le clone de leur greffon, puis lepton graft
