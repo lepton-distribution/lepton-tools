@@ -161,3 +161,42 @@ code 1 de (b) ; 0.6.1 avec la variante code 0.
 
 Propositions recommandées retenues toutes : D41 (b) avec le code 1 ; D42 (a) ; `seed lock --restore`
 sans clone hors plan (H13) ; lepton 0.5.1, extension inchangée (`STATUS.md` §Décisions).
+
+## 4. Implémentation (`espace-projet/ep-7`)
+
+| Commit | Contenu |
+| --- | --- |
+| 03b3da7 | D41 : `seed.watch_trunk` (relevé et avertissement au début de `seed mkconf import`, `add_scion` — donc `seed add` et `scion new` —, `seed remove`, `seed replace`, `_restore`, `file add/remove/mv`, `dir add/remove`, `graft`, `generate`) ; `finish` compare après / avant ; `seed.NOTICES` écrit par `cli._conclude` en fin de commande, code 1 ; `trunk_action` ; `Rootstock.cloneless_scion`, `seed_name` ; action de `check` ; `tests/test_trunk_incoherent.py` (D41) |
+| fc33b58 | D42 : `_expected_clone`, `_prune_clone_dirs` dans `seed remove` d'un greffon sans clone ; tests D42 |
+| a1ae0eb | lepton 0.5.1 ; `EXIGENCES.md` §EP-7 ; `test_poste.py` (version) |
+
+Suite complète : 698 verts (680 + 18), `scripts/valider-schemas.sh` conforme. Tests écrits d'abord : 13 échecs sur la branche de départ (D41, D42), 5 tests de non-régression
+verts avant et après. `seed new` ne relève pas le trunk (rootstock neuf) : `finish` tient alors le
+trunk pour cohérent avant, et toute anomalie est « créée par l'opération ».
+
+Écart à la conception : aucun. Précision : sur `graft` complet et `seed lock --restore`, qui
+échouent avant `finish` sur ce trunk (scion, git : code 2, inchangé), l'avertissement de départ
+« opération menée quand même » précède le refus ; `seed lock --restore` sans clone reste H13.
+
+## 5. Essai (`ep-7-lepton/apres/`, lepton 0.5.1 du venv de développement, même base)
+
+- **Trunk cohérent** : 42 relevés (`.out`, `.err`, `.code` de 14 cas) et `seed mkconf import`
+  (3 relevés, `avant-import/`) **identiques** (`scripts/comparer-releves.py` : `écarts=0 / 42`,
+  `écarts=0 / 3`) ; états identiques.
+- **Trunk incohérent** : codes et états identiques à l'avant, sauf `depots/` des 3 retraits sans
+  clone (D42 : `répertoire vide retiré : depots/lepton/library-ep7lib`). 25 relevés sur 51 changent,
+  tous des messages attendus :
+  - avertissement de départ sur toutes les commandes ;
+  - cas d'ENV-68 (`seed mkconf import`) : sortie complète (« XML du projet … », « presets à
+    régénérer », rappels de commit), puis dernière ligne `lepton: attention: opération faite ; trunk
+    déjà incohérent avant elle, sans anomalie nouvelle :` + 3 liens + `→ greffon ep7lib sans clone :
+    lepton seed remove ep7lib, puis lepton seed add ep7lib LOCATION pour le rétablir` ; code 1 ;
+  - même forme pour `seed remove ep7lib2`, `file …`, `dir …`, `graft --scion`, `generate` (résumé
+    complet) ;
+  - `seed add`, `seed replace` (reclonage), `seed remove ep7lib` : « trunk de nouveau cohérent »,
+    code 0 ;
+  - `check` : action `lepton seed remove ep7lib, …` à la place de `lepton graft`.
+- Affichage dans l'extension (inchangée) : avertissement « lepton: <titre> — lepton: attention:
+  opération faite ; trunk déjà incohérent avant elle … → greffon ep7lib sans clone : lepton seed
+  remove ep7lib … » (dernière ligne `lepton:`, `lastMessage`), reproduit par le test
+  `test_d41_incoherence_anterieure`.

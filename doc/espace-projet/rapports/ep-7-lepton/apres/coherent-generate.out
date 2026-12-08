@@ -1,0 +1,4 @@
+inchangé  <P>/coherent-generate/rs/depots/lepton-project/ep7/scion/CMakeUserPresets.json (greffé : <P>/coherent-generate/rs/trunk/CMakeUserPresets.json)
+inchangé  <P>/coherent-generate/rs/ep7.code-workspace
+presets : ep7-debug-qemu (cmake --list-presets dans <P>/coherent-generate/rs/trunk)
+outils du poste : <P>/coherent-generate/rs/trunk/sys/user/ep7/lepton-poste.json (lepton poste init --force pour les re-détecter)
