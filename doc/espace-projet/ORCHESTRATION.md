@@ -110,22 +110,24 @@ La session s'arrête, expose la question et attend la réponse. La réponse est 
 | --- | --- | --- | --- |
 | PA-E0 | plan | Plan relu par un agent indépendant ; constats retenus ; commit ; `CLAUDE.md` ; fusion d'`espace-projet/plan` dans `main` et push (PA-P) ; import de la skill `espace-projet-session` sur le compte, synchronisation (`claude -p` hors du dépôt), puis `scripts/importer-skills.sh espace-projet-session` et commit dédié | clos (2026-11-25) |
 | PA-E1 | EP-0 | Résultats de l'essai VSCodium : C2 et C3 maintenues ou révisées ; effets sur EP-1, EP-2, EP-4 ; essais (a) et (b) sur la VM Debian avant EP-4, ou non ; constat du besoin 2 ; sort des essais | clos (2026-11-26) |
-| PA-E2 | EP-1 | Conception du type `projet` avant toute modification : schémas, noms, emplacement du manifeste et modification ou non du lecteur CMake du noyau, interface de `seed new`, régime de référence avec greffon projet (T8), sort des graines existantes à `project/`, versions, où consigner les exigences modifiées (T9) | ouvert |
-| PA-E3 | EP-1 | Rapport, essai VSCodium par l'utilisateur, sort des essais, publication | ouvert |
-| PA-E4 | EP-2 | Évolution de scion avant implémentation : nom et emplacement de la déclaration, syntaxe, cas limites, numéro de version, `SCION_MIN_VERSION`, `SCION_REF` | ouvert |
-| PA-E5 | EP-2 | Rapport, sort des essais, publication (tag et `master` de `<SEED_SCIONS>`) | ouvert |
-| PA-E6 | EP-3 | Audit et oracle avant : nom de clé et clone du greffon, arborescence, historique, visibilité et licence du dépôt, presets du noyau et source de `seed new --mkconf` (T4), tests hôte, empreintes et BSP qui citent les fichiers repris (T10), ordre de publication, version du noyau | ouvert |
-| PA-E7 | EP-3 | Rapport et oracle après ; création du dépôt GitHub par `gh` ; publication ; application à `<ROOTSTOCK>` | ouvert |
-| PA-E8 | EP-4 | Conception de la génération portable : classement projet / poste, mécanisme par valeur, fichier de poste (nom, format, schéma, portée : T1), forme du contenu d'équipe fourni par le greffon projet et projeté dans l'espace (C2 révisée au PA-E1), sort d'une retouche faite par l'interface, nom de l'espace, valeurs de poste sans greffon projet greffé (T11), sort de l'ancien espace | ouvert |
-| PA-E9 | EP-4 | Rapport, essais de portabilité, essai VSCodium par l'utilisateur, publication | ouvert |
-| PA-E10 | EP-5 | Conception du débogage : où se règlent le serveur et l'interface, ce que `generate` émet, modification ou non des BSP (T3), serveurs hors OpenOCD, `jlink` (T6) | ouvert |
-| PA-E11 | EP-5 | Autorisation d'écriture flash ; rapport de validation sur cartes ; publication | ouvert |
-| PA-E12 | EP-6 | Conception des sondes par carte : clé du réglage (T7), source unique pour CMake, sort de `LEPTON_BOARD_PROBE_SERIAL` et de `--probe-serial`, `lepton probe`, choix au lancement | ouvert |
-| PA-E13 | EP-6 | Autorisation d'écriture flash ; rapport de validation à plusieurs sondes ; publication | ouvert |
-| PA-E14 | EP-7 | Correction retenue pour D41 et pour D42, avant toute modification | ouvert |
-| PA-E15 | EP-7 | Rapport, publication | ouvert |
-| PA-E16 | EP-8 | Consigne Debian et critères ; préalable de l'utilisateur ; push ; envoi de l'ordre | ouvert |
-| PA-E17 | EP-8 | Clôture : fusion du rapport VM, push ; fin du plan, présentation de `HORS-PLAN.md` | ouvert |
+| PA-E2 | EP-1 | Conception du type `projet` avant toute modification : schémas, noms, emplacement du manifeste et modification ou non du lecteur CMake du noyau, interface de `seed new`, régime de référence avec greffon projet (T8), sort des graines existantes à `project/`, versions, où consigner les exigences modifiées (T9) | clos (2026-11-27) |
+| PA-E3 | EP-1 | Rapport, essai VSCodium par l'utilisateur, sort des essais, publication | clos (2026-11-27) |
+| PA-E4 | EP-2 | Évolution de scion avant implémentation : nom et emplacement de la déclaration, syntaxe, cas limites, numéro de version, `SCION_MIN_VERSION`, `SCION_REF` | clos (2026-12-03) |
+| PA-E5 | EP-2 | Rapport, sort des essais, publication (tag et `master` de `<SEED_SCIONS>`) | clos (2026-12-03) |
+| PA-E6 | EP-3 | Audit et oracle avant : nom de clé et clone du greffon, arborescence, historique, visibilité et licence du dépôt, presets du noyau et source de `seed new --mkconf` (T4), tests hôte, empreintes et BSP qui citent les fichiers repris (T10), ordre de publication, version du noyau | clos (2026-12-03) |
+| PA-E7 | EP-3 | Rapport et oracle après ; création du dépôt GitHub par `gh` ; publication ; application à `<ROOTSTOCK>` | clos (2026-12-03) |
+| PA-E8 | EP-4 | Conception de la génération portable : classement projet / poste, mécanisme par valeur, fichier de poste (nom, format, schéma, portée : T1), forme du contenu d'équipe fourni par le greffon projet et projeté dans l'espace (C2 révisée au PA-E1), sort d'une retouche faite par l'interface, nom de l'espace, valeurs de poste sans greffon projet greffé (T11), sort de l'ancien espace | clos (2026-12-03) |
+| PA-E9 | EP-4 | Rapport, essais de portabilité, essai VSCodium par l'utilisateur, publication | clos (2026-12-03) |
+| PA-E10 | EP-5 | Conception du débogage : où se règlent le serveur et l'interface, ce que `generate` émet, modification ou non des BSP (T3), serveurs hors OpenOCD, `jlink` (T6) | clos (2026-12-07) |
+| PA-E11 | EP-5 | Autorisation d'écriture flash ; rapport de validation sur cartes ; publication | clos (2026-12-07) |
+| PA-E12 | EP-6 | Conception des sondes par carte : clé du réglage (T7), source unique pour CMake, sort de `LEPTON_BOARD_PROBE_SERIAL` et de `--probe-serial`, `lepton probe`, choix au lancement | clos (2026-12-07) |
+| PA-E13 | EP-6 | Autorisation d'écriture flash ; rapport de validation à plusieurs sondes ; publication | clos (2026-12-07) |
+| PA-E14 | EP-7 | Correction retenue pour D41 et pour D42, avant toute modification | clos (2026-12-08) |
+| PA-E15 | EP-7 | Rapport, publication | clos (2026-12-08) |
+| PA-E16 | EP-8 | Consigne Debian et critères ; préalable de l'utilisateur ; push ; envoi de l'ordre | clos (2026-12-08) |
+| PA-E17 | EP-8 | Clôture : fusion du rapport VM, push ; fin du plan, présentation de `HORS-PLAN.md` | clos (2026-12-08) |
+| PA-E18 | EP-9 | Après l'audit, avant tout code (H14 et H15 se font, extension 0.6.1 : décision « Révision 2 (analyse) ») : H14 (portée, type, valeur par défaut, libellés ; skill `lepton-cibles` révisée dans l'étape ou H18) ; H15 (rendu d'un octet invalide, locale du test, empreinte du script dans les consignes futures) ; H16 (sans objet ou retrait par `install-vscodium.sh` : mécanisme, moyen de preuve, statut de la suppression, accord avant toute suppression dans le vrai `~/.vscode-oss`) | ouvert |
+| PA-E19 | EP-9 | Rapport, essai VSCodium par l'utilisateur sur une copie, sort des essais, publication ; fin du plan, présentation de `HORS-PLAN.md` | ouvert |
 
 ## 5. Tensions relevées au plan, à arbitrer
 
@@ -159,12 +161,15 @@ indiqué, avec les faits de l'audit de l'étape.
 | EP-6 | Sondes par carte | lepton-tools, noyau | EP-5 |
 | EP-7 | lepton : trunk déjà incohérent, répertoire vide (D41, D42) | lepton-tools | — (conseillée après EP-1) |
 | EP-8 | Validation Debian groupée | VM, lepton-tools | EP-1 à EP-7 |
+| EP-9 | Outillage : `lepton.probeSerial`, `comparer-releves.py`, ancien répertoire de l'extension (H14, H15, H16 ; révision 2) | lepton-tools | EP-8 |
 
 ```
 EP-0 ──► EP-1 ──► EP-3 ──┐
                          ├──► EP-4 ──► EP-5 ──► EP-6 ──┐
 EP-2 ────────────────────┘                             ├──► EP-8
 EP-7 ──────────────────────────────────────────────────┘
+EP-8 ──► EP-9
 ```
 
-EP-1 et EP-2 sont d'ordre interchangeable ; EP-7 se place à tout moment avant EP-8.
+EP-1 et EP-2 sont d'ordre interchangeable ; EP-7 se place à tout moment avant EP-8. EP-9 (révision 2
+du 2026-12-08) est validée au Mac seul ; sa validation Debian est au hors-plan (H17).

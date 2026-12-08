@@ -1,17 +1,16 @@
 # État du chantier « espace-projet »
 
 Source unique de l'état. Mis à jour en fin de chaque session (ORCHESTRATION §3).
-Dernière mise à jour : 2026-12-08 — EP-8 terminée : EP-1 à EP-7 validées sur Debian 13.7 (ordre `REP8-1`,
-`FIN-SUCCÈS` ; C1 à C7 et C9, C8 écarté) ; PA-E16 et PA-E17 clos ; **fin du plan** ; hors-plan H14 à H16.
+Dernière mise à jour : 2026-12-08 — révision 2 du plan rédigée sur `espace-projet/plan-2` : étape EP-9
+(H14, H15, H16), PA-E18 et PA-E19, H17 ; EP-8 terminée, PA-E16 et PA-E17 clos.
 
 ## Prochaine action
 
-Révision du plan pour H14, H15 et H16 (décisions « Révision 2 (analyse) » ci-dessous), dans une
-nouvelle session : skill `lepton-portage-instructions` (étapes 2 à 9 ; l'analyse de l'étape 1 est
-validée), branche `espace-projet/plan-2` depuis `main`. Produire `etapes/EP-9-*.md`, les mises à jour
-d'`ORCHESTRATION.md` (§4 : PA-E18, PA-E19, et PA-E16 et PA-E17 passés à « clos » ; §6 : EP-9),
-de `STATUS.md` et de `HORS-PLAN.md` ; relecture par un agent indépendant (effort `xhigh`) avant le
-commit ; pas de push sans accord.
+Fusion `--no-ff` d'`espace-projet/plan-2` dans `main` et push, sur accord de l'utilisateur (PA-P) ;
+puis EP-9 dans une nouvelle session : skill `espace-projet-session`, branche `espace-projet/ep-9` de
+lepton-tools depuis `main`, tâche 1 (audit, `rapports/ep-9-outillage.md`), arrêt au PA-E18. Tête
+attendue de `main` au départ d'EP-9 : cette fusion, au-dessus de 6f6ebd2. `handoff/ep-8.md` précède
+313ab7c, 4ff1138, 6f6ebd2 et la fusion : écart attendu, sans arrêt.
 
 ## Étapes
 
@@ -27,6 +26,8 @@ commit ; pas de push sans accord.
 | EP-6 | Sondes par carte | terminée (2026-12-07) | lepton-tools `espace-projet/ep-6` (depuis `main` 98afad1 ; fusionnée `--no-ff` dans `main`, poussée) ; noyau et BSP `nucleo-wl55jc1` : `espace-projet/ep-6` (faite dans la copie d'essai, rapatriée par `fetch`) fusionnée `--no-ff` dans `master`, poussée | `handoff/ep-6.md` |
 | EP-7 | lepton : trunk déjà incohérent, répertoire vide (D41, D42) | terminée (2026-12-08) | lepton-tools `espace-projet/ep-7` (depuis `main` 1319fa1 ; fusionnée `--no-ff` dans `main`, poussée) | `handoff/ep-7.md` |
 | EP-8 | Validation Debian groupée | terminée (2026-12-08) | lepton-tools `espace-projet/ep-8` (depuis `main` 5edea40) et `espace-projet/ep-8-debian` (VM, 9cb7437) ; fusionnées `--no-ff` dans `main`, poussées | `handoff/ep-8.md` |
+| plan-2 | Révision 2 du plan : H14, H15, H16 (skill `lepton-portage-instructions`) | terminée (2026-12-08) | lepton-tools `espace-projet/plan-2` (depuis `main` 6f6ebd2) | — |
+| EP-9 | Outillage : `lepton.probeSerial`, `comparer-releves.py`, ancien répertoire de l'extension (H14, H15, H16) | à faire | — | — |
 
 Statuts possibles : à faire, en cours, bloquée (raison), terminée (date), abandonnée (décision).
 
@@ -263,3 +264,14 @@ C1 à C10 (utilisateur, 2026-11-25) : `CADRAGE.md` §5, non recopiées.
   sha256 `b5d67922…5ae9`).
 - 2026-12-08 — Révision du plan demandée (H14, H15, H16) : analyse de faisabilité (skill
   `lepton-portage-instructions`, étape 1) validée ; rédaction reportée à une nouvelle session.
+- 2026-12-08 — Révision 2 du plan (skill `lepton-portage-instructions`, étapes 2 à 9), branche
+  `espace-projet/plan-2` : `etapes/EP-9-outillage-h14-h16.md` ; ORCHESTRATION §4 (PA-E16, PA-E17 clos ;
+  PA-E18, PA-E19) et §6 (EP-9, dépend d'EP-8) ; `HORS-PLAN.md` H14 à H16 repris en EP-9, H17 (validation
+  Debian d'EP-9). Relecture indépendante (effort `xhigh`, lecture seule ; l'agent a aussi lancé `iconv`, `od`, `ls` du profil VSCodium et lu
+  `.claude/settings.json`, sans écriture) : 8 constats à corriger, 5 suggestions, aucun bloquant ;
+  1, 2, 4, 5 vérifiés par la session (décision H14/H15 rouverte ; `resume.tsv` invalides : ceux
+  d'EP-7, pas d'EP-8 ; `$HOME/.vscode-oss` en dur et « déjà installée » dans `install-vscodium.sh` ;
+  en-tête du hors-plan). Appliqués sur décision de l'utilisateur : tous (1 à 13, dont PA-E2 à PA-E15
+  passés à « clos »). Écartés : aucun. 3, 6 à 13 non rejoués par la session ;
+  faits cités relus (skill `lepton-cibles` l. 120-128, `install-vscodium.sh` l. 355-358 et 524-536,
+  `fd5f9bf:extension/dist/lepton-0.5.6.vsix`).
