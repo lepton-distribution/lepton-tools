@@ -71,6 +71,14 @@ def scion_key(kind: str, name: str) -> str:
     return f"{SHELF}@{KEY_PREFIX[kind]}-{name}"
 
 
+def seed_name(suffix: str) -> str:
+    """Nom dans la graine d'un greffon désigné par le suffixe de sa clé (`library-my-lib` → `my-lib`)."""
+    for prefix in KEY_PREFIX.values():
+        if suffix.startswith(f"{prefix}-"):
+            return suffix[len(prefix) + 1:]
+    return suffix
+
+
 def project_key(project: str) -> str:
     """Clé scion du greffon projet créé par lepton seed new (EP-1)."""
     return scion_key("projet", project)
@@ -405,6 +413,15 @@ class Rootstock:
             elif p.is_file() and p.name != GRAFTED_LIST and not is_system_file(p.name):
                 regular.append(p)
         return TrunkReport(regular, broken)
+
+    def cloneless_scion(self, link: Path) -> GraftedEntry | None:
+        """Greffon greffé dont le clone est absent et que vise le lien cassé `link` (D41, EP-7)."""
+        target = Path(os.path.normpath(link.parent / os.readlink(link)))
+        for e in self.grafted():
+            clone = self.clone(e)
+            if not clone.exists() and (target == clone or clone in target.parents):
+                return e
+        return None
 
     def system_files_in_trunk(self) -> list[Path]:
         """Fichiers système réguliers du trunk (supprimés par lepton graft, Q8)."""

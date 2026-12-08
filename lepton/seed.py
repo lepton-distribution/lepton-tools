@@ -20,7 +20,7 @@ from lepton.checks import removal_unprovided
 from lepton.errors import EXIT_OK, EXIT_TOOL, EXIT_USER, LeptonError
 from lepton.rootstock import (KERNEL_KEY, KEY_PREFIX, SHELF, SOURCES_LIST, STEM_DIR, GraftedEntry, Manifest,
                               Rootstock, TrunkReport, expand_user, find_manifest, is_system_file, project_key,
-                              read_sources, reference_trunk, scion_key)
+                              read_sources, reference_trunk, scion_key, seed_name)
 from lepton.scion_runner import git, run, scion
 from lepton.templates import c_identifier, render_text, render_tree, templates_dir
 from lepton.validation import SEED_MANIFEST, validate_data, validate_xml
@@ -170,14 +170,77 @@ def configurations_for(bsp: Manifest) -> list[dict]:
 # --------------------------------------------------------------------------
 # contrôles communs
 # --------------------------------------------------------------------------
+# Avis de fin de commande (D41, EP-7, PA-E14) : (message, action) écrits par cli.main après la
+# commande, en dernière ligne `lepton:` (lue par l'extension), code 1.
+NOTICES: list[tuple[str, str]] = []
+
+REGULAR, BROKEN = "fichier régulier", "lien cassé"
+
+
+def _anomalies(report) -> list[tuple[str, Path]]:
+    return [(REGULAR, p) for p in report.regular_files] + [(BROKEN, p) for p in report.broken_links]
+
+
+def _describe(report) -> str:
+    parts = [f"{len(report.broken_links)} lien(s) cassé(s)"] if report.broken_links else []
+    if report.regular_files:
+        parts.append(f"{len(report.regular_files)} fichier(s) régulier(s)")
+    return ", ".join(parts)
+
+
+def trunk_action(rs: Rootstock, anomalies: list[tuple[str, Path]]) -> str:
+    """Action selon l'anomalie : greffon sans clone → `seed remove` (D37) ; fichier régulier → le
+    déplacer ; autre lien cassé → `lepton graft`."""
+    actions, cloneless, other_broken = [], [], False
+    if any(kind == REGULAR for kind, _ in anomalies):
+        actions.append("déplacer les fichiers réguliers dans le clone de leur greffon, puis lepton graft")
+    for kind, p in anomalies:
+        if kind != BROKEN:
+            continue
+        e = rs.cloneless_scion(p)
+        if e is None:
+            other_broken = True
+        elif seed_name(e.name) not in cloneless:
+            cloneless.append(seed_name(e.name))
+    actions += [f"greffon {n} sans clone : lepton seed remove {n}, puis lepton seed add {n} LOCATION pour le "
+                "rétablir" for n in cloneless]
+    if other_broken:
+        actions.append("liens cassés : lepton graft")
+    return " ; ".join(actions)
+
+
+def watch_trunk(rs: Rootstock) -> None:
+    """D41 (EP-7, PA-E14) : relevé du trunk avant une opération qui passe par `finish`."""
+    rs.trunk_before = rs.check_trunk()
+    if not rs.trunk_before.clean:
+        _warn(f"trunk déjà incohérent avant l'opération ({_describe(rs.trunk_before)}) ; "
+              "opération menée quand même (lepton check : détail)")
+
+
 def finish(rs: Rootstock, no_cmake: bool) -> int:
-    """Contrôle final du trunk (FIC-3, critère ENV-8) puis reconfiguration CMake (GRA-4)."""
+    """Contrôle final du trunk (FIC-3, critère ENV-8) puis reconfiguration CMake (GRA-4).
+
+    D41 (EP-7, PA-E14) : comparé au relevé de `watch_trunk` (sans relevé : trunk tenu pour cohérent
+    avant). Anomalie nouvelle : erreur, opération faite, suite sautée. Anomalies antérieures seules :
+    la commande va à son terme, avis de fin de commande (code 1). Trunk réparé : ligne d'information."""
     report = rs.check_trunk()
-    if not report.clean:
-        lines = [f"  fichier régulier : {p}" for p in report.regular_files] + \
-                [f"  lien cassé : {p}" for p in report.broken_links]
-        raise LeptonError("trunk incohérent après l'opération :\n" + "\n".join(lines),
-                          "déplacer les fichiers réguliers dans le clone de leur greffon, puis lepton graft")
+    before = getattr(rs, "trunk_before", None)
+    old = set(_anomalies(before)) if before is not None else set()
+    now = _anomalies(report)
+    new = [a for a in now if a not in old]
+    kept = [a for a in now if a in old]
+    def lines(items):
+        return [f"  {kind} : {p}" for kind, p in items]
+
+    if new:
+        text = lines(new) + (["  déjà présent avant l'opération :"] + lines(kept) if kept else [])
+        raise LeptonError("opération faite, mais elle a rendu le trunk incohérent :\n" + "\n".join(text),
+                          trunk_action(rs, now))
+    if kept:
+        NOTICES[:] = [("opération faite ; trunk déjà incohérent avant elle, sans anomalie nouvelle :\n"
+                       + "\n".join(lines(kept)), trunk_action(rs, kept))]
+    elif old:
+        _info("trunk de nouveau cohérent (incohérence d'avant l'opération résolue)")
     if not no_cmake:
         for d in cmake.reconfigure(rs):
             _info(f"CMake reconfiguré : {d}")
@@ -333,6 +396,7 @@ def declare_application(rs: Rootstock, graine: dict, name: str, add: bool) -> bo
 def seed_mkconf_import(args) -> int:
     """Migration d'une graine (O5) : XML du projet copié depuis `PATH`, applications déclarées."""
     rs, seed_root, graine_path, graine = _seed_context(args, "seed mkconf import")
+    watch_trunk(rs)
     project = graine["projet"]["nom"]
     entry = project_entry(rs, graine)
     if in_project(rs, project_stem(rs, entry), graine["mklepton_xml"]) is not None:
@@ -722,6 +786,7 @@ def add_scion(rs: Rootstock, name: str, kind: str, origin: Origin, no_cmake: boo
     seed_root, graine_path = rs.seed_root(), rs.seed_manifest_path()
     graine = load_graine(graine_path)
     key = check_new_scion(rs, name, kind)
+    watch_trunk(rs)
 
     scion("seed-scion-add", "--seed", str(seed_root), key, *origin.scion_args(), cwd=rs.path)
     try:
@@ -786,6 +851,7 @@ def declared_without_clone(rs: Rootstock, name: str) -> tuple[str, str] | None:
 
 def seed_remove(args, command: str = "seed remove") -> int:
     rs, seed_root, graine_path, graine = _seed_context(args, command)
+    watch_trunk(rs)
     name = args.scion
     key = rs.key_of(name)
     without_clone = key is None and declared_without_clone(rs, name)
@@ -836,6 +902,7 @@ def seed_remove(args, command: str = "seed remove") -> int:
 
 def seed_replace(args) -> int:
     rs, seed_root, _, _ = _seed_context(args, "seed replace")
+    watch_trunk(rs)
     name = args.scion
     key = rs.key_of(name)
     if key is None and (without_clone := declared_without_clone(rs, name)):
@@ -993,6 +1060,7 @@ def seed_lock(args) -> int:
 
 def _restore(rs: Rootstock, locked: list[dict], no_cmake: bool) -> int:
     """Clones d'origine distante remis au commit figé ; origine locale (`*`) signalée, jamais modifiée."""
+    watch_trunk(rs)
     grafted = {e.key: e for e in rs.grafted()}
     moved, local_gaps, refused, projected = [], [], [], []
     projected_keys = rs.projected_keys()

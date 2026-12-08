@@ -21,7 +21,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from lepton.errors import EXIT_TOOL, LeptonError
-from lepton.rootstock import STEM_DIR, Manifest, Rootstock
+from lepton.rootstock import STEM_DIR, Manifest, Rootstock, seed_name
 from lepton.validation import POSTE_MANIFEST, Anomaly, locate, validate_data, validate_json, validate_xml
 
 KERNEL_PRESETS = "CMakePresets.json"   # presets du greffon noyau, à la racine du trunk
@@ -493,7 +493,12 @@ def check_rootstock(rs: Rootstock, warn, info) -> tuple[list[str], list[Anomaly]
     anomalies.extend(Anomaly(_rel(rs, p), "", "fichier régulier dans le trunk (FIC-3), regreffe bloquée : "
                              "lepton file add --adopt pour le déplacer dans son greffon, ou le supprimer")
                      for p in report.regular_files)
-    anomalies.extend(Anomaly(_rel(rs, p), "", "lien cassé dans le trunk : lepton graft") for p in report.broken_links)
+    for p in report.broken_links:          # D41 (EP-7) : greffon sans clone → seed remove (D37)
+        e = rs.cloneless_scion(p)
+        n = seed_name(e.name) if e is not None else None
+        anomalies.append(Anomaly(_rel(rs, p), "", f"lien cassé dans le trunk : greffon {n} sans clone : lepton seed "
+                                 f"remove {n}, puis lepton seed add {n} LOCATION pour le rétablir" if n else
+                                 "lien cassé dans le trunk : lepton graft"))
     manifests = {}
     for key, m in rs.manifests().items():
         label = _manifest_label(rs, m)
