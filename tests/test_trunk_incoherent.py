@@ -3,6 +3,7 @@ dans depots/ par le retrait d'un greffon déclaré sans clone."""
 
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -96,6 +97,18 @@ def test_d41_check_action_sans_clone(incoherent, capsys):
     out = capsys.readouterr()
     text = out.out + out.err
     assert "lien cassé dans le trunk" in text and "lepton seed remove my-lib" in text
+
+
+def test_d41_avis_en_derniere_ligne_dans_un_tube(incoherent):
+    """Sortie dans un tube (extension, redirection) : l'avis de fin de commande suit la sortie standard
+    de la commande (rappels compris), stdout et stderr confondus dans un même tube."""
+    res = subprocess.run([sys.executable, "-m", "lepton", "seed", "remove", "my-app", "--no-cmake", "-C",
+                          str(incoherent)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    assert res.returncode == 1, res.stdout
+    lines = res.stdout.splitlines()
+    notice = next(i for i, line in enumerate(lines) if line.startswith(ANTERIEURE))
+    assert notice > max(i for i, line in enumerate(lines) if "my-app retiré" in line or "graine modifiée" in line), \
+        res.stdout
 
 
 # --- D41 : finish, unitaire -----------------------------------------------------------------------

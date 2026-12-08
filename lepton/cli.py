@@ -335,6 +335,8 @@ def build_parser() -> argparse.ArgumentParser:
 def _conclude(code: int) -> int:
     """Avis de fin de commande (D41, EP-7, PA-E14) : opération faite sur un trunk déjà incohérent ;
     dernière ligne `lepton:` de la commande, code 1 (anomalie trouvée) à la place d'un succès."""
+    if seed.NOTICES:
+        sys.stdout.flush()          # sortie dans un tube : stdout tamponné, l'avis doit le suivre
     for message, action in seed.NOTICES:
         print(f"lepton: attention: {message}", file=sys.stderr)
         if action:
