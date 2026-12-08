@@ -1,18 +1,13 @@
 # État du chantier « espace-projet »
 
 Source unique de l'état. Mis à jour en fin de chaque session (ORCHESTRATION §3).
-Dernière mise à jour : 2026-12-08 — EP-7 terminée : opération sur un trunk déjà incohérent (D41 : relevé
-avant, avis « opération faite ; trunk déjà incohérent avant elle » en fin de commande, code 1 ; anomalie
-créée distinguée ; action selon l'anomalie) et répertoire vide d'un greffon retiré sans clone (D42) ;
-lepton 0.5.1 publié ; essai VSCodium conforme ; PA-E14 et PA-E15 clos ; hors-plan H13.
+Dernière mise à jour : 2026-12-08 — EP-8 terminée : EP-1 à EP-7 validées sur Debian 13.7 (ordre `REP8-1`,
+`FIN-SUCCÈS` ; C1 à C7 et C9, C8 écarté) ; PA-E16 et PA-E17 clos ; **fin du plan** ; hors-plan H14 à H16.
 
 ## Prochaine action
 
-EP-8 (`etapes/EP-8-validation-debian.md`, validation Debian groupée d'EP-1 à EP-7), dans une nouvelle
-session, par la skill `espace-projet-session`. Vérifier d'abord que `main` = `origin/main` (fusion
-d'`espace-projet/ep-7` puis le commit de passation) dans lepton-tools et que `lepton --version` donne
-0.5.1 ; relire l'état laissé sur la VM (prérequis du fichier d'étape) avant d'écrire la consigne
-(PA-E16).
+Plan terminé (EP-0 à EP-8). Aucune étape ouverte : une révision du plan ne se fait que sur une demande
+de l'utilisateur. Points restants : `HORS-PLAN.md` (H1 à H16, décisions du PA-E17).
 
 ## Étapes
 
@@ -27,7 +22,7 @@ d'`espace-projet/ep-7` puis le commit de passation) dans lepton-tools et que `le
 | EP-5 | Débogage : serveur et interface par configuration | terminée (2026-12-07) | lepton-tools `espace-projet/ep-5` (depuis `main` 3eb3592 ; fusionnée `--no-ff` dans `main`, poussée) ; noyau et 7 BSP : `espace-projet/ep-5` (faite dans la copie d'essai, rapatriée par `fetch`) fusionnée `--no-ff` dans `master`, poussée | `handoff/ep-5.md` |
 | EP-6 | Sondes par carte | terminée (2026-12-07) | lepton-tools `espace-projet/ep-6` (depuis `main` 98afad1 ; fusionnée `--no-ff` dans `main`, poussée) ; noyau et BSP `nucleo-wl55jc1` : `espace-projet/ep-6` (faite dans la copie d'essai, rapatriée par `fetch`) fusionnée `--no-ff` dans `master`, poussée | `handoff/ep-6.md` |
 | EP-7 | lepton : trunk déjà incohérent, répertoire vide (D41, D42) | terminée (2026-12-08) | lepton-tools `espace-projet/ep-7` (depuis `main` 1319fa1 ; fusionnée `--no-ff` dans `main`, poussée) | `handoff/ep-7.md` |
-| EP-8 | Validation Debian groupée | en cours (depuis le 2026-12-08) | lepton-tools `espace-projet/ep-8` (depuis `main` 5edea40) | |
+| EP-8 | Validation Debian groupée | terminée (2026-12-08) | lepton-tools `espace-projet/ep-8` (depuis `main` 5edea40) et `espace-projet/ep-8-debian` (VM, 9cb7437) ; fusionnées `--no-ff` dans `main`, poussées | `handoff/ep-8.md` |
 
 Statuts possibles : à faire, en cours, bloquée (raison), terminée (date), abandonnée (décision).
 
@@ -62,11 +57,11 @@ section.
 | BSP (7) | an386 10a8889, an500 e98a482, f429zi b9fe2bf, f439zi 314f91b, f746g 6266908 ; wl55jc1 4d7cf80, samd21 f3cffa2 | EP-6 : wl55jc1 **deb2da4** (test radio : carte paire du fichier de sondes ; manifeste 1.2.0), poussé le 2026-12-07. EP-5 : f429zi **6619f84**, f439zi **8617061**, wl55jc1 **0e4d3d7**, f746g **e367b0a**, samd21 **d615d55** (cible OpenOCD seule, `openocd_cible`, manifestes 1.1.0), an386 **6e205f0**, an500 **bbe4392** (H9), poussés le 2026-12-07. EP-3 : an386 **8d751c7**, an500 **c5f067a**, f429zi **3110154**, f439zi **2ba6c2c**, f746g **a5985dd** (`LEPTON_NET_TEST_FTP_REFERENCE`), poussés le 2026-12-03 |
 | Greffon `lepton-original-tree-project` | — | EP-3 : `master` **4e48148**, créé et poussé le 2026-12-03 (public, MPL-2.0) ; EP-4 : `master` **2d7ed5b** (manifeste 1.0.1, `.gitignore`, `.scion.ignored.grafted`), poussé le 2026-12-03 |
 | Clone noyau | `master` 0c2e43e | EP-6 : `master` **4665d75** (`LEPTON_POSTE_SONDES`, `LEPTON_BOARD_PROBE_SERIALS`), poussé le 2026-12-07 ; EP-5 : `master` **4b908d2** (interfaces `debug/openocd/sonde-*.cfg`, `openocd_cible` et `LEPTON_BOARD_PROBE` dans le lecteur, H9), poussé le 2026-12-07 ; EP-2 : `master` **8195cfd** (`SCION_REF` 0.6.4.0), poussé le 2026-12-03 ; EP-3 : `master` **aaf650f** (15 fichiers repris, `tauon-basic` à 36 fichiers), poussé le 2026-12-03 ; aucun tag, `ver.h` 4.10.0.2 |
-| scion | 0.6.3.4 (Mac) | EP-2 : **0.6.4.0** ; pipx réinstallé depuis le tag le 2026-12-03, 10 modules identiques ; `SCION_REF` 0.6.4.0 (lepton-tools, noyau) ; `SCION_MIN_VERSION` (0, 6, 2, 0), relevé en EP-4 à **(0, 6, 4, 0)** ; VM : non installé (EP-8) |
-| lepton | 0.1.0 | EP-7 : **0.5.1** (trunk déjà incohérent : avis de fin de commande, D41 ; répertoire vide retiré, D42) ; pipx réinstallé depuis `main` le 2026-12-08. EP-6 : **0.5.0** (cartes du fichier de poste, `lepton probe`, `.lepton/sondes.cmake`, choix au lancement) ; pipx réinstallé depuis `main` le 2026-12-07. EP-5 : **0.4.0** (`openocd_cible`, `sonde` en liste, lancement et tâche par sonde) ; pipx réinstallé depuis `main` le 2026-12-07. EP-4 : **0.3.0** (espace portable, fichier de poste, `lepton poste init`) ; pipx réinstallé depuis `main` le 2026-12-03. EP-3 : **0.2.1** (`--mkconf` et `seed mkconf import` depuis le trunk d'un autre rootstock) ; pipx réinstallé depuis `main` le 2026-12-03. EP-1 : **0.2.0** (greffon de type `projet`, ancien format refusé) ; pipx réinstallé depuis `espace-projet/ep-1` c1aa189 le 2026-11-27, 18 modules, modèles et schémas identiques au dépôt |
-| Extension Lepton | 0.5.4 | EP-6 : **0.6.0** (`lepton.choisirSonde`) ; `extension/dist/lepton-0.6.0.vsix`, installé le 2026-12-07. EP-4 : **0.5.6** (`${workspaceFolder}` de `--compile-commands-dir` développé, réglages `lepton.poste.*`) ; `extension/dist/lepton-0.5.6.vsix`, installé le 2026-12-03. EP-1 : **0.5.5** (libellé de `seed mkconf import`, PA-E3) ; `extension/dist/lepton-0.5.5.vsix`, installé par `codium --install-extension … --force` le 2026-11-27 ; VM : non installé (EP-8) |
-| git | Mac 2.50.1 ; VM Debian 2.47.3 | |
-| Claude Code | Mac 2.1.331 (`CADRAGE.md`) ; `claude --version` : 2.1.332 le 2026-11-25 | |
+| scion | 0.6.3.4 (Mac) | EP-2 : **0.6.4.0** ; pipx réinstallé depuis le tag le 2026-12-03, 10 modules identiques ; `SCION_REF` 0.6.4.0 (lepton-tools, noyau) ; `SCION_MIN_VERSION` (0, 6, 2, 0), relevé en EP-4 à **(0, 6, 4, 0)** ; VM : **0.6.4.0** (EP-8, `install-debian.sh` depuis le tag, 2026-12-08) |
+| lepton | 0.1.0 | EP-7 : **0.5.1** (trunk déjà incohérent : avis de fin de commande, D41 ; répertoire vide retiré, D42) ; pipx réinstallé depuis `main` le 2026-12-08. EP-6 : **0.5.0** (cartes du fichier de poste, `lepton probe`, `.lepton/sondes.cmake`, choix au lancement) ; pipx réinstallé depuis `main` le 2026-12-07. EP-5 : **0.4.0** (`openocd_cible`, `sonde` en liste, lancement et tâche par sonde) ; pipx réinstallé depuis `main` le 2026-12-07. EP-4 : **0.3.0** (espace portable, fichier de poste, `lepton poste init`) ; pipx réinstallé depuis `main` le 2026-12-03. EP-3 : **0.2.1** (`--mkconf` et `seed mkconf import` depuis le trunk d'un autre rootstock) ; pipx réinstallé depuis `main` le 2026-12-03. EP-1 : **0.2.0** (greffon de type `projet`, ancien format refusé) ; pipx réinstallé depuis `espace-projet/ep-1` c1aa189 le 2026-11-27, 18 modules, modèles et schémas identiques au dépôt ; VM : **0.5.1** (EP-8, pipx depuis `espace-projet/ep-8` ca1a57c, 20 modules identiques ; `venv-test` réinstallé de 0.1.0 à 0.5.1 éditable, 2026-12-08) |
+| Extension Lepton | 0.5.4 | EP-6 : **0.6.0** (`lepton.choisirSonde`) ; `extension/dist/lepton-0.6.0.vsix`, installé le 2026-12-07. EP-4 : **0.5.6** (`${workspaceFolder}` de `--compile-commands-dir` développé, réglages `lepton.poste.*`) ; `extension/dist/lepton-0.5.6.vsix`, installé le 2026-12-03. EP-1 : **0.5.5** (libellé de `seed mkconf import`, PA-E3) ; `extension/dist/lepton-0.5.5.vsix`, installé par `codium --install-extension … --force` le 2026-11-27 ; VM : **0.6.0** (EP-8, `install-vscodium.sh`, 0.5.4 → 0.6.0, 2026-12-08) |
+| git | Mac 2.50.1 ; VM Debian 2.47.3 | EP-8 : inchangés (relevés le 2026-12-08) |
+| Claude Code | Mac 2.1.331 (`CADRAGE.md`) ; `claude --version` : 2.1.332 le 2026-11-25 | EP-8 : Mac **2.1.339** ; VM 2.1.339 installé, 2.1.331 au journal de la session (2026-12-08) |
 
 ## Décisions
 
@@ -117,6 +112,9 @@ C1 à C10 (utilisateur, 2026-11-25) : `CADRAGE.md` §5, non recopiées.
 | PA-E15 | 2026-12-08 | Propositions de `rapports/ep-7-lepton.md` (§4, §5) retenues : essai VSCodium par l'utilisateur avant publication (lepton 0.5.1 installé par `pipx install --force` depuis `espace-projet/ep-7`, depuis `main` après fusion ; copie `essais/ep-7/vscodium/rs`, cas d'ENV-68) ; essais de l'étape (`essais/ep-7`, journaux, `~/tmp-pytest/ep-7*`) supprimés en fin de session par `scripts/supprimer-essai.sh` ; publication (PA-P) : fusion `--no-ff` d'`espace-projet/ep-7` dans `main` après le commit de fin de session, push de `main` ; `doc/devenv/HORS-PLAN.md` D41 et D42 annotés. | utilisateur, sur recommandation de la session |
 | PA-E16 (préparation) | 2026-12-08 | Avant la rédaction de la consigne : (1) PA-P, `essais/env-13-vierge` regreffé pendant la préparation (`scion seed-update` puis `scion graft-update`), relevés = attendu de C3 ; (2) C5 : scripts des étapes rejoués sur la VM (`bout-en-bout.sh`, essai portable d'EP-4, `audit.sh` d'EP-7 adapté : `tar`, rootstock de référence en paramètre), attendus du Mac comparés par `comparer-releves.py` ; (3) C8 écarté (ni sonde ni flash ; H11 au PA-E17) ; (4) C7 : l'utilisateur a accès à l'interface de la VM. | utilisateur, sur recommandation de la session |
 | PA-E16 | 2026-12-08 | Propositions de `rapports/ep-8-mac.md` §2 retenues toutes : consigne `consignes/ep-8-debian.md` validée (C1 à C7, C9 ; C8 écarté ; §0) ; C9 : suppression d'`essais/ep-8-essai`, `essais/ep-8-fixture`, `~/tmp-pytest/ep-8`, `~/env-72-journaux`, `~/tmp-pytest/env-72`, conservation de `$U`, `$E13`, `$R53`, `~/ep-8-journaux` ; `$C5` (VM), `env-9` et `env-11/*` (Mac), graines à l'ancien format et références protégées de l'enveloppe, laissés en l'état, sort au PA-E17 avec H7 ; tâche 3 réduite à `env-13-vierge` (fait) ; PA-P : commit de la préparation et push d'`espace-projet/ep-8` ; ordre `REP8-1` envoyé à la session VM que l'utilisateur désigne après le §0. | utilisateur, sur recommandation de la session |
+| PA-E16 (VM) | 2026-12-08 | Pendant `REP8-1`, sur questions de la VM : (1) session VM ouverte avant l'étape 1 du §0 : poursuite ; (2) C3 : variante git « point de montage » (D34) au résumé du `graft-update`, ×3 : admise ; (3) C4 : `pip show` 0.1.0 dans `venv-test` : lepton 0.5.1 réinstallé en éditable, pytest relancé (699) ; (4) C7 : diff de l'espace élargi par la surcharge PA-E12 (4) : admis, défaut de la consigne. | utilisateur |
+| PA-E17 | 2026-12-08 | Clôture : (1) `FIN-SUCCÈS REP8-1` vérifié (`rapports/ep-8-mac.md` §3bis) ; fusion d'`espace-projet/ep-8-debian` dans `espace-projet/ep-8`, puis `--no-ff` dans `main`, push de `main` et d'`espace-projet/ep-8` ; (2) hors-plan : H1 à H6, H8 à H10, H13 confirmés tels quels ; H7 : graines à l'ancien format abandonnées, répertoires laissés en place (Mac `env-9`, `env-11/*`, `env-72-essai` ; VM `env-53-c5`) ; H11, H12 gardés hors plan ; H14 (`lepton.probeSerial` non déclaré par l'extension), H15 (`comparer-releves.py` et UTF-8 coupé), H16 (ancien répertoire de l'extension) ajoutés, hors plan ; (3) tensions T1 à T11 : toutes arbitrées à leur point d'arrêt (§5 d'ORCHESTRATION) ; fin du plan. | utilisateur, sur recommandation de la session |
+
 ## Journal
 
 - 2026-11-25 — `CADRAGE.md` écrit (claude.ai, deux sessions de réflexion). Session Claude Code :
@@ -244,3 +242,13 @@ C1 à C10 (utilisateur, 2026-11-25) : `CADRAGE.md` §5, non recopiées.
   d'ordre dans le canal de sortie corrigé (c5937ed, PA-E15). `pytest` 699 verts (680 + 19) ; `valider-schemas.sh`
   conforme. Publication : fusion `--no-ff` dans `main`, push, pipx depuis `main` ; essais supprimés ;
   `doc/devenv/HORS-PLAN.md` D41, D42 annotés.
+- 2026-12-08 — EP-8. Préparation au Mac (`rapports/ep-8-mac.md` §1) : têtes publiées ; attendus de C3
+  (`essais/env-13-vierge` regreffé, PA-P, 3899 liens = `<ROOTSTOCK>`), C4 (fixture d'EP-2), C5 (scripts
+  `projet.sh`, `portable.sh`, `audit-ep7.sh`) ; contrôle sur une origine distincte (classes d'écart) ;
+  pytest 699. Consigne `consignes/ep-8-debian.md` (PA-E16, ca1a57c poussé). Ordre `REP8-1` à la VM :
+  `FIN-SUCCÈS` (rapport `rapports/ep-8-debian.md`, 9cb7437) ; scion 0.6.4.0, lepton 0.5.1, extension
+  0.6.0 installés ; `$U`, `$E13`, `$R53` regreffés (3899 liens = Mac) ; fixture 0 écart, pytest 699 ;
+  C5 aux seules classes « hôte » et « commit local » ; oracle : 16 presets, sections et symboles = 
+  `env-72-debian`, mklepton = `ep-6-apres` ; VSCodium conforme. Quatre décisions en cours d'ordre
+  (PA-E16 (VM)), dont trois défauts de consigne. Comparaisons refaites au Mac. PA-E17 : fusions, push,
+  hors-plan H14 à H16 ; fin du plan.

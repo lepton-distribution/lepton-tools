@@ -158,17 +158,71 @@ Le contenu de `poste.json` et les valeurs absolues (outils de l'hôte) ne sont p
 **Décision (utilisateur, 2026-12-08)** : questions 1 à 6 tranchées selon les recommandations
 (`STATUS.md` PA-E16).
 
+**Pendant l'ordre** (questions de la VM, décisions de l'utilisateur, `STATUS.md` PA-E16 (VM)) :
+poursuite malgré la session ouverte avant le §0 ; D34 admis (C3) ; lepton 0.5.1 réinstallé dans
+`venv-test` (C4) ; diff de l'espace élargi par PA-E12 (4) admis (C7). Défauts de la consigne : D34
+non listé au §8, métadonnées de `venv-test` non relevées au §9, attendu du §11 antérieur à PA-E12.
+
+**PA-E17** (utilisateur, 2026-12-08, `STATUS.md`) : fusions et push ; H1 à H6, H8 à H10, H13
+confirmés ; H7 : répertoires laissés en place ; H11, H12 hors plan ; H14 à H16 ajoutés, hors plan ;
+tensions T1 à T11 toutes arbitrées à leur point d'arrêt ; fin du plan.
+
 ## 3. Rootstocks d'essai du Mac (tâche 3)
 
 `essais/env-13-vierge` : regreffé pendant la préparation (§1.2). Les autres rootstocks de la liste
 d'ENV-72 (`env-9`, `env-11/{qemu,qemu-gra2,bout-en-bout/rootstock,f429zi,wl55jc1}`) sont à graine
-de l'ancien format (H7). Suite : PA-E16, question 4.
+de l'ancien format (H7) : laissés en l'état, sort au PA-E17 avec H7 (décision PA-E16). Tâche 3
+réduite à `env-13-vierge` : faite.
 
 ## 3bis. Contrôle du rapport VM (tâche 4)
 
-À faire après le `FIN-*`.
+`FIN-SUCCÈS REP8-1` ; branche `origin/espace-projet/ep-8-debian` 9cb7437 (un commit sur ca1a57c,
+465 fichiers : `rapports/ep-8-debian.md`, `rapports/ep-8-debian/`, `rapports/oracles/ep-8-debian/`).
+Comparaisons refaites au Mac sur les pièces poussées (`comparer-releves.py`, `--home-obtenu
+/home/lepton-user`) :
+
+| Critère | Relevé VM | Contrôle Mac |
+| --- | --- | --- |
+| C3 | `8-resume-env-{28,13,53}-debian/` | `écarts=1 / 2` ×3 : la seule variante D34 (`graft-update-resume.txt`, « point de montage ») ; `*-liens-final.txt` = `attendu/c3/trunk-liens.txt` ×3 |
+| C4 | `9-fixture-ep2/`, `9-pytest*.xml` | `écarts=0 / 118` ; pytest 699 / 0 échec / 0 erreur / 0 ignoré, aux deux passages |
+| C5 | `10-c5-projet/`, `10-c5-portable/`, `10-c5-ep7/` | `écarts=1 / 4`, `1 / 2` (ligne « hôte » seule) ; `écarts=1 / 194` (`coherent-lock-restore.out`, commit local) ; `resume.tsv` colonnes 1-3 = attendu |
+| C6 | `oracles/ep-8-debian/`, `12-bilan.txt` | `mklepton-empreintes.sha256` = Mac `ep-6-apres` ; contre `env-72-debian` : 7 lignes, toutes `kernel_mkconf.h` ; `comparer_R72-1=0 hors_debug=0` ×16 ; `empreintes.txt` différent ×16 : `__DATE__`/`__TIME__` (constat d'ENV-41, preuve à date figée d'EP-3) — au Mac aussi, `ep-3-avant` contre `ep-6-apres` : 16 différents |
+| C7 | `11-espace-diff.txt` | surcharge PA-E12 (4) ; défaut de la consigne (option (a)) |
+
+Rapport VM §10 : 10 écarts ou constats, dont trois défauts de consigne de ce chantier (D34 non
+listé au §8, attendu du §11 antérieur à PA-E12, métadonnées de `venv-test` non relevées) et un
+constat produit : `lepton.probeSerial` non déclaré dans `contributes.configuration` de
+l'extension 0.6.0. C9 fait après le commit (5 cibles supprimées, hors rapport, message `FIN-*`).
+
+**Conclusion** : EP-1 à EP-7 validées sur Debian 13.7 (C1 à C7, C9) ; C8 écarté.
 
 ## 4. Journal des messages (§2bis)
 
 | Heure | Type | Sens | Résumé | Remis |
 | --- | --- | --- | --- | --- |
+| 16:11:38 | ORDRE | Mac → VM | REP8-1, consigne `ep-8-debian.md` à ca1a57c (sha256 `6a6eb0d9…8200`, 674 lignes), à `debian-linux-vm [e665ff]` | envoyé (non confirmé) |
+| 16:13 | ACCUSÉ + QUESTION | VM → Mac | `bridge:session_01Fkeafxqsdm8AXyn1v6vrZS` (« debian-linux-vm ») ; second envoi (premier ECONNRESET) ; §5 conforme (empreintes, variables, `ls-remote` = Mac, `$U`/`$E13`/`$R53` 3889 liens noyau 0c2e43e, `$C5` 3059) ; Claude Code 2.1.331 (journal), 2.1.339 installé ; écart (1) : session ouverte avant l'étape 1 du §0, switch fait dans la session, non relancée ; QUESTION : continuer ou relancer | reçu |
+| 16:15 | RÉPONSE | Mac → VM | décision de l'utilisateur : continuer au §6 dans la session (écart (1) consigné) | envoyé |
+| 16:15 | AVANCEMENT | VM → Mac | §6 : vérifications conformes (noyau `$K` 0c2e43e → 4665d75, `SCION_REF` 0.6.4.0, `SCION_MIN_VERSION` (0, 6, 4, 0), vsix 0.6.0 `52c47e8a…070e`) ; lancement des trois installations | reçu |
+| 16:16 | AVANCEMENT | VM → Mac | §6 conforme : scion 0.6.4.0 (`gitops.cause`), lepton 0.5.1 (20 modules = dépôt), extension 0.5.4 → 0.6.0 ; constat : répertoire 0.5.4 laissé sous `~/.vscode-oss/extensions/` (comme 0.5.3 en R72-1) | reçu |
+| 16:16 | AVANCEMENT | VM → Mac | §7 : réglages utilisateur = R72-1 (2 règles) ; D1 refusé sans invite ; À REFUSER A1 | reçu |
+| 16:20 | AVANCEMENT | VM → Mac | §7 conforme : A1 refusé par l'utilisateur (relance par une formule libre, consignée) ; H1 refusé par le hook (premier lancement précédé de `date … ;`, relancé tel qu'écrit) ; cible et `essai-hook` absents, `env-28-debian` 3889 liens ; passage au §8 | reçu |
+| 16:20 | AVANCEMENT | VM → Mac | §8 : À CONFIRMER `seed-update` puis `graft-update` d'`env-28-debian` ; avant : 3889 liens, graine 15740f9 sur `original-tree` | reçu |
+| ≈ 16:19 | QUESTION | VM → Mac | §8 `env-28-debian` : tout conforme sauf résumé du `graft-update` `écarts=1 / 2` (variante git « point de montage », D34) ; (a) admettre ou (b) arrêter | reçu |
+| — | (décision) | utilisateur | D34 admis pour les trois rootstocks (option (a)) ; décision prise dans la session Mac (AskUserQuestion) et dans la session VM ; défaut de la consigne (classe connue depuis R66-1, non listée) | — |
+| ≈ 16:20 | AVANCEMENT | VM → Mac | À CONFIRMER `env-13-debian` | reçu |
+| ≈ 16:22 | AVANCEMENT | VM → Mac | `env-13-debian` = `env-28-debian` ; À CONFIRMER `env-53-debian` | reçu |
+| 16:24 | AVANCEMENT | VM → Mac | fin des invites de la VM jusqu'au push | reçu |
+| ≈ 16:26 | AVANCEMENT | VM → Mac | §8 conforme ×3 (D34 admis) ; liens 3899 = Mac, `CONFORME` ; `$C5` : check code 1 « ancien format » | reçu |
+| ≈ 16:31 | QUESTION | VM → Mac | §9 : fixture `écarts=0 / 118`, pytest 699 passed ; `pip show` donne lepton 0.1.0 dans `venv-test` (métadonnées éditables périmées ; `lepton.__version__` 0.5.1 importé depuis `$T`) ; (a) admettre ou (b) arrêter | reçu |
+| — | (décision) | utilisateur | §9 : décision prise dans la session VM, « il faut installer la dernière version 0.5.1 » (la question posée côté Mac a été interrompue) | — |
+| 17:17 | AVANCEMENT | VM → Mac | `venv-test/bin/python -m pip install -e $T` : lepton 0.1.0 → 0.5.1 (éditable), dépendances inchangées ; premier pytest gardé (`9-pytest-avant-reinstallation.xml`, 699 passed) ; pytest relancé | reçu |
+| 17:21 | AVANCEMENT | VM → Mac | §9 conforme (C4) : pytest second passage 699 passed (241 s), lepton 0.5.1 éditable ; fixture `écarts=0 / 118` ; passage au §10 | reçu |
+| 17:26 | AVANCEMENT | VM → Mac | §10 conforme (C5) : projet `écarts=1 / 4`, portable `écarts=1 / 2` (hôte seul), EP-7 `écarts=1 / 194` (commit local), `resume.tsv` 1-3 = Mac ; outils Debian : `gdb-multiarch`, `/usr/bin/clangd` ; §11 : gestes (a), (b), (c) demandés à l'utilisateur | reçu |
+| 17:53 | QUESTION | VM → Mac | §11 : (a), (b), (c) « ok » ; après `generate`, `tabSize` écrasé, `probeSerial` conservé ; diff au-delà de la ligne attendue : surcharge PA-E12 (4) sur 10 tâches et 10 lancements, inputs `choisirSonde` retirés ; constat : `lepton.probeSerial` non déclaré par l'extension (posé par le JSON) | reçu |
+| 17:53 | RÉPONSE | Mac → VM | décision de l'utilisateur (a) : C7 atteint, défaut de la consigne (attendu d'EP-4, sans PA-E12 (4)) ; continuer au §12 | envoyé |
+| 17:53 | AVANCEMENT | VM → Mac | §12 : `espace-projet/ep-8-debian` créée depuis ca1a57c ; `rejouer-oracle.sh` sur `env-53-debian` (hôte, 6 QEMU, 10 cartes) | reçu |
+| 17:57 | AVANCEMENT | VM → Mac | §12 conforme (C6) : « tout a réussi » ; host 7/7 ; bancs 20/20, 16/16, 19/19 ×2 ; `peripheriques` ×4 ; `net.ping_ftpd` ×6 ; mklepton = Mac `ep-6-apres` (7 lignes `kernel_mkconf.h` contre `env-72-debian`) ; `comparer_R72-1` = 0 ×16 ; trunk 3899 liens ; passage au §15 | reçu |
+| 17:59 | AVANCEMENT | VM → Mac | §15 : rapport `ep-8-debian.md`, pièces (4,2 Mo), oracle (2,8 Mo), 82 décisions, commit 9cb7437 sur `espace-projet/ep-8-debian` (non poussé) ; QUESTION push posée à l'utilisateur dans la VM | reçu |
+| 18:00 | AVANCEMENT | VM → Mac | accord de l'utilisateur dans la VM (« oui, pousse la branche ») ; À CONFIRMER `git push origin espace-projet/ep-8-debian` (9cb7437) | reçu |
+| 18:02 | FIN-SUCCÈS | VM → Mac | REP8-1 : C1 à C7 et C9 atteints, C8 écarté ; 9cb7437 poussé sur `origin/espace-projet/ep-8-debian` ; C9 fait après le commit (5 cibles supprimées) | reçu |
