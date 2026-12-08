@@ -170,7 +170,7 @@ sans clone hors plan (H13) ; lepton 0.5.1, extension inchangée (`STATUS.md` §D
 | fc33b58 | D42 : `_expected_clone`, `_prune_clone_dirs` dans `seed remove` d'un greffon sans clone ; tests D42 |
 | a1ae0eb | lepton 0.5.1 ; `EXIGENCES.md` §EP-7 ; `test_poste.py` (version) |
 
-Suite complète : 698 verts (680 + 18), `scripts/valider-schemas.sh` conforme. Tests écrits d'abord : 13 échecs sur la branche de départ (D41, D42), 5 tests de non-régression
+Suite complète : 698 verts (680 + 18), puis 699 après c5937ed (§6), `scripts/valider-schemas.sh` conforme. Tests écrits d'abord : 13 échecs sur la branche de départ (D41, D42), 5 tests de non-régression
 verts avant et après. `seed new` ne relève pas le trunk (rootstock neuf) : `finish` tient alors le
 trunk pour cohérent avant, et toute anomalie est « créée par l'opération ».
 
@@ -200,3 +200,28 @@ trunk pour cohérent avant, et toute anomalie est « créée par l'opération »
   opération faite ; trunk déjà incohérent avant elle … → greffon ep7lib sans clone : lepton seed
   remove ep7lib … » (dernière ligne `lepton:`, `lastMessage`), reproduit par le test
   `test_d41_incoherence_anterieure`.
+
+## 6. Essai VSCodium (utilisateur, 2026-12-08)
+
+Copie `essais/ep-7/vscodium/rs` (modèle incohérent, XML du projet retiré, graine hors du greffon
+projet), espace généré par lepton 0.5.1 ; lepton 0.5.1 de pipx (`lepton.path` vide :
+`~/.local/bin/lepton`), extension 0.6.0.
+
+1. **Cas d'ENV-68** (« importer un XML mklepton de référence dans le greffon projet »,
+   `~/lepton/trunk/sys/user/lepton-basic/etc/mkconf_tauon_basic_qemu_mps2.xml`) : conforme.
+   - Notification d'avertissement « opération faite ; trunk déjà incohérent avant elle, sans
+     anomalie nouvelle » + 3 liens + action `lepton seed remove ep7lib` ; code 1.
+   - Fichiers vérifiés par la session : `mkconf_ep7.xml`, `.boot`, `.init` dans le greffon projet,
+     liés dans le trunk ; graine → `sys/user/ep7/etc/mkconf_ep7.xml` ; XML = source à la réécriture
+     des chemins de `.boot` et `.init` près (= XML créé par `seed new`) ; 3 liens cassés, aucun
+     nouveau.
+   - Seconde notification : regreffe automatique de l'extension (`graft --path`, `watch.ts` l. 151)
+     sur les 3 fichiers nouveaux, même avis, code 1 ; avant EP-7 elle finissait aussi en code 1.
+   - **Constat** : dans le canal de sortie, l'avis précédait les lignes de sortie standard (stdout
+     tamponné dans un tube). Corrigé (PA-E15, décision de l'utilisateur) : `sys.stdout.flush()` dans
+     `cli._conclude` (c5937ed), test `test_d41_avis_en_derniere_ligne_dans_un_tube` (échec avant,
+     vert après). La notification, qui ne lit que stderr, n'était pas touchée.
+2. **D42** (« retirer un greffon », `library-ep7lib`, `--purge` ajouté par l'extension) : conforme.
+   `--purge sans objet`, `répertoire vide retiré : depots/lepton/library-ep7lib`, `trunk de nouveau
+   cohérent`, code 0 ; vérifié : `depots/lepton/` sans `library-ep7lib`, 0 lien cassé, 0 fichier
+   régulier, `ep7lib` absent de la graine, de la liste greffée et de `lepton-graine.json`.
