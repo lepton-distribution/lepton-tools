@@ -1,0 +1,6 @@
+scion: greffe partielle : 4 feuilles liées dans <P>/incoherent-dir-add/rs/trunk
+lepton: erreur: trunk incohérent après l'opération :
+  lien cassé : <P>/incoherent-dir-add/rs/trunk/sys/root/src/lib/ep7lib/ep7lib.c
+  lien cassé : <P>/incoherent-dir-add/rs/trunk/sys/root/src/lib/ep7lib/ep7lib.h
+  lien cassé : <P>/incoherent-dir-add/rs/trunk/sys/root/src/lib/ep7lib/lepton-greffon.json
+  → déplacer les fichiers réguliers dans le clone de leur greffon, puis lepton graft

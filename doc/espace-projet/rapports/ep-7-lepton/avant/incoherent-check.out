@@ -1,0 +1,4 @@
+trunk/sys/root/src/lib/ep7lib/ep7lib.c: lien cassé dans le trunk : lepton graft
+trunk/sys/root/src/lib/ep7lib/ep7lib.h: lien cassé dans le trunk : lepton graft
+trunk/sys/root/src/lib/ep7lib/lepton-greffon.json: lien cassé dans le trunk : lepton graft
+depots/lepton-seed/ep7/scion/.scion/lepton-graine.json: /bibliotheques/0: bibliotheque « ep7lib » non greffé (GRA-2)
