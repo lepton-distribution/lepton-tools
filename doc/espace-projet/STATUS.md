@@ -1,17 +1,18 @@
 # État du chantier « espace-projet »
 
 Source unique de l'état. Mis à jour en fin de chaque session (ORCHESTRATION §3).
-Dernière mise à jour : 2026-12-07 — EP-5 terminée : interface de sonde (noyau, `debug/openocd/`) composée
-avec la cible seule du BSP (`openocd_cible`), un lancement et une tâche « flasher » par sonde ; H9 traité
-(référence FTP dérivée du XML) ; lepton 0.4.0, noyau et 7 BSP publiés ; 4 cartes validées depuis VSCodium ;
-PA-E10 et PA-E11 clos.
+Dernière mise à jour : 2026-12-08 — EP-7 terminée : opération sur un trunk déjà incohérent (D41 : relevé
+avant, avis « opération faite ; trunk déjà incohérent avant elle » en fin de commande, code 1 ; anomalie
+créée distinguée ; action selon l'anomalie) et répertoire vide d'un greffon retiré sans clone (D42) ;
+lepton 0.5.1 publié ; essai VSCodium conforme ; PA-E14 et PA-E15 clos ; hors-plan H13.
 
 ## Prochaine action
 
-EP-7 (`etapes/EP-7-lepton-trunk-incoherent.md`, D41 et D42), dans une nouvelle session, par la skill
-`espace-projet-session`. Vérifier d'abord que `main` = `origin/main` (1fc6d11 puis le commit de
-passation) dans lepton-tools, que le clone noyau de `<ROOTSTOCK>` est sur `master` 4665d75 et le BSP
-`nucleo-wl55jc1` sur `master` deb2da4, et que `lepton --version` donne 0.5.0.
+EP-8 (`etapes/EP-8-validation-debian.md`, validation Debian groupée d'EP-1 à EP-7), dans une nouvelle
+session, par la skill `espace-projet-session`. Vérifier d'abord que `main` = `origin/main` (fusion
+d'`espace-projet/ep-7` puis le commit de passation) dans lepton-tools et que `lepton --version` donne
+0.5.1 ; relire l'état laissé sur la VM (prérequis du fichier d'étape) avant d'écrire la consigne
+(PA-E16).
 
 ## Étapes
 
@@ -25,7 +26,7 @@ passation) dans lepton-tools, que le clone noyau de `<ROOTSTOCK>` est sur `maste
 | EP-4 | `lepton generate` portable et fichier de poste | terminée (2026-12-03) | lepton-tools `espace-projet/ep-4` (depuis `main` f8ac507 ; fusionnée `--no-ff` dans `main`, poussée) ; greffon `lepton-original-tree-project` : `espace-projet/ep-4` (faite dans la copie d'essai, rapatriée par `fetch`) fusionnée `--no-ff` dans `master` (2d7ed5b), poussée | `handoff/ep-4.md` |
 | EP-5 | Débogage : serveur et interface par configuration | terminée (2026-12-07) | lepton-tools `espace-projet/ep-5` (depuis `main` 3eb3592 ; fusionnée `--no-ff` dans `main`, poussée) ; noyau et 7 BSP : `espace-projet/ep-5` (faite dans la copie d'essai, rapatriée par `fetch`) fusionnée `--no-ff` dans `master`, poussée | `handoff/ep-5.md` |
 | EP-6 | Sondes par carte | terminée (2026-12-07) | lepton-tools `espace-projet/ep-6` (depuis `main` 98afad1 ; fusionnée `--no-ff` dans `main`, poussée) ; noyau et BSP `nucleo-wl55jc1` : `espace-projet/ep-6` (faite dans la copie d'essai, rapatriée par `fetch`) fusionnée `--no-ff` dans `master`, poussée | `handoff/ep-6.md` |
-| EP-7 | lepton : trunk déjà incohérent, répertoire vide (D41, D42) | en cours (depuis le 2026-12-08) | lepton-tools `espace-projet/ep-7` (depuis `main` 1319fa1) | |
+| EP-7 | lepton : trunk déjà incohérent, répertoire vide (D41, D42) | terminée (2026-12-08) | lepton-tools `espace-projet/ep-7` (depuis `main` 1319fa1 ; fusionnée `--no-ff` dans `main`, poussée) | `handoff/ep-7.md` |
 | EP-8 | Validation Debian groupée | à faire | | |
 
 Statuts possibles : à faire, en cours, bloquée (raison), terminée (date), abandonnée (décision).
@@ -62,7 +63,7 @@ section.
 | Greffon `lepton-original-tree-project` | — | EP-3 : `master` **4e48148**, créé et poussé le 2026-12-03 (public, MPL-2.0) ; EP-4 : `master` **2d7ed5b** (manifeste 1.0.1, `.gitignore`, `.scion.ignored.grafted`), poussé le 2026-12-03 |
 | Clone noyau | `master` 0c2e43e | EP-6 : `master` **4665d75** (`LEPTON_POSTE_SONDES`, `LEPTON_BOARD_PROBE_SERIALS`), poussé le 2026-12-07 ; EP-5 : `master` **4b908d2** (interfaces `debug/openocd/sonde-*.cfg`, `openocd_cible` et `LEPTON_BOARD_PROBE` dans le lecteur, H9), poussé le 2026-12-07 ; EP-2 : `master` **8195cfd** (`SCION_REF` 0.6.4.0), poussé le 2026-12-03 ; EP-3 : `master` **aaf650f** (15 fichiers repris, `tauon-basic` à 36 fichiers), poussé le 2026-12-03 ; aucun tag, `ver.h` 4.10.0.2 |
 | scion | 0.6.3.4 (Mac) | EP-2 : **0.6.4.0** ; pipx réinstallé depuis le tag le 2026-12-03, 10 modules identiques ; `SCION_REF` 0.6.4.0 (lepton-tools, noyau) ; `SCION_MIN_VERSION` (0, 6, 2, 0), relevé en EP-4 à **(0, 6, 4, 0)** ; VM : non installé (EP-8) |
-| lepton | 0.1.0 | EP-6 : **0.5.0** (cartes du fichier de poste, `lepton probe`, `.lepton/sondes.cmake`, choix au lancement) ; pipx réinstallé depuis `main` le 2026-12-07. EP-5 : **0.4.0** (`openocd_cible`, `sonde` en liste, lancement et tâche par sonde) ; pipx réinstallé depuis `main` le 2026-12-07. EP-4 : **0.3.0** (espace portable, fichier de poste, `lepton poste init`) ; pipx réinstallé depuis `main` le 2026-12-03. EP-3 : **0.2.1** (`--mkconf` et `seed mkconf import` depuis le trunk d'un autre rootstock) ; pipx réinstallé depuis `main` le 2026-12-03. EP-1 : **0.2.0** (greffon de type `projet`, ancien format refusé) ; pipx réinstallé depuis `espace-projet/ep-1` c1aa189 le 2026-11-27, 18 modules, modèles et schémas identiques au dépôt |
+| lepton | 0.1.0 | EP-7 : **0.5.1** (trunk déjà incohérent : avis de fin de commande, D41 ; répertoire vide retiré, D42) ; pipx réinstallé depuis `main` le 2026-12-08. EP-6 : **0.5.0** (cartes du fichier de poste, `lepton probe`, `.lepton/sondes.cmake`, choix au lancement) ; pipx réinstallé depuis `main` le 2026-12-07. EP-5 : **0.4.0** (`openocd_cible`, `sonde` en liste, lancement et tâche par sonde) ; pipx réinstallé depuis `main` le 2026-12-07. EP-4 : **0.3.0** (espace portable, fichier de poste, `lepton poste init`) ; pipx réinstallé depuis `main` le 2026-12-03. EP-3 : **0.2.1** (`--mkconf` et `seed mkconf import` depuis le trunk d'un autre rootstock) ; pipx réinstallé depuis `main` le 2026-12-03. EP-1 : **0.2.0** (greffon de type `projet`, ancien format refusé) ; pipx réinstallé depuis `espace-projet/ep-1` c1aa189 le 2026-11-27, 18 modules, modèles et schémas identiques au dépôt |
 | Extension Lepton | 0.5.4 | EP-6 : **0.6.0** (`lepton.choisirSonde`) ; `extension/dist/lepton-0.6.0.vsix`, installé le 2026-12-07. EP-4 : **0.5.6** (`${workspaceFolder}` de `--compile-commands-dir` développé, réglages `lepton.poste.*`) ; `extension/dist/lepton-0.5.6.vsix`, installé le 2026-12-03. EP-1 : **0.5.5** (libellé de `seed mkconf import`, PA-E3) ; `extension/dist/lepton-0.5.5.vsix`, installé par `codium --install-extension … --force` le 2026-11-27 ; VM : non installé (EP-8) |
 | git | Mac 2.50.1 ; VM Debian 2.47.3 | |
 | Claude Code | Mac 2.1.331 (`CADRAGE.md`) ; `claude --version` : 2.1.332 le 2026-11-25 | |
@@ -113,6 +114,7 @@ C1 à C10 (utilisateur, 2026-11-25) : `CADRAGE.md` §5, non recopiées.
 | PA-E13 (flash) | 2026-12-07 | Écriture flash autorisée (flash interne, OpenOCD `program … verify reset exit`) des binaires de `essais/ep-6-copie` sur NUCLEO-F429ZI, STM32F746G-DISCO, NUCLEO-WL55JC1 A et B, SAMD21 Xplained Pro, branchées ensemble. Installation pour l'essai : lepton 0.5.0 par `pipx install --force` depuis `espace-projet/ep-6` (depuis `main` après fusion), extension 0.6.0 (`codium --install-extension … --force`). Validation partagée : ligne de commande par la session (liste, tâches « flasher », cible `flash`, radio), VSCodium par l'utilisateur (un lancement par carte, choix au lancement et mémorisation). | utilisateur, sur recommandation de la session |
 | PA-E13 (publication) | 2026-12-07 | Validation réussie (rapport §6). Publication autorisée : branches `espace-projet/ep-6` de la copie rapatriées (fetch) dans les clones réels du noyau et du BSP `nucleo-wl55jc1`, fusion `--no-ff` dans `master`, fusion `--no-ff` dans `main` de lepton-tools, push des trois ; lepton réinstallé par pipx depuis `main`. Manifeste `nucleo-wl55jc1` 1.2.0. Copie `essais/ep-6-copie` supprimée après rapatriement. Espace du rootstock réel régénéré par lepton 0.5.0, sans carte déclarée. | utilisateur, sur recommandation de la session |
 | PA-E14 | 2026-12-08 | Propositions recommandées de `rapports/ep-7-lepton.md` §2 retenues toutes : (1) D41, option (b) : relevé du trunk au début de chaque commande qui passe par `finish`, avertissement s'il est incohérent, opération menée à son terme si elle n'ajoute aucune anomalie, puis dernière ligne « opération faite ; trunk déjà incohérent avant elle » et **code 1** ; anomalie nouvelle : erreur « opération faite, mais elle a rendu le trunk incohérent », code 1, suite sautée ; réparation : « trunk de nouveau cohérent », code 0 ; action selon l'anomalie (greffon sans clone → `lepton seed remove`), aussi dans `check` ; trunk cohérent : messages et codes inchangés ; (2) D42 : `seed remove` d'un greffon sans clone retire, par `rmdir` seul, le répertoire attendu du clone et ses parents vides jusqu'à `depots/` exclu, et le dit ; non vide : laissé, dit ; (3) `seed lock --restore` sans clone : hors plan H13 ; (4) lepton **0.5.1**, extension inchangée. | utilisateur, sur recommandation de la session |
+| PA-E15 | 2026-12-08 | Propositions de `rapports/ep-7-lepton.md` (§4, §5) retenues : essai VSCodium par l'utilisateur avant publication (lepton 0.5.1 installé par `pipx install --force` depuis `espace-projet/ep-7`, depuis `main` après fusion ; copie `essais/ep-7/vscodium/rs`, cas d'ENV-68) ; essais de l'étape (`essais/ep-7`, journaux, `~/tmp-pytest/ep-7*`) supprimés en fin de session par `scripts/supprimer-essai.sh` ; publication (PA-P) : fusion `--no-ff` d'`espace-projet/ep-7` dans `main` après le commit de fin de session, push de `main` ; `doc/devenv/HORS-PLAN.md` D41 et D42 annotés. | utilisateur, sur recommandation de la session |
 ## Journal
 
 - 2026-11-25 — `CADRAGE.md` écrit (claude.ai, deux sessions de réflexion). Session Claude Code :
@@ -229,3 +231,14 @@ C1 à C10 (utilisateur, 2026-11-25) : `CADRAGE.md` §5, non recopiées.
   radio A→B, lancements par carte, choix au lancement et mémorisation, non-régression une carte.
   Publication : lepton-tools `main` 1fc6d11, noyau 4665d75, BSP wl55jc1 deb2da4 ; pipx 0.5.0 depuis
   `main` ; espace réel régénéré (sans carte), `check` 0 ; copie supprimée. Hors-plan H11, H12.
+- 2026-12-08 — EP-7. Audit (`rapports/ep-7-lepton.md` §1 ; script `ep-7-lepton/audit.sh`, rootstock de
+  projet `ep7` créé par `seed new` depuis `~/lepton`, modèles cohérent et incohérent, 32 cas) : D41
+  confirmé sur 9 commandes (opération faite, code 1, suite sautée, action fausse), `seed add` et
+  `seed replace` réparent par reclonage ; D42 : parent créé par `scion seed-clone`, laissé par un
+  retrait sans `--purge` ; constat `seed lock --restore` sans clone (code 2) → H13. PA-E14 :
+  recommandations retenues. Tests d'abord (13 échecs), puis D41 (03b3da7), D42 (fc33b58), lepton 0.5.1
+  et `EXIGENCES.md` §EP-7 (a1ae0eb). Essai après : trunk cohérent 45/45 relevés identiques, incohérent :
+  messages attendus, codes et états inchangés hors D42. Essai VSCodium (utilisateur) conforme ; constat
+  d'ordre dans le canal de sortie corrigé (c5937ed, PA-E15). `pytest` 699 verts (680 + 19) ; `valider-schemas.sh`
+  conforme. Publication : fusion `--no-ff` dans `main`, push, pipx depuis `main` ; essais supprimés ;
+  `doc/devenv/HORS-PLAN.md` D41, D42 annotés.
