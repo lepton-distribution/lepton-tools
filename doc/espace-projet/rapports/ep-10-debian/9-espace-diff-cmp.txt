@@ -1,0 +1,53 @@
+32d31
+< <       }
+78a78
+> <       }
+80,81d79
+< >           "adapter serial EP10-ESSAI",
+< <           "adapter serial ${input:lepton-sonde-nucleo-f429zi-stlink}",
+83,84d80
+< <           "echo \"Lepton : sonde ${input:lepton-sonde-nucleo-f429zi-stlink} (choisie au lancement)\"",
+< >           "adapter serial EP10-ESSAI",
+86,87d81
+< <           "-c",
+< <           "echo \"Lepton : sonde ${input:lepton-sonde-nucleo-f439zi-stlink} (choisie au lancement)\"",
+89c83
+< <           "adapter serial ${input:lepton-sonde-nucleo-f439zi-stlink}",
+---
+> <           "echo \"Lepton : sonde ${input:lepton-sonde-nucleo-f429zi-stlink} (choisie au lancement)\"",
+90a85,86
+> <           "adapter serial ${input:lepton-sonde-nucleo-f429zi-stlink}",
+> >           "adapter serial EP10-ESSAI",
+94a91
+> <           "echo \"Lepton : sonde ${input:lepton-sonde-nucleo-f439zi-stlink} (choisie au lancement)\"",
+95a93,94
+> <           "adapter serial ${input:lepton-sonde-nucleo-f439zi-stlink}",
+> >           "adapter serial EP10-ESSAI",
+96a96
+> <           "-c",
+100,101d99
+< >           "adapter serial EP10-ESSAI",
+< <           "adapter serial ${input:lepton-sonde-stm32f746g-disco-stlink}",
+102a101,102
+> <           "adapter serial ${input:lepton-sonde-stm32f746g-disco-stlink}",
+> >           "adapter serial EP10-ESSAI",
+108,109d107
+< >           "adapter serial EP10-ESSAI",
+< <           "adapter serial ${input:lepton-sonde-samd21-xplained-pro-cmsis-dap}",
+111c109
+< <           "echo \"Lepton : sonde ${input:lepton-sonde-nucleo-wl55jc1-stlink} (choisie au lancement)\"",
+---
+> <           "adapter serial ${input:lepton-sonde-samd21-xplained-pro-cmsis-dap}",
+113,114d110
+< <           "adapter serial ${input:lepton-sonde-nucleo-wl55jc1-stlink}",
+< <           "-c",
+116c112
+< >           "adapter serial EP10-ESSAI",
+---
+> <           "-c",
+117a114,115
+> >           "adapter serial EP10-ESSAI",
+> <           "echo \"Lepton : sonde ${input:lepton-sonde-nucleo-wl55jc1-stlink} (choisie au lancement)\"",
+118a117,118
+> <           "adapter serial ${input:lepton-sonde-nucleo-wl55jc1-stlink}",
+> >           "adapter serial EP10-ESSAI",

@@ -1,0 +1,190 @@
+
+> lepton@0.6.1 test
+> tsc -p . && node --test out/test/*.test.js
+
+TAP version 13
+# Subtest: événements regroupés et dédoublonnés, délai relancé à chaque ajout
+ok 1 - événements regroupés et dédoublonnés, délai relancé à chaque ajout
+  ---
+  duration_ms: 277.490024
+  ...
+# Subtest: file : une tâche à la fois, dans l'ordre, malgré un échec
+ok 2 - file : une tâche à la fois, dans l'ordre, malgré un échec
+  ---
+  duration_ms: 44.352887
+  ...
+# Subtest: --compile-commands-dir lu dans clangd.arguments
+ok 3 - --compile-commands-dir lu dans clangd.arguments
+  ---
+  duration_ms: 0.582965
+  ...
+# Subtest: ${workspaceFolder} et ${workspaceFolder:nom} développés, chemin normalisé
+ok 4 - ${workspaceFolder} et ${workspaceFolder:nom} développés, chemin normalisé
+  ---
+  duration_ms: 0.617218
+  ...
+# Subtest: répertoires de construction d'une base compile_commands.json
+ok 5 - répertoires de construction d'une base compile_commands.json
+  ---
+  duration_ms: 0.668292
+  ...
+# Subtest: D24 : lot en attente filtré (refresh : greffons qui ne sont plus observés)
+ok 6 - D24 : lot en attente filtré (refresh : greffons qui ne sont plus observés)
+  ---
+  duration_ms: 50.952435
+  ...
+# Subtest: D24 : chemin sous une racine (la racine elle-même comprise, pas un préfixe de nom)
+ok 7 - D24 : chemin sous une racine (la racine elle-même comprise, pas un préfixe de nom)
+  ---
+  duration_ms: 0.932794
+  ...
+# Subtest: D24 : racines séparées des autres chemins (racines de tous les greffons observés jusqu'ici)
+ok 8 - D24 : racines séparées des autres chemins (racines de tous les greffons observés jusqu'ici)
+  ---
+  duration_ms: 0.90991
+  ...
+# Subtest: D24 : clone supprimé hors de lepton = racine absente d'un greffon encore greffé
+ok 9 - D24 : clone supprimé hors de lepton = racine absente d'un greffon encore greffé
+  ---
+  duration_ms: 1.058679
+  ...
+# Subtest: chaînes du code : traduites en français, aucune traduction orpheline
+ok 10 - chaînes du code : traduites en français, aucune traduction orpheline
+  ---
+  duration_ms: 9.680057
+  ...
+# Subtest: package.json : toute clé %…% définie en anglais et en français
+ok 11 - package.json : toute clé %…% définie en anglais et en français
+  ---
+  duration_ms: 1.469815
+  ...
+# Subtest: répertoires : chaînes sans fichier compactées, tri, chemin complet conservé
+ok 12 - répertoires : chaînes sans fichier compactées, tri, chemin complet conservé
+  ---
+  duration_ms: 23.91454
+  ...
+# Subtest: résumé git : branche, commit, fichiers modifiés ; vide sans commit
+ok 13 - résumé git : branche, commit, fichiers modifiés ; vide sans commit
+  ---
+  duration_ms: 0.35441
+  ...
+# Subtest: arguments, répertoire de travail et code de retour transmis
+ok 14 - arguments, répertoire de travail et code de retour transmis
+  ---
+  duration_ms: 46.513945
+  ...
+# Subtest: exécutable absent : code 2 et message (mis en forme par l'appelant)
+ok 15 - exécutable absent : code 2 et message (mis en forme par l'appelant)
+  ---
+  duration_ms: 12.475176
+  ...
+# Subtest: annulation : SIGINT, code 130
+ok 16 - annulation : SIGINT, code 130
+  ---
+  duration_ms: 5021.401778
+  ...
+# Subtest: résolution de l'exécutable
+ok 17 - résolution de l'exécutable
+  ---
+  duration_ms: 1.464492
+  ...
+# Subtest: D23 : lepton.path, `~`, `~<utilisateur courant>` et `${userHome}` développés
+ok 18 - D23 : lepton.path, `~`, `~<utilisateur courant>` et `${userHome}` développés
+  ---
+  duration_ms: 0.516237
+  ...
+# Subtest: D23 : `~<autre compte>` reconnu (message d'introuvable précisé)
+ok 19 - D23 : `~<autre compte>` reconnu (message d'introuvable précisé)
+  ---
+  duration_ms: 0.327502
+  ...
+# Subtest: D31 : chemin saisi ouvert comme lepton le lit (`~`, relatif au rootstock)
+ok 20 - D31 : chemin saisi ouvert comme lepton le lit (`~`, relatif au rootstock)
+  ---
+  duration_ms: 1.0599
+  ...
+# Subtest: JSON de lepton : lu, ou undefined
+ok 21 - JSON de lepton : lu, ou undefined
+  ---
+  duration_ms: 2.123632
+  ...
+# Subtest: entrée standard transmise (check --stdin)
+ok 22 - entrée standard transmise (check --stdin)
+  ---
+  duration_ms: 16.442059
+  ...
+# Subtest: portée d'une anomalie : situation de lepton, ligne entière, première ligne
+ok 23 - portée d'une anomalie : situation de lepton, ligne entière, première ligne
+  ---
+  duration_ms: 0.562569
+  ...
+# Subtest: texte d'un diagnostic : emplacement en tête, numéro de ligne de xmllint retiré si situé
+ok 24 - texte d'un diagnostic : emplacement en tête, numéro de ligne de xmllint retiré si situé
+  ---
+  duration_ms: 0.328795
+  ...
+# Subtest: sortie JSON de check lue telle quelle
+ok 25 - sortie JSON de check lue telle quelle
+  ---
+  duration_ms: 0.28076
+  ...
+# Subtest: probeListArgs : filtre du type de sonde du BSP
+ok 26 - probeListArgs : filtre du type de sonde du BSP
+  ---
+  duration_ms: 0.606857
+  ...
+# Subtest: soleProbe : aucune → null, une → son numéro, plusieurs → liste
+ok 27 - soleProbe : aucune → null, une → son numéro, plusieurs → liste
+  ---
+  duration_ms: 0.697839
+  ...
+# Subtest: suggestCardName : nom du BSP, suffixé s'il est pris
+ok 28 - suggestCardName : nom du BSP, suffixé s'il est pris
+  ---
+  duration_ms: 0.521392
+  ...
+# Subtest: probeSetArgs : carte nouvelle, ou BSP ajouté à la carte qui nomme déjà la sonde
+ok 29 - probeSetArgs : carte nouvelle, ou BSP ajouté à la carte qui nomme déjà la sonde
+  ---
+  duration_ms: 0.43603
+  ...
+# Subtest: toute commande de package.json est enregistrée dans src/
+ok 30 - toute commande de package.json est enregistrée dans src/
+  ---
+  duration_ms: 4.861149
+  ...
+# Subtest: dist/ : un seul .vsix, celui de la version de package.json
+ok 31 - dist/ : un seul .vsix, celui de la version de package.json
+  ---
+  duration_ms: 0.518722
+  ...
+# Subtest: lepton.probeSerial déclaré (H14, EP-9) : chaîne, portée window, motif de lepton generate
+ok 32 - lepton.probeSerial déclaré (H14, EP-9) : chaîne, portée window, motif de lepton generate
+  ---
+  duration_ms: 0.698982
+  ...
+# Subtest: chemin du clone ramené au lien du trunk, s'il existe
+ok 33 - chemin du clone ramené au lien du trunk, s'il existe
+  ---
+  duration_ms: 2.624212
+  ...
+# Subtest: message DAP : source et sources réécrits, le reste intact
+ok 34 - message DAP : source et sources réécrits, le reste intact
+  ---
+  duration_ms: 1.754023
+  ...
+# Subtest: clé projetée (ENV-41) : fichier du clone tiers ramené par la table, sans préfixe commun
+ok 35 - clé projetée (ENV-41) : fichier du clone tiers ramené par la table, sans préfixe commun
+  ---
+  duration_ms: 0.348573
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7073.867634
+code=0

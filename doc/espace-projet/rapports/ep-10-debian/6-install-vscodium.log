@@ -1,0 +1,71 @@
+
+== Hôte
+  Linux x86_64 → debian (linux-x64)
+
+== Chaîne de construction (install-debian.sh du noyau)
+  sautée (--skip-toolchain)
+
+== scion 0.6.4.0
+  déjà installé (/home/lepton-user/.local/bin/scion)
+
+== VSCodium 1.135.06055
+  déjà installé
+
+== Commande codium
+  /usr/bin/codium
+
+== Extensions (/home/lepton-user/lepton-tools-dev/lepton-tools/scripts/extensions.lst)
+  llvm-vs-code-extensions.vscode-clangd@0.6.0 : déjà installée
+  ms-vscode.cmake-tools@1.24.42 : déjà installée
+  mcu-debug.debug-tracker-vscode@0.0.15 : déjà installée
+  mcu-debug.memory-view@0.0.29 : déjà installée
+  mcu-debug.rtos-views@0.0.16 : déjà installée
+  mcu-debug.peripheral-viewer@1.6.4 : déjà installée
+  marus25.cortex-debug@1.13.0-pre6 : déjà installée
+  vadimcn.vscode-lldb@1.12.3 : déjà installée (paquet linux-x64)
+  redhat.vscode-xml@0.29.3 : déjà installée
+  anthropic.claude-code@2.1.300 : déjà installée
+  ms-ceintl.vscode-language-pack-fr@1.131.0 : déjà installée
+
+== Extension Lepton (/home/lepton-user/lepton-tools-dev/lepton-tools/extension/dist)
+  lepton-distribution.lepton : 0.6.0 → 0.6.1
+Installing extensions...
+Extension 'lepton-0.6.1.vsix' was successfully installed.
+(node:762582) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `codium --trace-deprecation ...` to show where the warning was created)
+
+== Réglages utilisateur (/home/lepton-user/.config/VSCodium/User/settings.json)
+  déjà conformes
+
+== Langue de VSCodium (/home/lepton-user/.vscode-oss/argv.json)
+  locale fr : déjà réglée
+
+== lepton (/home/lepton-user/lepton-tools-dev/lepton-tools)
+creating virtual environment...
+determining package name from '/home/lepton-user/lepton-tools-dev/lepton-tools'...
+creating virtual environment...
+installing lepton from spec '/home/lepton-user/lepton-tools-dev/lepton-tools'...
+done! ✨ 🌟 ✨
+Installing to existing venv 'lepton'
+  installed package lepton 0.5.1, installed using Python 3.13.5
+  These apps are now globally available
+    - lepton
+
+== Bilan
+  VSCodium     1.135.06055
+               anthropic.claude-code@2.1.300
+               lepton-distribution.lepton@0.6.1
+               llvm-vs-code-extensions.vscode-clangd@0.6.0
+               marus25.cortex-debug@1.13.0-pre6
+               mcu-debug.debug-tracker-vscode@0.0.15
+               mcu-debug.memory-view@0.0.29
+               mcu-debug.peripheral-viewer@1.6.4
+               mcu-debug.rtos-views@0.0.16
+               ms-ceintl.vscode-language-pack-fr@1.131.0
+               ms-vscode.cmake-tools@1.24.42
+               redhat.vscode-xml@0.29.3
+               vadimcn.vscode-lldb@1.12.3
+  scion        scion version: 0.6.4.0
+  lepton       lepton 0.5.1
+  changements  2
+code=0
