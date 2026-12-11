@@ -124,3 +124,46 @@ def test_fichier_nomme_absent_de_l_attendu(tmp_path):
     mac = ecrire(tmp_path / "a", {"x": "1\n"})
     vm = ecrire(tmp_path / "o", {"x": "1\n"})
     assert lancer(str(mac), str(vm), "z").returncode == 2
+
+
+def ecrire_octets(d: Path, nom: str, octets: bytes) -> Path:
+    d.mkdir(parents=True, exist_ok=True)
+    (d / nom).write_bytes(octets)
+    return d
+
+
+def test_octet_utf8_coupe_avec_ecart(tmp_path):
+    """H15 (EP-9, PA-E18) : un caractère UTF-8 coupé (`cut -c`, `resume.tsv` d'EP-7) ne doit pas
+    arrêter le script ; l'octet invalide est affiché `\\xNN`, la sortie reste de l'UTF-8 valide
+    quelle que soit la locale (`lancer()` la décode strictement)."""
+    mac = ecrire_octets(tmp_path / "a", "r.tsv", "ligne é\n".encode() + b"abc\xc3\n")
+    vm = ecrire_octets(tmp_path / "o", "r.tsv", "ligne é\n".encode() + b"abd\xc3\n")
+    p = lancer(str(mac), str(vm))
+    assert p.returncode == 1, p.stderr
+    assert p.stderr == ""
+    assert "r.tsv\técart" in p.stdout
+    assert "-abc\\xc3\n" in p.stdout and "+abd\\xc3\n" in p.stdout and " ligne é\n" in p.stdout
+    assert p.stdout.endswith("écarts=1 / 1\n")
+
+
+def test_octet_utf8_coupe_identique(tmp_path):
+    """H15 : comparaison exacte à l'octet, octet invalide compris."""
+    mac = ecrire_octets(tmp_path / "a", "r.tsv", b"abc\xc3\n")
+    vm = ecrire_octets(tmp_path / "o", "r.tsv", b"abc\xc3\n")
+    autre = ecrire_octets(tmp_path / "o2", "r.tsv", b"abc\xc4\n")
+    p = lancer(str(mac), str(vm))
+    assert p.returncode == 0 and "r.tsv\tidentique" in p.stdout and "écarts=0 / 1" in p.stdout
+    assert lancer(str(mac), str(autre)).returncode == 1
+
+
+def test_exception_imprevue_code_2(tmp_path):
+    """H15 (PA-E18) : un arrêt imprévu sort en code 2 (erreur), jamais en code 1 (écart)."""
+    mac = ecrire(tmp_path / "a", {"x": "1\n"})
+    vm = ecrire(tmp_path / "o", {"x": "2\n"})
+    (vm / "x").chmod(0)
+    try:
+        p = lancer(str(mac), str(vm))
+    finally:
+        (vm / "x").chmod(0o644)
+    assert p.returncode == 2, (p.returncode, p.stderr)
+    assert "erreur" in p.stderr and "Traceback" not in p.stderr

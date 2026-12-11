@@ -11,8 +11,10 @@ homonyme d'<obtenu>. Les deux textes sont d'abord normalisés :
      `<HOME/../..>`… : chaque côté a son propre HOME (--home-attendu, --home-obtenu). Les relevés
      ont déjà `<HOME>` à la place du HOME ; seuls ses ancêtres (`/Users`, `/home`) restent.
 Écrit une ligne par fichier (« identique », « écart », « absent »), le diff des écarts, puis
-`écarts=<n> / <total>`.
-Codes : 0 sans écart, 1 au moins un écart, 2 erreur d'usage.
+`écarts=<n> / <total>`. La comparaison est exacte à l'octet ; à l'affichage, un octet qui n'est pas
+de l'UTF-8 valide (caractère coupé par `cut -c`) est écrit `\\xNN` : la sortie est de l'UTF-8 valide
+quelle que soit la locale (H15, EP-9).
+Codes : 0 sans écart, 1 au moins un écart, 2 erreur d'usage ou arrêt imprévu (message sur stderr).
 Règle d'ORCHESTRATION §2bis (« Règles des consignes VM », ENV-62, PA-111).
 """
 
@@ -82,6 +84,12 @@ def lire(p: Path) -> str:
     return p.read_bytes().decode("utf-8", errors="surrogateescape")
 
 
+def affichable(texte: str) -> str:
+    """H15 (EP-9, PA-E18) : octets invalides (`surrogateescape` de `lire()`, ou nom de fichier) rendus
+    `\\xNN` ; tout autre caractère inchangé."""
+    return texte.encode("utf-8", "surrogateescape").decode("utf-8", "backslashreplace")
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(add_help=True, description=__doc__.splitlines()[0])
     ap.add_argument("--home-attendu", help="HOME de l'hôte qui a produit <attendu>")
@@ -101,19 +109,19 @@ def main(argv: list[str]) -> int:
     for nom in noms:
         pa, po = a.attendu / nom, a.obtenu / nom
         if not pa.is_file():
-            print(f"erreur : {pa} absent", file=sys.stderr)
+            print(affichable(f"erreur : {pa} absent"), file=sys.stderr)
             return 2
         if not po.is_file():
-            print(f"{nom}\tabsent")
+            print(affichable(f"{nom}\tabsent"))
             ecarts += 1
             continue
         ta, to = normaliser(lire(pa), a.home_attendu), normaliser(lire(po), a.home_obtenu)
         if ta == to:
-            print(f"{nom}\tidentique")
+            print(affichable(f"{nom}\tidentique"))
             continue
         ecarts += 1
-        print(f"{nom}\técart")
-        sys.stdout.writelines(difflib.unified_diff(
+        print(affichable(f"{nom}\técart"))
+        sys.stdout.writelines(affichable(ligne) for ligne in difflib.unified_diff(
             ta.splitlines(keepends=True), to.splitlines(keepends=True),
             f"attendu/{nom}", f"obtenu/{nom}"))
     print(f"écarts={ecarts} / {len(noms)}")
@@ -121,4 +129,9 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except Exception as e:  # H15 (PA-E18) : un arrêt imprévu ne doit pas sortir en code 1 (« écart »)
+        sys.stdout.flush()
+        print(affichable(f"erreur : arrêt imprévu : {type(e).__name__} : {e}"), file=sys.stderr)
+        sys.exit(2)
