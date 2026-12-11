@@ -96,9 +96,65 @@ d'`espace-projet/ep-10`, envoi de `REP10-1` accordés (`STATUS.md` §Décisions)
 
 ## 3. Contrôle du rapport VM (tâche 3)
 
-À faire après le `FIN-*`.
+Fait après `FIN-SUCCÈS REP10-1`, sur les pièces poussées (`origin/espace-projet/ep-10-debian`
+3482f33, extraites par `git archive` dans le répertoire temporaire de la session).
+
+| Critère | Contrôle Mac | Résultat |
+| --- | --- | --- |
+| Périmètre | `git diff --name-only 80a397d origin/espace-projet/ep-10-debian` | 19 fichiers, tous sous `rapports/ep-10-debian*` ; aucun autre changement |
+| C1 | `5-ls-remote.txt` contre `ep-10-mac/ls-remote-mac.txt` ; `6-install-vscodium.log` | identiques ; `sautée (--skip-toolchain)`, scion « déjà installé », `0.6.0 → 0.6.1`, `code=0` ; lepton réinstallé (`installed package lepton 0.5.1`), `changements 2` (§3.0) |
+| C2 | `9-generate.log` ; `9-espace-diff.txt` contre `attendu/c2-espace-diff.txt` | `code=0`, `adapter serial EP10-ESSAI` sur les 10 configurations ; 144 `<` / 21 `>` des deux côtés ; lignes changées identiques en multiensemble ; lignes `>` dans le même ordre ; lignes `<` réparties autrement entre blocs (GNU diff contre diff de macOS, lignes répétées) : écart de forme de la consigne, contenu conforme |
+| C3 | `7-pytest.xml`, `7-pytest-c.xml` ; `7-h15*.out` contre `attendu/h15-cas-reel.out` | 702 / 0 / 0 / 0 et **mêmes 702 tests (noms) que le Mac** ; 16 / 0 en `C` ; `code=1` ×2 ; sorties identiques à l'octet ×2 |
+| C4 | `6-extensions-apres-installation.txt`, `9-extensions-apres-lancement.txt` | 0.6.0 et 0.6.1, puis 0.6.1 seul |
+| C5 | `8-npm-test.log` | 35 / 35, `code=0` (Node v20.19.2) |
+| C6 | `FIN-SUCCÈS` (le rapport n'est pas amendé) | 3 cibles supprimées par l'enveloppe, absence vérifiée par la VM |
+| Décisions | `10-decisions.tsv` | 29 commandes, toutes `accept` (relevé fait avant le commit : push et nettoyage hors relevé, donnés par le `FIN-*` : push `user_temporary`, nettoyage par la règle `allow`) |
+
+Conclusion : `FIN-SUCCÈS REP10-1` vérifié ; C1 à C6 conformes, avec les écarts 1 à 7 du rapport VM
+(§8), dont aucun ne touche une preuve. Aucune invite du Mac pendant l'ordre.
+
+Points pour le PA-E21 (écartés, à classer) : (a) lecture de la version de lepton par
+`install-vscodium.sh` (§3.0) ; (b) `@vscode/vsce` 4.0.0 et `@azure/*` exigent Node ≥ 22, Debian 13
+fournit Node 20 (11 `EBADENGINE`) : construction du `.vsix` sur Debian non essayée ; `npm audit` :
+4 vulnérabilités dans les dépendances de développement. Leçons pour une consigne future (pas de
+ligne au hors-plan) : comparer deux sorties de `diff` sur des hôtes différents par le contenu, pas
+par les blocs ; `grep` sur `ls -la` attrape le propriétaire.
+
+### 3.0 Écart du §6 : lepton réinstallé (cause trouvée au Mac)
+
+`install-vscodium.sh`, `installer_lepton()`, lit la version attendue par
+`sed -n 's/^__version__ *= *"\(.*\)"/\1/p' lepton/__init__.py`. La ligne porte un commentaire
+(`__version__ = "0.5.1"   # EP-7 : …`) : `sed` ne remplace que la partie reconnue et garde le reste,
+d'où `attendue` = `0.5.1   # EP-7 : …`. La comparaison avec `lepton --version` (`lepton 0.5.1`)
+échoue toujours : lepton est réinstallé à chaque passage, sans message « déjà installé » ni
+« différent des sources ». Reproduit au Mac (lecture seule). Effet : réinstallation à l'identique
+(même version, 20 modules = dépôt), `changements` compté en trop (EP-8 : `changements 2`, même cause).
+Défaut de lepton-tools, hors du périmètre d'EP-10 (aucun développement) : à présenter au PA-E21 comme
+point écarté (hors plan ; pas de ticket, lepton-tools n'est pas un greffon).
+
+## 5. Clôture (PA-E21)
+
+PA-E21 (2026-12-11), recommandations retenues :
+- fusion d'`espace-projet/ep-10-debian` (3482f33) dans `espace-projet/ep-10` en avance rapide ; commit
+  de fin de session ; fusion `--no-ff` dans `main` ; push de `main` et d'`espace-projet/ep-10` (PA-P) ;
+- essais Mac (`essais/ep-10-mac` 617 Mo, `~/tmp-pytest/ep-10-mac` 384 Mo, `~/tmp-pytest/ep-10-mac-c`)
+  supprimés par `scripts/supprimer-essai.sh` (à blanc puis réel, rc 0 ; absence vérifiée) ;
+- hors-plan : H17 fait ; H18 (§3.0) et H19 (Node ≥ 22 pour `vsce`, `npm audit`) ajoutés, hors plan ;
+  H1 à H7, H10, H11, H13 gardés tels quels ; fin du plan.
 
 ## 4. Journal des messages (§2bis)
 
 | ID | Type | Date | Sens | Résumé | Remis |
 | --- | --- | --- | --- | --- | --- |
+| REP10-1 | ORDRE | 2026-12-11 17:18 | Mac → VM (`debian-linux-vm` [bda987]) | consigne `consignes/ep-10-debian.md` (80a397d, sha256 `5c2ce5ad…7ada`), texte inclus | envoi réussi (non confirmé lu) |
+| REP10-1 | ACCUSÉ | 2026-12-11 17:19 | VM (`debian-linux-vm` [45c574]) → Mac | §5 conforme (empreintes, variables, versions, têtes = Mac ; extension 0.6.0 seule) ; Node.js v20.19.2 présent (C5 s'applique) ; écart 1 : session ouverte à 16:15, avant le switch (17:14) ; seul `.claude/skills/lepton-cibles/SKILL.md` diffère entre `ep-8-debian` et `ep-10` ; attend la décision avant le §6 | reçu |
+| REP10-1 | AVANCEMENT | 2026-12-11 17:20 | Mac → VM | décision de l'utilisateur sur l'écart 1 : (a) poursuivre ; Node.js présent : §8 s'applique | envoyé (remise non confirmée) |
+| REP10-1 | AVANCEMENT | 2026-12-11 17:20 | VM → Mac | décision (a) reçue ; §6 lancé (`install-vscodium.sh --skip-toolchain`) | reçu |
+| REP10-1 | AVANCEMENT | 2026-12-11 17:21 | VM → Mac | §6 code 0, `0.6.0 → 0.6.1` ; C4 après installation : 0.6.0 et 0.6.1 présents, `extensions.json` 0.6.1 ; écart : lepton réinstallé par pipx (0.5.1, 20 modules = dépôt), `changements 2` ; passe au §7 | reçu |
+| REP10-1 | AVANCEMENT | 2026-12-11 17:21 | Mac → VM | cause de la réinstallation de lepton (version lue par `sed` avec le commentaire) ; écart à consigner, sans correction ; décision au PA-E21 | envoyé (remise non confirmée) |
+| REP10-1 | AVANCEMENT | 2026-12-11 17:26 | VM → Mac | §7 (C3) conforme : pytest 702 (comptes par module = Mac), `LC_ALL=C` 16, cas réel code 1, stderr vide, `cmp` = Mac ×2, UTF-8 valide ; rejeu `LC_ALL=C` lancé avec `cd … &&` en tête (forme, consignée) ; §8 lancé | reçu |
+| REP10-1 | AVANCEMENT | 2026-12-11 17:27 | VM → Mac | §8 (C5) conforme : Node v20.19.2, npm 9.2.0 ; `npm ci` et `npm test` code 0, 35/35 ; 11 avertissements EBADENGINE (`@vscode/vsce` 4.0.0 et `@azure/*` exigent node ≥ 22) ; `npm audit` 4 vulnérabilités, sans action ; §9.1 lancé | reçu |
+| REP10-1 | AVANCEMENT | 2026-12-11 17:27 | VM → Mac | §9.1 conforme (copie, `generate` code 0, poste sans carte, comptes 0/20/20/10, réglage utilisateur absent, 0.6.0 et 0.6.1 présents, `pgrep=1`) ; gestes (a) à (e) demandés à l'utilisateur | reçu |
+| REP10-1 | AVANCEMENT | 2026-12-11 17:42 | VM → Mac | §9 terminé : C2 (relevés de l'utilisateur conformes ; après `generate` 1/20/0/0/0, 144 `<` / 21 `>`) et C4 (0.6.1 seul après lancement) atteints ; écarts de forme : comparaison des lignes `[<>]` en échec (découpage des blocs propre à GNU diff contre diff de macOS, lignes triées identiques) ; `grep -i lepton` sur `ls -la` retient tout (propriétaire `lepton-user`) ; passe au §10 | reçu |
+| REP10-1 | AVANCEMENT | 2026-12-11 18:31 | VM → Mac | À CONFIRMER : `git push origin espace-projet/ep-10-debian` (accord de l'utilisateur, PA-P) ; rapport 3482f33 (depuis 80a397d), 17 pièces ; C1 à C5 atteints ; écarts 1 à 7 ; puis §11 et `FIN-*` | reçu |
+| REP10-1 | FIN-SUCCÈS | 2026-12-11 18:32 | VM → Mac | C1 à C6 atteints ; rapport 3482f33 poussé sur `espace-projet/ep-10-debian` ; nettoyage fait (3 cibles, rc 0) ; écarts 1 à 7 | reçu |
