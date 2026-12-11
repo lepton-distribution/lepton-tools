@@ -6,10 +6,10 @@ objet ; skill `lepton-cibles` importée) ; PA-E18 et PA-E19 clos ; fin du plan (
 
 ## Prochaine action
 
-Plan terminé (révision 2 comprise) : aucune étape ouverte. Une révision du plan ne se fait que sur
-demande de l'utilisateur, en partant de `HORS-PLAN.md` (points ouverts H1, H2, H6, H10, H11, H13,
-H17) ; H17 se joint au prochain ordre VM (consigne : extension 0.6.1, `comparer-releves.py`
-`f746c5ee…36aa`).
+Révision 3 du plan dans une nouvelle session : skill `lepton-portage-instructions`, étapes 2 à 9,
+branche `espace-projet/plan-3` de lepton-tools depuis `main`, d'après la décision « Révision 3
+(analyse) » (§Décisions) : étape `etapes/EP-10-*.md`, ORCHESTRATION §4 (PA-E20, PA-E21) et §6,
+`HORS-PLAN.md` H17 ; relecture indépendante avant commit ; fusion et push sur accord (PA-P).
 
 ## Étapes
 
@@ -123,6 +123,7 @@ C1 à C10 (utilisateur, 2026-11-25) : `CADRAGE.md` §5, non recopiées.
 | PA-P (plan-2) | 2026-12-08 | Fusion `--no-ff` d'`espace-projet/plan-2` dans `main` et push de `main` accordés. | utilisateur |
 | PA-E18 | 2026-12-11 | Propositions recommandées de `rapports/ep-9-outillage.md` §2 retenues toutes : (1) H14 : `lepton.probeSerial` déclaré (`string`, défaut `""`, `scope: window`, motif `^[^\s"'\\]*$` et message traduit, libellé « onglet Espace de travail, lu par `lepton generate` dans le fichier d'espace seulement »), test dans `package.test.ts`, extension 0.6.1, README : `lepton.probeSerial` et les huit `lepton.poste.*` ; skill `lepton-cibles` révisée dans l'étape (tâche 5) ; (2) H15 : comparaison inchangée, octet invalide affiché `\xNN` (sortie UTF-8 valide), exception imprévue → code 2, deux tests sans locale imposée (rejoués en `LC_ALL=C`), nouvelle empreinte consignée (rapport, §Versions, H17), consignes passées inchangées ; (3) H16 : sans objet (VSCodium retire l'ancien répertoire à son premier lancement), aucun code. | utilisateur, sur recommandation de la session |
 | PA-E19 | 2026-12-11 | Recommandations retenues : (1) pièces citées des essais copiées dans `rapports/ep-9-outillage/`, puis `essais/ep-9` et `~/tmp-pytest/ep-9` supprimés par `scripts/supprimer-essai.sh` ; (2) PA-P : fusion `--no-ff` d'`espace-projet/ep-9` dans `main` après le commit de fin de session, push de `main` ; (3) fin du plan : H1, H2, H6, H10, H11, H13, H17 gardés hors plan tels quels. | utilisateur, sur recommandation de la session |
+| Révision 3 (analyse) | 2026-12-11 | Reprise de H17 (validation Debian d'EP-9) : (1) une étape **EP-10** « Validation Debian d'EP-9 » (archétype infrastructure, modèle d'EP-8, lepton-tools seul) : préparation au Mac, consigne `consignes/ep-10-debian.md`, **PA-E20** (consigne, préalable de l'utilisateur, push, envoi de l'ordre `REP10-1`), exécution VM (branche `espace-projet/ep-10-debian`, rapport `rapports/ep-10-debian.md`), contrôle au Mac, **PA-E21** (clôture, fusions, push, hors-plan, fin du plan) ; dépend d'EP-9 ; (2) preuves : H14 (extension 0.6.1, `lepton.probeSerial` dans l'éditeur des Paramètres, conservé par `generate`, gestes de l'utilisateur dans l'interface de la VM), H15 (empreinte `f746c5ee…36aa`, cas réel `resume.tsv`), H16 (répertoire 0.6.0 présent après l'installation, retiré au premier lancement) ; (3) **`pytest` complet** sur la VM, `test_comparer_releves.py` rejoué en `LC_ALL=C` ; (4) **`npm test` si Node.js est présent** sur la VM (relevé de `node --version`), sinon constat ; (5) extension installée par **`install-vscodium.sh`** (options et attendus fixés par la consigne) ; (6) rédaction dans une nouvelle session (branche `espace-projet/plan-3`), EP-10 dans une autre. Manques à cadrer dans l'étape : options d'`install-vscodium.sh`, rootstock de l'essai H14 sur la VM, récupération de `main` par le clone de la VM (resté sur `espace-projet/ep-8-debian`), nettoyage de la VM, décisions à relire (PA-E12 (4), PA-E18). | utilisateur, sur recommandation de la session |
 
 ## Journal
 
@@ -292,3 +293,5 @@ C1 à C10 (utilisateur, 2026-11-25) : `CADRAGE.md` §5, non recopiées.
   conforme (réglage dans *Utilisateur* et *Espace de travail*, pas par dossier ; `ESSAI0961` conservé
   par `generate`, 20 lignes `adapter serial`) ; cas réel H15 : code 1, `écart`, sans exception.
   PA-E19 : preuves copiées, essais supprimés (rc 0), fusion et push accordés ; fin du plan.
+- 2026-12-11 — Après la fin d'EP-9 : révision 3 du plan demandée (H17) ; analyse de faisabilité (skill
+  `lepton-portage-instructions`, étape 1) validée ; rédaction reportée à une nouvelle session.
