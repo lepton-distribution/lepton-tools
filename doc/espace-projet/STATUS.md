@@ -30,7 +30,7 @@ fusion : écart attendu, sans arrêt.
 | plan-2 | Révision 2 du plan : H14, H15, H16 (skill `lepton-portage-instructions`) | terminée (2026-12-08) | lepton-tools `espace-projet/plan-2` (depuis `main` 6f6ebd2 ; fusionnée `--no-ff` dans `main`, poussée) | — |
 | EP-9 | Outillage : `lepton.probeSerial`, `comparer-releves.py`, ancien répertoire de l'extension (H14, H15, H16) | terminée (2026-12-11) | lepton-tools `espace-projet/ep-9` (depuis `main` 57f976f ; fusionnée `--no-ff` dans `main`, poussée) | `handoff/ep-9.md` |
 | plan-3 | Révision 3 du plan : H17 (skill `lepton-portage-instructions`) | terminée (2026-12-11) | lepton-tools `espace-projet/plan-3` (depuis `main` 5a3ae25 ; fusionnée `--no-ff` dans `main`, poussée) | — |
-| EP-10 | Validation Debian d'EP-9 (H17) | à faire | — | — |
+| EP-10 | Validation Debian d'EP-9 (H17) | en cours (2026-12-11) | lepton-tools `espace-projet/ep-10` (depuis `main` 91d35fe) | — |
 
 Statuts possibles : à faire, en cours, bloquée (raison), terminée (date), abandonnée (décision).
 
