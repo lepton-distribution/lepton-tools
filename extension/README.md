@@ -41,6 +41,10 @@ Version 0.5.0 (lot 6) :
   trunk, et non sous le chemin du clone que rend gdb (`stem` et `trunk` de
   `lepton seed status --json`).
 
+Version 0.6.1 (EP-9 du chantier espace-projet, H14) : réglage `lepton.probeSerial` déclaré, donc proposé
+par l'éditeur graphique des Paramètres (portée `window` : utilisateur ou espace, jamais par dossier) ;
+l'extension ne le lit pas, `lepton generate` le lit dans le fichier d'espace seulement.
+
 Version 0.6.0 (EP-6 du chantier espace-projet) : commande `lepton.choisirSonde`, servie par les
 `inputs` de type `command` que `lepton generate` (0.5.0) émet pour un lancement ou une tâche « flasher »
 sans carte déclarée : `lepton probe list --json` filtré par le type de sonde du BSP ; une seule sonde
@@ -63,7 +67,12 @@ Réglages : `lepton.path` (`~/…` et `${userHome}/…` admis ; vide : `~/.local
 `lepton.autoGraft.enabled`, `lepton.autoGraft.delay` (ms, défaut 1000) ;
 `lepton.redirectTrunkCreations` ; `lepton.confirmTrunkDeletions` ; `lepton.restartClangd` ;
 `lepton.diagnostics.enabled`, `lepton.diagnostics.delay` (ms, défaut 400) ;
-`lepton.debug.trunkPaths`. Les commandes s'exécutent une à une dans le répertoire de l'espace
+`lepton.debug.trunkPaths` ; `lepton.probeSerial` (0.6.1 : surcharge de sonde des lancements et tâches
+« flasher » sans carte du fichier de poste, `adapter serial <n°>` ; à poser dans l'onglet *Espace de travail*,
+lu par `lepton generate` dans le fichier d'espace seulement, puis relancer `lepton generate` ; vide : choix
+au lancement) ; `lepton.poste.chaine`, `.gdb`, `.cmake`, `.ctest`, `.clangd`, `.qemu`, `.openocd`,
+`.lepton` (0.5.6 : outils du poste écrits par `lepton generate` depuis `lepton-poste.json`, réécrits à
+chaque génération, à changer dans le fichier de poste). Les commandes s'exécutent une à une dans le répertoire de l'espace
 ouvert (`<rootstock>/<projet>.code-workspace` généré par `lepton generate`).
 
 Installation : `scripts/install-vscodium.sh` installe `dist/lepton-<version>.vsix`, versionné dans

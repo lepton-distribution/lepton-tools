@@ -2,7 +2,7 @@
   "name": "lepton",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "publisher": "lepton-distribution",
   "repository": {
     "type": "git",
@@ -111,6 +111,14 @@
           "type": "string",
           "default": "",
           "markdownDescription": "%config.poste.lepton%"
+        },
+        "lepton.probeSerial": {
+          "type": "string",
+          "default": "",
+          "scope": "window",
+          "pattern": "^[^\\s\"'\\\\]*$",
+          "patternErrorMessage": "%config.probeSerial.pattern%",
+          "markdownDescription": "%config.probeSerial%"
         }
       }
     },
