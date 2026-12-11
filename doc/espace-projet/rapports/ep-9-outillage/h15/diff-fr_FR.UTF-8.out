@@ -1,0 +1,5 @@
+r.tsv	écart
+--- attendu/r.tsv
++++ obtenu/r.tsv
+@@ -1,2 +1,2 @@
+ ligne é

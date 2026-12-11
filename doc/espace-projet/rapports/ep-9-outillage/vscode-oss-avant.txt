@@ -1,0 +1,17 @@
+total 48
+drwxr-xr-x@ 16 cle_d_anton  staff    512  7 déc 18:38 .
+drwxr-xr-x@  7 cle_d_anton  staff    224 20 oct 17:25 ..
+-rw-r--r--@  1 cle_d_anton  staff  12292  9 déc 11:54 .DS_Store
+drwxr-xr-x   9 cle_d_anton  staff    288 15 oct 15:03 anthropic.claude-code-2.1.300-darwin-x64
+-rw-r--r--   1 cle_d_anton  staff   7314  7 déc 15:48 extensions.json
+drwxr-xr-x   9 cle_d_anton  staff    288  7 déc 15:48 lepton-distribution.lepton-0.6.0
+drwxr-xr-x@ 11 cle_d_anton  staff    352 12 oct 17:16 llvm-vs-code-extensions.vscode-clangd-0.6.0-universal
+drwxr-xr-x@ 19 cle_d_anton  staff    608 12 oct 17:16 marus25.cortex-debug-1.13.0-pre6-universal
+drwxr-xr-x@ 11 cle_d_anton  staff    352 12 oct 17:16 mcu-debug.debug-tracker-vscode-0.0.15-universal
+drwxr-xr-x@ 19 cle_d_anton  staff    608 12 oct 17:16 mcu-debug.memory-view-0.0.29-universal
+drwxr-xr-x@ 16 cle_d_anton  staff    512 12 oct 17:16 mcu-debug.peripheral-viewer-1.6.4-universal
+drwxr-xr-x@ 16 cle_d_anton  staff    512 12 oct 17:16 mcu-debug.rtos-views-0.0.16-universal
+drwxr-xr-x   8 cle_d_anton  staff    256 20 oct 17:25 ms-ceintl.vscode-language-pack-fr-1.131.0-universal
+drwxr-xr-x@ 33 cle_d_anton  staff   1056 12 oct 17:16 ms-vscode.cmake-tools-1.24.42-universal
+drwxr-xr-x  19 cle_d_anton  staff    608 15 oct 15:03 redhat.vscode-xml-0.29.3-darwin-x64
+drwxr-xr-x  15 cle_d_anton  staff    480  3 nov 20:14 vadimcn.vscode-lldb-1.12.3

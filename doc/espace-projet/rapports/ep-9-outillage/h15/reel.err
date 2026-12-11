@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/cle_d_anton/lepton-tools-dev/lepton-tools/scripts/comparer-releves.py", line 124, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ^^^^^^^^^^^^^^^^^^
+  File "/Users/cle_d_anton/lepton-tools-dev/lepton-tools/scripts/comparer-releves.py", line 116, in main
+    sys.stdout.writelines(difflib.unified_diff(
+UnicodeEncodeError: 'utf-8' codec can't encode character '\udcc3' in position 132: surrogates not allowed

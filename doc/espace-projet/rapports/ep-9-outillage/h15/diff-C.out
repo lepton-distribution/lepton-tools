@@ -1,0 +1,8 @@
+r.tsv	√©cart
+--- attendu/r.tsv
++++ obtenu/r.tsv
+@@ -1,2 +1,2 @@
+ ligne √©
+-abc√
++abd√
+√©carts=1 / 1
