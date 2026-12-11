@@ -31,7 +31,7 @@ ENV-N, fin du plan le 2026-11-24, en pause).
 | Graine de référence | clone `<ROOTSTOCK>/depots/lepton-seed.scions/original-tree` | Ajout du greffon projet (EP-3) |
 | `lepton-distribution/lepton-original-tree-project` | à créer (EP-3, PA-E7) | Greffon de type `projet`, `scion/sys/user/lepton-basic/` |
 | Essais | `~/lepton-tools-dev/essais/ep-<N>…` | Copies et rootstocks d'essai ; suppression par `scripts/supprimer-essai.sh` |
-| VM Debian | `doc/devenv/ORCHESTRATION.md` §2 | Validation groupée (EP-8), session Claude Code distincte |
+| VM Debian | `doc/devenv/ORCHESTRATION.md` §2 | Validation groupée (EP-8), validation d'EP-9 (EP-10), session Claude Code distincte |
 
 Emplacements et versions du chantier ENV : `doc/devenv/DEVENV-STATUS.md` §Emplacements et
 §Versions épinglées, lus **par section** (`grep -n '^## '` puis `sed -n`), jamais en entier
@@ -128,6 +128,8 @@ La session s'arrête, expose la question et attend la réponse. La réponse est 
 | PA-E17 | EP-8 | Clôture : fusion du rapport VM, push ; fin du plan, présentation de `HORS-PLAN.md` | clos (2026-12-08) |
 | PA-E18 | EP-9 | Après l'audit, avant tout code (H14 et H15 se font, extension 0.6.1 : décision « Révision 2 (analyse) ») : H14 (portée, type, valeur par défaut, libellés ; skill `lepton-cibles` révisée dans l'étape ou H18) ; H15 (rendu d'un octet invalide, locale du test, empreinte du script dans les consignes futures) ; H16 (sans objet ou retrait par `install-vscodium.sh` : mécanisme, moyen de preuve, statut de la suppression, accord avant toute suppression dans le vrai `~/.vscode-oss`) | clos (2026-12-11) |
 | PA-E19 | EP-9 | Rapport, essai VSCodium par l'utilisateur sur une copie, sort des essais, publication ; fin du plan, présentation de `HORS-PLAN.md` | clos (2026-12-11) |
+| PA-E20 | EP-10 | Consigne Debian et critères (C1 à C6), `<À CONFIRMER>` (têtes publiées par `ls-remote.sh`, options d'`install-vscodium.sh`, rootstock de l'essai H14, forme du rejeu en `LC_ALL=C`, `npm ci`, branches du clone VM, nettoyage et journaux), préalable de l'utilisateur ; push ; envoi de l'ordre `REP10-1` | ouvert |
+| PA-E21 | EP-10 | Clôture : fusion du rapport VM, push ; H17 ; fin du plan, présentation de `HORS-PLAN.md` | ouvert |
 
 ## 5. Tensions relevées au plan, à arbitrer
 
@@ -162,14 +164,16 @@ indiqué, avec les faits de l'audit de l'étape.
 | EP-7 | lepton : trunk déjà incohérent, répertoire vide (D41, D42) | lepton-tools | — (conseillée après EP-1) |
 | EP-8 | Validation Debian groupée | VM, lepton-tools | EP-1 à EP-7 |
 | EP-9 | Outillage : `lepton.probeSerial`, `comparer-releves.py`, ancien répertoire de l'extension (H14, H15, H16 ; révision 2) | lepton-tools | EP-8 |
+| EP-10 | Validation Debian d'EP-9 (H17 ; révision 3) | VM, lepton-tools | EP-9 |
 
 ```
 EP-0 ──► EP-1 ──► EP-3 ──┐
                          ├──► EP-4 ──► EP-5 ──► EP-6 ──┐
 EP-2 ────────────────────┘                             ├──► EP-8
 EP-7 ──────────────────────────────────────────────────┘
-EP-8 ──► EP-9
+EP-8 ──► EP-9 ──► EP-10
 ```
 
 EP-1 et EP-2 sont d'ordre interchangeable ; EP-7 se place à tout moment avant EP-8. EP-9 (révision 2
-du 2026-12-08) est validée au Mac seul ; sa validation Debian est au hors-plan (H17).
+du 2026-12-08) est validée au Mac seul ; sa validation Debian (H17) est l'étape EP-10 (révision 3
+du 2026-12-11).

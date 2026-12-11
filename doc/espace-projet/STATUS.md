@@ -1,15 +1,17 @@
 # État du chantier « espace-projet »
 
 Source unique de l'état. Mis à jour en fin de chaque session (ORCHESTRATION §3).
-Dernière mise à jour : 2026-12-11 — EP-9 terminée (H14 fait : extension 0.6.1 ; H15 fait ; H16 sans
-objet ; skill `lepton-cibles` importée) ; PA-E18 et PA-E19 clos ; fin du plan (révision 2).
+Dernière mise à jour : 2026-12-11 — révision 3 du plan rédigée sur `espace-projet/plan-3` : étape EP-10
+(validation Debian d'EP-9, H17), PA-E20 et PA-E21 ; EP-9 terminée, PA-E18 et PA-E19 clos.
 
 ## Prochaine action
 
-Révision 3 du plan dans une nouvelle session : skill `lepton-portage-instructions`, étapes 2 à 9,
-branche `espace-projet/plan-3` de lepton-tools depuis `main`, d'après la décision « Révision 3
-(analyse) » (§Décisions) : étape `etapes/EP-10-*.md`, ORCHESTRATION §4 (PA-E20, PA-E21) et §6,
-`HORS-PLAN.md` H17 ; relecture indépendante avant commit ; fusion et push sur accord (PA-P).
+Fusion `--no-ff` d'`espace-projet/plan-3` dans `main` et push, sur accord de l'utilisateur (PA-P) ;
+puis EP-10 dans une nouvelle session : skill `espace-projet-session`, branche `espace-projet/ep-10` de
+lepton-tools depuis `main`, tâche 1 (préparation, `rapports/ep-10-mac.md`, consigne
+`consignes/ep-10-debian.md`), arrêt au PA-E20. Tête attendue de `main` au départ d'EP-10 : cette
+fusion, au-dessus de 5a3ae25. `handoff/ep-9.md` précède 5a3ae25, les commits de `plan-3` et la
+fusion : écart attendu, sans arrêt.
 
 ## Étapes
 
@@ -27,6 +29,8 @@ branche `espace-projet/plan-3` de lepton-tools depuis `main`, d'après la décis
 | EP-8 | Validation Debian groupée | terminée (2026-12-08) | lepton-tools `espace-projet/ep-8` (depuis `main` 5edea40) et `espace-projet/ep-8-debian` (VM, 9cb7437) ; fusionnées `--no-ff` dans `main`, poussées | `handoff/ep-8.md` |
 | plan-2 | Révision 2 du plan : H14, H15, H16 (skill `lepton-portage-instructions`) | terminée (2026-12-08) | lepton-tools `espace-projet/plan-2` (depuis `main` 6f6ebd2 ; fusionnée `--no-ff` dans `main`, poussée) | — |
 | EP-9 | Outillage : `lepton.probeSerial`, `comparer-releves.py`, ancien répertoire de l'extension (H14, H15, H16) | terminée (2026-12-11) | lepton-tools `espace-projet/ep-9` (depuis `main` 57f976f ; fusionnée `--no-ff` dans `main`, poussée) | `handoff/ep-9.md` |
+| plan-3 | Révision 3 du plan : H17 (skill `lepton-portage-instructions`) | terminée (2026-12-11) | lepton-tools `espace-projet/plan-3` (depuis `main` 5a3ae25) | — |
+| EP-10 | Validation Debian d'EP-9 (H17) | à faire | — | — |
 
 Statuts possibles : à faire, en cours, bloquée (raison), terminée (date), abandonnée (décision).
 
@@ -295,3 +299,12 @@ C1 à C10 (utilisateur, 2026-11-25) : `CADRAGE.md` §5, non recopiées.
   PA-E19 : preuves copiées, essais supprimés (rc 0), fusion et push accordés ; fin du plan.
 - 2026-12-11 — Après la fin d'EP-9 : révision 3 du plan demandée (H17) ; analyse de faisabilité (skill
   `lepton-portage-instructions`, étape 1) validée ; rédaction reportée à une nouvelle session.
+- 2026-12-11 — Révision 3 du plan (skill `lepton-portage-instructions`, étapes 2 à 9), branche
+  `espace-projet/plan-3` : `etapes/EP-10-validation-debian-ep9.md` ; ORCHESTRATION §2 (VM), §4
+  (PA-E20, PA-E21) et §6 (EP-10, dépend d'EP-9) ; `HORS-PLAN.md` H17 repris en EP-10. Relecture
+  indépendante (effort `xhigh`, lecture seule, aucune écriture) : 0 bloquant, 7 constats à corriger,
+  9 suggestions ; 1, 2, 3, 5, 6, 9 vérifiés par la session (bornes de `supprimer-essai.sh` pour les
+  journaux ; affectation en tête hors règle `allow` ; `npm test` exige `npm ci` ; `install-vscodium.sh`
+  décidé par le classifieur en EP-8, seul le push à invite ; numérotation des écarts d'EP-8 ; règles
+  relues à chaud). Appliqués sur décision de l'utilisateur : tous (1 à 16) ; écartés : aucun ;
+  4, 7, 8, 10 à 16 non rejoués par la session.
