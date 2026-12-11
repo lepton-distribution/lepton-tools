@@ -1,0 +1,8 @@
+r.tsv	écart
+--- attendu/r.tsv
++++ obtenu/r.tsv
+@@ -1,2 +1,2 @@
+ ligne é
+-abc\xc3
++abd\xc3
+écarts=1 / 1

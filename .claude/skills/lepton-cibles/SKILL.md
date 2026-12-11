@@ -117,15 +117,17 @@ puis les autres cartes du BSP (tests à deux cartes). Numéro faux : OpenOCD s'a
 ST-LINK `Error: open failed`, CMSIS-DAP `unable to find a matching CMSIS-DAP device`), sans prendre
 une autre sonde.
 
-**Éditeur** (`lepton generate`, extension 0.6.0) : par configuration carte et par sonde admise, un
+**Éditeur** (`lepton generate`, extension 0.6.1) : par configuration carte et par sonde admise, un
 lancement « Déboguer <preset> (<carte>, OpenOCD, <sonde>) » et une tâche « lepton : flasher <preset>
 (<carte>, <sonde>) » par carte du poste, numéro fixé (`echo` puis `adapter serial`). Sans carte : le
 lancement « (carte, OpenOCD, <sonde>) » demande la sonde au lancement (commande
 `lepton.choisirSonde`, sans question s'il n'y en a qu'une du type ; « Mémoriser pour <bsp> » appelle
 `lepton probe set`). Surcharge (PA-E12 (4)) : `lepton generate --probe-serial <n°>` ou
 `lepton.probeSerial` de l'espace remplacent ce choix pour les seules configurations sans carte ;
-`lepton.probeSerial` n'est pas déclaré par l'extension : il se pose dans le JSON de l'espace,
-pas dans l'éditeur graphique des Paramètres. Les cartes du poste gardent leur numéro.
+`lepton.probeSerial` est déclaré par l'extension depuis 0.6.1 (portée `window`) : il se pose dans
+l'onglet *Espace de travail* de l'éditeur des Paramètres (ou dans le JSON de l'espace), jamais dans
+*Utilisateur* (`lepton generate` ne le lit que dans le fichier d'espace), puis `lepton generate`.
+Les cartes du poste gardent leur numéro.
 
 Sondes du banc (numéros relevés en ENV-45, inchangés en EP-6 ; `doc/devenv/DEVENV-STATUS.md`
 §Emplacements) :
