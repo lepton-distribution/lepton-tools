@@ -128,8 +128,8 @@ La session s'arrête, expose la question et attend la réponse. La réponse est 
 | PA-E17 | EP-8 | Clôture : fusion du rapport VM, push ; fin du plan, présentation de `HORS-PLAN.md` | clos (2026-12-08) |
 | PA-E18 | EP-9 | Après l'audit, avant tout code (H14 et H15 se font, extension 0.6.1 : décision « Révision 2 (analyse) ») : H14 (portée, type, valeur par défaut, libellés ; skill `lepton-cibles` révisée dans l'étape ou H18) ; H15 (rendu d'un octet invalide, locale du test, empreinte du script dans les consignes futures) ; H16 (sans objet ou retrait par `install-vscodium.sh` : mécanisme, moyen de preuve, statut de la suppression, accord avant toute suppression dans le vrai `~/.vscode-oss`) | clos (2026-12-11) |
 | PA-E19 | EP-9 | Rapport, essai VSCodium par l'utilisateur sur une copie, sort des essais, publication ; fin du plan, présentation de `HORS-PLAN.md` | clos (2026-12-11) |
-| PA-E20 | EP-10 | Consigne Debian et critères (C1 à C6), `<À CONFIRMER>` (têtes publiées par `ls-remote.sh`, options d'`install-vscodium.sh`, rootstock de l'essai H14, forme du rejeu en `LC_ALL=C`, `npm ci`, branches du clone VM, nettoyage et journaux), préalable de l'utilisateur ; push ; envoi de l'ordre `REP10-1` | ouvert |
-| PA-E21 | EP-10 | Clôture : fusion du rapport VM, push ; H17 ; fin du plan, présentation de `HORS-PLAN.md` | ouvert |
+| PA-E20 | EP-10 | Consigne Debian et critères (C1 à C6), `<À CONFIRMER>` (têtes publiées par `ls-remote.sh`, options d'`install-vscodium.sh`, rootstock de l'essai H14, forme du rejeu en `LC_ALL=C`, `npm ci`, branches du clone VM, nettoyage et journaux), préalable de l'utilisateur ; push ; envoi de l'ordre `REP10-1` | clos (2026-12-11) |
+| PA-E21 | EP-10 | Clôture : fusion du rapport VM, push ; H17 ; fin du plan, présentation de `HORS-PLAN.md` | clos (2026-12-11) |
 
 ## 5. Tensions relevées au plan, à arbitrer
 

@@ -1,0 +1,16 @@
+drwxrwxr-x 15 lepton-user lepton-user 4096 11 déc.  17:20 .
+drwxrwxr-x  4 lepton-user lepton-user 4096 28 oct.  14:49 ..
+drwxrwxr-x  4 lepton-user lepton-user 4096 15 oct.  16:04 anthropic.claude-code-2.1.300-linux-x64
+-rw-rw-r--  1 lepton-user lepton-user 7332 11 déc.  17:20 extensions.json
+drwxrwxr-x  4 lepton-user lepton-user 4096  8 déc.  17:16 lepton-distribution.lepton-0.6.0
+drwxrwxr-x  4 lepton-user lepton-user 4096 11 déc.  17:20 lepton-distribution.lepton-0.6.1
+drwxrwxr-x  4 lepton-user lepton-user 4096 15 oct.  16:03 llvm-vs-code-extensions.vscode-clangd-0.6.0-universal
+drwxrwxr-x  9 lepton-user lepton-user 4096 15 oct.  16:04 marus25.cortex-debug-1.13.0-pre6-universal
+drwxrwxr-x  3 lepton-user lepton-user 4096 15 oct.  16:03 mcu-debug.debug-tracker-vscode-0.0.15-universal
+drwxrwxr-x  7 lepton-user lepton-user 4096 15 oct.  16:03 mcu-debug.memory-view-0.0.29-universal
+drwxrwxr-x  6 lepton-user lepton-user 4096 15 oct.  16:03 mcu-debug.peripheral-viewer-1.6.4-universal
+drwxrwxr-x  7 lepton-user lepton-user 4096 15 oct.  16:03 mcu-debug.rtos-views-0.0.16-universal
+drwxrwxr-x  3 lepton-user lepton-user 4096 28 oct.  14:43 ms-ceintl.vscode-language-pack-fr-1.131.0-universal
+drwxrwxr-x  7 lepton-user lepton-user 4096 15 oct.  16:03 ms-vscode.cmake-tools-1.24.42-universal
+drwxrwxr-x  9 lepton-user lepton-user 4096 15 oct.  16:04 redhat.vscode-xml-0.29.3-linux-x64
+drwxrwxr-x  8 lepton-user lepton-user 4096 15 oct.  16:04 vadimcn.vscode-lldb-1.12.3

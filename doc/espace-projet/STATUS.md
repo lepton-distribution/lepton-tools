@@ -1,17 +1,14 @@
 # État du chantier « espace-projet »
 
 Source unique de l'état. Mis à jour en fin de chaque session (ORCHESTRATION §3).
-Dernière mise à jour : 2026-12-11 — révision 3 du plan rédigée sur `espace-projet/plan-3` : étape EP-10
-(validation Debian d'EP-9, H17), PA-E20 et PA-E21 ; EP-9 terminée, PA-E18 et PA-E19 clos.
+Dernière mise à jour : 2026-12-11 — EP-10 terminée (validation Debian d'EP-9, ordre `REP10-1`,
+`FIN-SUCCÈS`) ; PA-E20 et PA-E21 clos ; fin du plan (révision 3 comprise).
 
 ## Prochaine action
 
-Fusion `--no-ff` d'`espace-projet/plan-3` dans `main` et push, sur accord de l'utilisateur (PA-P) ;
-puis EP-10 dans une nouvelle session : skill `espace-projet-session`, branche `espace-projet/ep-10` de
-lepton-tools depuis `main`, tâche 1 (préparation, `rapports/ep-10-mac.md`, consigne
-`consignes/ep-10-debian.md`), arrêt au PA-E20. Tête attendue de `main` au départ d'EP-10 : cette
-fusion, au-dessus de 5a3ae25. `handoff/ep-9.md` précède 5a3ae25, les commits de `plan-3` et la
-fusion : écart attendu, sans arrêt.
+Aucune : plan terminé (révision 3 comprise). Une révision du plan ne se fait que sur demande de
+l'utilisateur, en partant de `doc/espace-projet/HORS-PLAN.md` (points ouverts : H1 à H6, H10, H11,
+H13, H18, H19).
 
 ## Étapes
 
@@ -30,7 +27,7 @@ fusion : écart attendu, sans arrêt.
 | plan-2 | Révision 2 du plan : H14, H15, H16 (skill `lepton-portage-instructions`) | terminée (2026-12-08) | lepton-tools `espace-projet/plan-2` (depuis `main` 6f6ebd2 ; fusionnée `--no-ff` dans `main`, poussée) | — |
 | EP-9 | Outillage : `lepton.probeSerial`, `comparer-releves.py`, ancien répertoire de l'extension (H14, H15, H16) | terminée (2026-12-11) | lepton-tools `espace-projet/ep-9` (depuis `main` 57f976f ; fusionnée `--no-ff` dans `main`, poussée) | `handoff/ep-9.md` |
 | plan-3 | Révision 3 du plan : H17 (skill `lepton-portage-instructions`) | terminée (2026-12-11) | lepton-tools `espace-projet/plan-3` (depuis `main` 5a3ae25 ; fusionnée `--no-ff` dans `main`, poussée) | — |
-| EP-10 | Validation Debian d'EP-9 (H17) | à faire | — | — |
+| EP-10 | Validation Debian d'EP-9 (H17) | terminée (2026-12-11) | lepton-tools `espace-projet/ep-10` (depuis `main` 91d35fe) et `espace-projet/ep-10-debian` (VM, 3482f33, fusionnée en avance rapide dans `ep-10`) ; `ep-10` fusionnée `--no-ff` dans `main`, poussées | `handoff/ep-10.md` |
 
 Statuts possibles : à faire, en cours, bloquée (raison), terminée (date), abandonnée (décision).
 
@@ -67,10 +64,11 @@ section.
 | Clone noyau | `master` 0c2e43e | EP-6 : `master` **4665d75** (`LEPTON_POSTE_SONDES`, `LEPTON_BOARD_PROBE_SERIALS`), poussé le 2026-12-07 ; EP-5 : `master` **4b908d2** (interfaces `debug/openocd/sonde-*.cfg`, `openocd_cible` et `LEPTON_BOARD_PROBE` dans le lecteur, H9), poussé le 2026-12-07 ; EP-2 : `master` **8195cfd** (`SCION_REF` 0.6.4.0), poussé le 2026-12-03 ; EP-3 : `master` **aaf650f** (15 fichiers repris, `tauon-basic` à 36 fichiers), poussé le 2026-12-03 ; aucun tag, `ver.h` 4.10.0.2 |
 | scion | 0.6.3.4 (Mac) | EP-2 : **0.6.4.0** ; pipx réinstallé depuis le tag le 2026-12-03, 10 modules identiques ; `SCION_REF` 0.6.4.0 (lepton-tools, noyau) ; `SCION_MIN_VERSION` (0, 6, 2, 0), relevé en EP-4 à **(0, 6, 4, 0)** ; VM : **0.6.4.0** (EP-8, `install-debian.sh` depuis le tag, 2026-12-08) |
 | lepton | 0.1.0 | EP-7 : **0.5.1** (trunk déjà incohérent : avis de fin de commande, D41 ; répertoire vide retiré, D42) ; pipx réinstallé depuis `main` le 2026-12-08. EP-6 : **0.5.0** (cartes du fichier de poste, `lepton probe`, `.lepton/sondes.cmake`, choix au lancement) ; pipx réinstallé depuis `main` le 2026-12-07. EP-5 : **0.4.0** (`openocd_cible`, `sonde` en liste, lancement et tâche par sonde) ; pipx réinstallé depuis `main` le 2026-12-07. EP-4 : **0.3.0** (espace portable, fichier de poste, `lepton poste init`) ; pipx réinstallé depuis `main` le 2026-12-03. EP-3 : **0.2.1** (`--mkconf` et `seed mkconf import` depuis le trunk d'un autre rootstock) ; pipx réinstallé depuis `main` le 2026-12-03. EP-1 : **0.2.0** (greffon de type `projet`, ancien format refusé) ; pipx réinstallé depuis `espace-projet/ep-1` c1aa189 le 2026-11-27, 18 modules, modèles et schémas identiques au dépôt ; VM : **0.5.1** (EP-8, pipx depuis `espace-projet/ep-8` ca1a57c, 20 modules identiques ; `venv-test` réinstallé de 0.1.0 à 0.5.1 éditable, 2026-12-08) |
-| Extension Lepton | 0.5.4 | EP-9 : **0.6.1** (`lepton.probeSerial` déclaré, portée `window`) ; `extension/dist/lepton-0.6.1.vsix`, installé par `codium --install-extension … --force` le 2026-12-11 (répertoire 0.6.0 retiré par VSCodium au lancement). EP-6 : **0.6.0** (`lepton.choisirSonde`) ; `extension/dist/lepton-0.6.0.vsix`, installé le 2026-12-07. EP-4 : **0.5.6** (`${workspaceFolder}` de `--compile-commands-dir` développé, réglages `lepton.poste.*`) ; `extension/dist/lepton-0.5.6.vsix`, installé le 2026-12-03. EP-1 : **0.5.5** (libellé de `seed mkconf import`, PA-E3) ; `extension/dist/lepton-0.5.5.vsix`, installé par `codium --install-extension … --force` le 2026-11-27 ; VM : **0.6.0** (EP-8, `install-vscodium.sh`, 0.5.4 → 0.6.0, 2026-12-08) |
-| `scripts/comparer-releves.py` | sha256 `2bd102cd…5d8c` (ENV-66) | EP-9 : **`f746c5ee37d06b343cec54486b091ff685ba158c982b75dcae45d0c8296436aa`** (H15 ; à citer par toute consigne future) |
+| Extension Lepton | 0.5.4 | EP-9 : **0.6.1** (`lepton.probeSerial` déclaré, portée `window`) ; `extension/dist/lepton-0.6.1.vsix`, installé par `codium --install-extension … --force` le 2026-12-11 (répertoire 0.6.0 retiré par VSCodium au lancement). EP-6 : **0.6.0** (`lepton.choisirSonde`) ; `extension/dist/lepton-0.6.0.vsix`, installé le 2026-12-07. EP-4 : **0.5.6** (`${workspaceFolder}` de `--compile-commands-dir` développé, réglages `lepton.poste.*`) ; `extension/dist/lepton-0.5.6.vsix`, installé le 2026-12-03. EP-1 : **0.5.5** (libellé de `seed mkconf import`, PA-E3) ; `extension/dist/lepton-0.5.5.vsix`, installé par `codium --install-extension … --force` le 2026-11-27 ; VM : **0.6.0** (EP-8, `install-vscodium.sh`, 0.5.4 → 0.6.0, 2026-12-08) ; VM : **0.6.1** (EP-10, `install-vscodium.sh --skip-toolchain`, 0.6.0 → 0.6.1, 0.6.0 retiré au premier lancement, 2026-12-11) |
+| `scripts/comparer-releves.py` | sha256 `2bd102cd…5d8c` (ENV-66) | EP-9 : **`f746c5ee37d06b343cec54486b091ff685ba158c982b75dcae45d0c8296436aa`** (H15 ; à citer par toute consigne future) ; VM : identique (EP-10) |
 | git | Mac 2.50.1 ; VM Debian 2.47.3 | EP-8 : inchangés (relevés le 2026-12-08) |
-| Claude Code | Mac 2.1.331 (`CADRAGE.md`) ; `claude --version` : 2.1.332 le 2026-11-25 | EP-8 : Mac **2.1.339** ; VM 2.1.339 installé, 2.1.331 au journal de la session (2026-12-08) |
+| Node.js | Mac v22.15.0 (EP-9) | EP-10 : VM **v20.19.2**, npm 9.2.0 (absents en EP-8) ; `npm test` de l'extension vert sur la VM (35) |
+| Claude Code | Mac 2.1.331 (`CADRAGE.md`) ; `claude --version` : 2.1.332 le 2026-11-25 | EP-8 : Mac **2.1.339** ; VM 2.1.339 installé, 2.1.331 au journal de la session (2026-12-08). EP-10 : Mac **2.1.345** ; VM **2.1.345** (journal de la session, 2026-12-11) |
 
 ## Décisions
 
@@ -129,6 +127,9 @@ C1 à C10 (utilisateur, 2026-11-25) : `CADRAGE.md` §5, non recopiées.
 | PA-E19 | 2026-12-11 | Recommandations retenues : (1) pièces citées des essais copiées dans `rapports/ep-9-outillage/`, puis `essais/ep-9` et `~/tmp-pytest/ep-9` supprimés par `scripts/supprimer-essai.sh` ; (2) PA-P : fusion `--no-ff` d'`espace-projet/ep-9` dans `main` après le commit de fin de session, push de `main` ; (3) fin du plan : H1, H2, H6, H10, H11, H13, H17 gardés hors plan tels quels. | utilisateur, sur recommandation de la session |
 | Révision 3 (analyse) | 2026-12-11 | Reprise de H17 (validation Debian d'EP-9) : (1) une étape **EP-10** « Validation Debian d'EP-9 » (archétype infrastructure, modèle d'EP-8, lepton-tools seul) : préparation au Mac, consigne `consignes/ep-10-debian.md`, **PA-E20** (consigne, préalable de l'utilisateur, push, envoi de l'ordre `REP10-1`), exécution VM (branche `espace-projet/ep-10-debian`, rapport `rapports/ep-10-debian.md`), contrôle au Mac, **PA-E21** (clôture, fusions, push, hors-plan, fin du plan) ; dépend d'EP-9 ; (2) preuves : H14 (extension 0.6.1, `lepton.probeSerial` dans l'éditeur des Paramètres, conservé par `generate`, gestes de l'utilisateur dans l'interface de la VM), H15 (empreinte `f746c5ee…36aa`, cas réel `resume.tsv`), H16 (répertoire 0.6.0 présent après l'installation, retiré au premier lancement) ; (3) **`pytest` complet** sur la VM, `test_comparer_releves.py` rejoué en `LC_ALL=C` ; (4) **`npm test` si Node.js est présent** sur la VM (relevé de `node --version`), sinon constat ; (5) extension installée par **`install-vscodium.sh`** (options et attendus fixés par la consigne) ; (6) rédaction dans une nouvelle session (branche `espace-projet/plan-3`), EP-10 dans une autre. Manques à cadrer dans l'étape : options d'`install-vscodium.sh`, rootstock de l'essai H14 sur la VM, récupération de `main` par le clone de la VM (resté sur `espace-projet/ep-8-debian`), nettoyage de la VM, décisions à relire (PA-E12 (4), PA-E18). | utilisateur, sur recommandation de la session |
 | PA-P (plan-3) | 2026-12-11 | Fusion `--no-ff` d'`espace-projet/plan-3` dans `main` et push de `main` accordés. | utilisateur |
+| PA-E20 | 2026-12-11 | Propositions recommandées de `rapports/ep-10-mac.md` §2 retenues toutes : (1) `ep-8-mac/ls-remote.sh` réutilisé tel quel ; (2) `install-vscodium.sh --skip-toolchain` ; (3) essai H14 sur une copie par `tar` de `$U` (`essais/env-28-debian`) dans `essais/ep-10-essai/rs` ; (4) rejeu en `LC_ALL=C` par `env LC_ALL=C …/venv-test/bin/pytest`, lancé par la session (refus : l'utilisateur) ; (5) `npm ci` admis si Node.js est présent, sinon C5 sans objet ; (6) branches locales `espace-projet/ep-8-debian` et `main` de la VM laissées ; (7) nettoyage VM : `essais/ep-10-essai`, `~/tmp-pytest/ep-10`, `~/tmp-pytest/ep-10-c`, journaux `~/ep-10-journaux` conservés ; (8) essai Mac `essais/ep-10-mac` et `~/tmp-pytest/ep-10-mac*` supprimés en fin d'étape. Consigne `consignes/ep-10-debian.md` (C1 à C6, §0) validée ; PA-P : commit et push d'`espace-projet/ep-10`, puis envoi de `REP10-1` à la session VM désignée après le §0. | utilisateur, sur recommandation de la session |
+| PA-E20 (VM) | 2026-12-11 | Pendant `REP10-1`, écart 1 de l'`ACCUSÉ` (session VM ouverte avant le `switch` du §0 ; seuls la skill `lepton-cibles` et `comparer-releves.py` diffèrent d'`ep-8-debian`) : (a) poursuite avec cette session. Node.js v20.19.2 présent sur la VM : C5 s'applique (§8). | utilisateur, sur recommandation de la session |
+| PA-E21 | 2026-12-11 | Clôture : (1) `FIN-SUCCÈS REP10-1` vérifié au Mac (`rapports/ep-10-mac.md` §3 : C1 à C6 conformes, écarts 1 à 7 du rapport VM sans effet sur une preuve) ; fusion d'`espace-projet/ep-10-debian` dans `espace-projet/ep-10` (avance rapide), puis `--no-ff` dans `main` après le commit de fin de session, push de `main` et d'`espace-projet/ep-10` (PA-P) ; essais Mac supprimés (PA-E20 (8)) ; (2) hors-plan : H17 fait ; **H18** (`install-vscodium.sh` lit la version de lepton avec le commentaire de `__version__` : réinstallation à chaque passage) et **H19** (`@vscode/vsce` 4.0.0 et `@azure/*` exigent Node ≥ 22, Debian 13 a Node 20 ; `npm audit` 4 vulnérabilités) ajoutés, hors plan ; (3) H1 à H7, H10, H11, H13 gardés tels quels ; fin du plan. | utilisateur, sur recommandation de la session |
 
 ## Journal
 
@@ -311,3 +312,9 @@ C1 à C10 (utilisateur, 2026-11-25) : `CADRAGE.md` §5, non recopiées.
   4, 7, 8, 10 à 16 non rejoués par la session.
 - 2026-12-11 — `espace-projet/plan-3` fusionnée `--no-ff` dans `main` et `main` poussé (PA-P, accord de
   l'utilisateur) ; branche `plan-3` laissée locale. Fin de la session de révision.
+- 2026-12-11 — EP-10 : branche `espace-projet/ep-10` (depuis `main` 91d35fe) ; préparation au Mac
+  (`rapports/ep-10-mac.md` §1 : têtes, pytest 702, `npm test` 35, cas réel H15, attendus de C2 sur une
+  copie de `~/lepton`) ; consigne `consignes/ep-10-debian.md` (PA-E20), 80a397d poussé ; ordre
+  `REP10-1` à `debian-linux-vm` : `ACCUSÉ` (écart 1, session ouverte avant le `switch` : poursuite),
+  `AVANCEMENT` ×6, `FIN-SUCCÈS` (rapport 3482f33 poussé, C1 à C6 atteints) ; contrôle Mac conforme
+  (§3) ; PA-E21 : fusions, push, H17 fait, H18 et H19 hors plan ; fin du plan.

@@ -1,0 +1,208 @@
+90a91
+>     "lepton.probeSerial": "EP10-ESSAI",
+203,204c204
+<           "echo \"Lepton : sonde ${input:lepton-sonde-nucleo-f429zi-stlink} (choisie au lancement)\"",
+<           "adapter serial ${input:lepton-sonde-nucleo-f429zi-stlink}"
+---
+>           "adapter serial EP10-ESSAI"
+224,225c224
+<           "echo \"Lepton : sonde ${input:lepton-sonde-nucleo-f429zi-stlink} (choisie au lancement)\"",
+<           "adapter serial ${input:lepton-sonde-nucleo-f429zi-stlink}"
+---
+>           "adapter serial EP10-ESSAI"
+245,246c244
+<           "echo \"Lepton : sonde ${input:lepton-sonde-nucleo-f439zi-stlink} (choisie au lancement)\"",
+<           "adapter serial ${input:lepton-sonde-nucleo-f439zi-stlink}"
+---
+>           "adapter serial EP10-ESSAI"
+266,267c264
+<           "echo \"Lepton : sonde ${input:lepton-sonde-nucleo-f439zi-stlink} (choisie au lancement)\"",
+<           "adapter serial ${input:lepton-sonde-nucleo-f439zi-stlink}"
+---
+>           "adapter serial EP10-ESSAI"
+315,316c312
+<           "echo \"Lepton : sonde ${input:lepton-sonde-stm32f746g-disco-stlink} (choisie au lancement)\"",
+<           "adapter serial ${input:lepton-sonde-stm32f746g-disco-stlink}"
+---
+>           "adapter serial EP10-ESSAI"
+336,337c332
+<           "echo \"Lepton : sonde ${input:lepton-sonde-stm32f746g-disco-stlink} (choisie au lancement)\"",
+<           "adapter serial ${input:lepton-sonde-stm32f746g-disco-stlink}"
+---
+>           "adapter serial EP10-ESSAI"
+357,358c352
+<           "echo \"Lepton : sonde ${input:lepton-sonde-samd21-xplained-pro-cmsis-dap} (choisie au lancement)\"",
+<           "adapter serial ${input:lepton-sonde-samd21-xplained-pro-cmsis-dap}"
+---
+>           "adapter serial EP10-ESSAI"
+378,379c372
+<           "echo \"Lepton : sonde ${input:lepton-sonde-samd21-xplained-pro-cmsis-dap} (choisie au lancement)\"",
+<           "adapter serial ${input:lepton-sonde-samd21-xplained-pro-cmsis-dap}"
+---
+>           "adapter serial EP10-ESSAI"
+399,400c392
+<           "echo \"Lepton : sonde ${input:lepton-sonde-nucleo-wl55jc1-stlink} (choisie au lancement)\"",
+<           "adapter serial ${input:lepton-sonde-nucleo-wl55jc1-stlink}"
+---
+>           "adapter serial EP10-ESSAI"
+420,421c412
+<           "echo \"Lepton : sonde ${input:lepton-sonde-nucleo-wl55jc1-stlink} (choisie au lancement)\"",
+<           "adapter serial ${input:lepton-sonde-nucleo-wl55jc1-stlink}"
+---
+>           "adapter serial EP10-ESSAI"
+578,624d568
+<     ],
+<     "inputs": [
+<       {
+<         "id": "lepton-sonde-nucleo-f429zi-stlink",
+<         "type": "command",
+<         "command": "lepton.choisirSonde",
+<         "args": {
+<           "bsp": "nucleo-f429zi",
+<           "sonde": "stlink"
+<         }
+<       },
+<       {
+<         "id": "lepton-sonde-nucleo-f439zi-stlink",
+<         "type": "command",
+<         "command": "lepton.choisirSonde",
+<         "args": {
+<           "bsp": "nucleo-f439zi",
+<           "sonde": "stlink"
+<         }
+<       },
+<       {
+<         "id": "lepton-sonde-stm32f746g-disco-stlink",
+<         "type": "command",
+<         "command": "lepton.choisirSonde",
+<         "args": {
+<           "bsp": "stm32f746g-disco",
+<           "sonde": "stlink"
+<         }
+<       },
+<       {
+<         "id": "lepton-sonde-samd21-xplained-pro-cmsis-dap",
+<         "type": "command",
+<         "command": "lepton.choisirSonde",
+<         "args": {
+<           "bsp": "samd21-xplained-pro",
+<           "sonde": "cmsis-dap"
+<         }
+<       },
+<       {
+<         "id": "lepton-sonde-nucleo-wl55jc1-stlink",
+<         "type": "command",
+<         "command": "lepton.choisirSonde",
+<         "args": {
+<           "bsp": "nucleo-wl55jc1",
+<           "sonde": "stlink"
+<         }
+<       }
+1386,1388c1330
+<           "echo \"Lepton : sonde ${input:lepton-sonde-nucleo-f429zi-stlink} (choisie au lancement)\"",
+<           "-c",
+<           "adapter serial ${input:lepton-sonde-nucleo-f429zi-stlink}",
+---
+>           "adapter serial EP10-ESSAI",
+1459,1461c1401
+<           "echo \"Lepton : sonde ${input:lepton-sonde-nucleo-f429zi-stlink} (choisie au lancement)\"",
+<           "-c",
+<           "adapter serial ${input:lepton-sonde-nucleo-f429zi-stlink}",
+---
+>           "adapter serial EP10-ESSAI",
+1532,1534c1472
+<           "echo \"Lepton : sonde ${input:lepton-sonde-nucleo-f439zi-stlink} (choisie au lancement)\"",
+<           "-c",
+<           "adapter serial ${input:lepton-sonde-nucleo-f439zi-stlink}",
+---
+>           "adapter serial EP10-ESSAI",
+1605,1607c1543
+<           "echo \"Lepton : sonde ${input:lepton-sonde-nucleo-f439zi-stlink} (choisie au lancement)\"",
+<           "-c",
+<           "adapter serial ${input:lepton-sonde-nucleo-f439zi-stlink}",
+---
+>           "adapter serial EP10-ESSAI",
+1924,1926c1860
+<           "echo \"Lepton : sonde ${input:lepton-sonde-stm32f746g-disco-stlink} (choisie au lancement)\"",
+<           "-c",
+<           "adapter serial ${input:lepton-sonde-stm32f746g-disco-stlink}",
+---
+>           "adapter serial EP10-ESSAI",
+1997,1999c1931
+<           "echo \"Lepton : sonde ${input:lepton-sonde-stm32f746g-disco-stlink} (choisie au lancement)\"",
+<           "-c",
+<           "adapter serial ${input:lepton-sonde-stm32f746g-disco-stlink}",
+---
+>           "adapter serial EP10-ESSAI",
+2070,2072c2002
+<           "echo \"Lepton : sonde ${input:lepton-sonde-samd21-xplained-pro-cmsis-dap} (choisie au lancement)\"",
+<           "-c",
+<           "adapter serial ${input:lepton-sonde-samd21-xplained-pro-cmsis-dap}",
+---
+>           "adapter serial EP10-ESSAI",
+2143,2145c2073
+<           "echo \"Lepton : sonde ${input:lepton-sonde-samd21-xplained-pro-cmsis-dap} (choisie au lancement)\"",
+<           "-c",
+<           "adapter serial ${input:lepton-sonde-samd21-xplained-pro-cmsis-dap}",
+---
+>           "adapter serial EP10-ESSAI",
+2216,2218c2144
+<           "echo \"Lepton : sonde ${input:lepton-sonde-nucleo-wl55jc1-stlink} (choisie au lancement)\"",
+<           "-c",
+<           "adapter serial ${input:lepton-sonde-nucleo-wl55jc1-stlink}",
+---
+>           "adapter serial EP10-ESSAI",
+2289,2291c2215
+<           "echo \"Lepton : sonde ${input:lepton-sonde-nucleo-wl55jc1-stlink} (choisie au lancement)\"",
+<           "-c",
+<           "adapter serial ${input:lepton-sonde-nucleo-wl55jc1-stlink}",
+---
+>           "adapter serial EP10-ESSAI",
+2302,2348d2225
+<       }
+<     ],
+<     "inputs": [
+<       {
+<         "id": "lepton-sonde-nucleo-f429zi-stlink",
+<         "type": "command",
+<         "command": "lepton.choisirSonde",
+<         "args": {
+<           "bsp": "nucleo-f429zi",
+<           "sonde": "stlink"
+<         }
+<       },
+<       {
+<         "id": "lepton-sonde-nucleo-f439zi-stlink",
+<         "type": "command",
+<         "command": "lepton.choisirSonde",
+<         "args": {
+<           "bsp": "nucleo-f439zi",
+<           "sonde": "stlink"
+<         }
+<       },
+<       {
+<         "id": "lepton-sonde-stm32f746g-disco-stlink",
+<         "type": "command",
+<         "command": "lepton.choisirSonde",
+<         "args": {
+<           "bsp": "stm32f746g-disco",
+<           "sonde": "stlink"
+<         }
+<       },
+<       {
+<         "id": "lepton-sonde-samd21-xplained-pro-cmsis-dap",
+<         "type": "command",
+<         "command": "lepton.choisirSonde",
+<         "args": {
+<           "bsp": "samd21-xplained-pro",
+<           "sonde": "cmsis-dap"
+<         }
+<       },
+<       {
+<         "id": "lepton-sonde-nucleo-wl55jc1-stlink",
+<         "type": "command",
+<         "command": "lepton.choisirSonde",
+<         "args": {
+<           "bsp": "nucleo-wl55jc1",
+<           "sonde": "stlink"
+<         }
