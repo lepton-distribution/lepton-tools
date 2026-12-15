@@ -1,0 +1,156 @@
+# État du chantier « vscodium-interface-automate »
+
+Source unique de l'état. Mis à jour en fin de chaque session (ORCHESTRATION §3).
+Dernière mise à jour : 2026-12-15 — PA-V0 clos : décisions prises, suggestions retenues appliquées,
+dossier et `CLAUDE.md` commités ; fusion dans `main` et push accordés par l'utilisateur (PA-P).
+
+## Prochaine action
+
+VIA-0 (`etapes/VIA-0-prototype.md`), dans une session neuve, sur la branche
+`vscodium-interface-automate/via-0` créée depuis `main` : tâche 1 (relevés, sans rien installer ni
+lancer), puis arrêt au PA-V1.
+
+## Étapes
+
+| Étape | Titre | Statut | Branche(s) | Passation |
+| --- | --- | --- | --- | --- |
+| plan | Plan du chantier (skill `lepton-portage-instructions`) | terminée (2026-12-15) ; PA-V0 clos | lepton-tools `vscodium-interface-automate/plan` (depuis `main` 009c144) : 39a5429 (skill de session), fb6ae61 (`importer-skills.sh` et tests), puis ce dossier et `CLAUDE.md` (2026-12-15) | — |
+| VIA-0 | Prototype : un point de grille rejoué par Playwright attaché à VSCodium | à faire | | |
+| VIA-1 | Socle : lanceur, profil et rootstock d'essai, outils de preuve, forme d'un scénario | à faire | | |
+| VIA-2 | Conversion des grilles de l'extension : lots 3 à 6 (hors débogage et cartes) | à faire | | |
+| VIA-3 | Scénarios de débogage sous QEMU (F8) | à faire | | |
+| VIA-4 | Conversion des essais de l'extension : ENV-64, ENV-69, espace-projet | à faire | | |
+| VIA-5 | Scénarios de l'espace généré | à faire | | |
+| VIA-6 | Tests dans l'éditeur : courses de temps, F8 avec adaptateur factice | à faire | | |
+| VIA-7 | Contrôles statiques et contrat JSON | à faire | | |
+| VIA-8 | Agent qui regarde l'écran, en appoint | à faire | | |
+| VIA-9 | Essais avec cartes | à faire | | |
+| VIA-10 | Validation Debian groupée | à faire | | |
+| VIA-11 | Entrée dans le cycle des chantiers | à faire | | |
+
+Statuts possibles : à faire, en cours, bloquée (raison), terminée (date), abandonnée (décision).
+
+## Emplacements
+
+Valeurs recopiées de `doc/espace-projet/STATUS.md` §Emplacements et de
+`scripts/install-vscodium.sh` le 2026-12-11. Le reste s'y lit par section, ainsi que dans
+`doc/devenv/DEVENV-STATUS.md` §Emplacements.
+
+| Clé | Valeur |
+| --- | --- |
+| `<LEPTON_TOOLS>` | `/Users/cle_d_anton/lepton-tools-dev/lepton-tools` |
+| `<ROOTSTOCK>` | `/Users/cle_d_anton/lepton` (lu seulement) |
+| Essais du chantier | `~/lepton-tools-dev/essais/via-<N>…` |
+| VSCodium (Mac) | `/Applications/VSCodium.app` ; lanceur `Contents/Resources/app/bin/codium` ; exécutable Electron `Contents/MacOS/VSCodium` (`doc/devenv/rapports/env-66-mac.md` ; présence relevée le 2026-12-15) |
+| VSCodium (VM) | `/usr/share/codium/codium` ; lanceur `codium` du `PATH` |
+| Profil réel, extensions (Mac et VM) | `~/.vscode-oss/extensions/` ; `~/.vscode-oss/argv.json` (locale) |
+| Profil réel, données (Mac) | `~/Library/Application Support/VSCodium/` (réglages : `User/settings.json`) |
+| Profil réel, données (VM) | `${XDG_CONFIG_HOME:-$HOME/.config}/VSCodium/` (réglages : `User/settings.json`) |
+
+Le profil réel n'est jamais la cible d'un scénario ; relevé avant et après : ORCHESTRATION §1.
+
+## Versions
+
+État de départ (`CADRAGE.md` §2, relevé le 2026-12-11). Les autres versions épinglées :
+`doc/espace-projet/STATUS.md` §Versions et `doc/devenv/DEVENV-STATUS.md` §Versions épinglées. Une
+étape qui change une version l'écrit ici.
+
+| Élément | Valeur de départ | Changé par |
+| --- | --- | --- |
+| lepton-tools | `main` 009c144 = distant (`git ls-remote`, 2026-12-15) | |
+| Extension Lepton | 0.6.1 (`extension/dist/lepton-0.6.1.vsix`) ; `npm test` : 35 tests | |
+| lepton | 0.5.1 | |
+| VSCodium | 1.135.06055 (`scripts/install-vscodium.sh`) ; Electron 42.8.1, Node du runtime 24.18.1 (R66-1) | |
+| Node.js | Mac v22.15.0 ; VM v20.19.2, npm 9.2.0 (EP-10) | |
+| `playwright-core` | non installé ; version à fixer au PA-V1 | |
+| Claude Code | 2.1.347 (Mac, 2026-12-15) | |
+
+## Décisions
+
+V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopiées.
+
+| ID | Date | Décision | Auteur |
+| --- | --- | --- | --- |
+| P1 | 2026-12-11 | Direction validée : scénarios écrits en scripts Playwright attachés à VSCodium, verdict calculé (`CADRAGE.md` §6.1 à §6.3) ; le plan commence par un prototype suivi d'un arrêt. | utilisateur (question posée) |
+| P2 | 2026-12-11 | Périmètre : l'extension **et** l'espace généré par `lepton generate` ; les grilles d'ENV-9 et d'EP-4 à EP-6 sont converties aussi. | utilisateur (question posée) |
+| P3 | 2026-12-11 | Inclus au plan, en plus de la conversion des grilles sous QEMU : (a) tests dans l'éditeur : courses de temps (L6-6), F8 avec un adaptateur de débogage factice ; (b) contrôles statiques et contrat JSON ; (c) agent qui regarde l'écran, pour mettre au point les scripts et couvrir ce qu'ils n'atteignent pas ; (d) essais avec cartes : **NUCLEO-F429ZI et NUCLEO-WL55JC1**, en fin de plan, avec autorisation d'écriture flash. | utilisateur (question posée) |
+| P4 | 2026-12-11 | Préfixe `VIA-N`, points d'arrêt `PA-Vn` ; branches `vscodium-interface-automate/via-<N>`. | utilisateur (question posée) |
+| P5 | 2026-12-11 | Découpage VIA-0 à VIA-11. L'utilisateur a validé sept étapes (prototype ; socle ; grilles des lots 3 à 6 ; débogage sous QEMU ; essais d'ENV-64, d'ENV-69 et d'espace-projet ; validation Debian ; entrée dans le cycle). P2 et P3 ajoutent VIA-5 à VIA-9 ; validation Debian et entrée dans le cycle renumérotées VIA-10 et VIA-11. Les essais avec cartes (« en fin de plan ») sont en VIA-9 : dernière étape de conversion, avant VIA-10 et VIA-11. | proposition de la session ; **confirmé par l'utilisateur** (PA-V0, 2026-12-15 ; T11) |
+| P6 | 2026-12-11 | Plan établi dans la session claude.ai, puis lancé dans une session Claude Code. État propre dans ce dossier (ORCHESTRATION, STATUS, HORS-PLAN, `etapes/`, `handoff/`, `rapports/`, `consignes/`). | utilisateur |
+| P7 | 2026-12-11 | H1 à H4 consignés dans `HORS-PLAN.md`. | proposition de la session ; **confirmé par l'utilisateur** (PA-V0, 2026-12-15) |
+| PA-V0 (relecture) | 2026-12-11 | Les 21 constats de la relecture indépendante (`rapports/plan-relecture.md` §1 A et B) : retenus et appliqués. Les suggestions (§1 C) : présentées le 2026-12-15, ligne suivante. | utilisateur |
+| PA-V0 (suggestions) | 2026-12-15 | Le §1 C du rapport compte 12 suggestions (S1 à S12), et non 11. Appliquées : S1 à S8, S9(a), S10, S11. Écartées : S9(b), contre-épreuve de L6-6 avec la 0.5.0 en VIA-3 (déjà en VIA-6) ; S12, longueur des contextes. Détail : `rapports/plan-relecture.md` §3. | utilisateur (question posée) |
+| PA-V0 (besoins) | 2026-12-15 | B1 et B3 de `CADRAGE.md` §3 confirmés. Les essais avec cartes (VIA-9) restent une exception à B1 : ils demandent la présence de l'utilisateur. | utilisateur (question posée) |
+| PA-V0 (découpage) | 2026-12-15 | VIA-0 à VIA-11 confirmées, cartes en VIA-9 (P5, T11). | utilisateur (question posée) |
+| PA-V0 (hors plan) | 2026-12-15 | H1 à H4 gardés hors plan (P7) ; H5 et H6 ajoutés par S10. | utilisateur (question posée) |
+| PA-V0 (clôture, PA-P) | 2026-12-15 | Fusion `--no-ff` de `vscodium-interface-automate/plan` dans `main` et push de `main` accordés (« oui fusionne et pousse »). La branche n'est pas poussée. | utilisateur |
+
+## Journal
+
+- 2026-12-08 au 2026-12-11 — Session claude.ai (dossier `<LEPTON_TOOLS>` connecté). Analyse d'un
+  document de propositions (`sources/`), lecture de `extension/` et des rapports d'essai, sans
+  rien exécuter. `CADRAGE.md` écrit le 2026-12-11. Analyse de faisabilité de la skill
+  `lepton-portage-instructions` validée par l'utilisateur (P1 à P4) ; plan écrit (ORCHESTRATION,
+  STATUS, HORS-PLAN, VIA-0 à VIA-11). Aucune skill de session appliquée : session de plan d'un
+  chantier nouveau. Aucun commit, aucune branche.
+- 2026-12-11 — Relecture du plan par un agent indépendant (effort `xhigh`, lecture seule), étape 8
+  de la skill. Rapport : `rapports/plan-relecture.md`. Aucun constat bloquant ; 21 constats à
+  corriger (9 graves), 11 suggestions. Contrôlés par la session dans le dépôt : 1, 2, 3, 4, 14,
+  16 ; lus dans les fichiers du plan : 5, 6, 7, 10, 11, 20, 21 ; non rejoués par la session : 8,
+  9, 12, 13, 15, 17, 18, 19.
+- 2026-12-11 — Les 21 constats appliqués sur décision de l'utilisateur. Principaux effets :
+  réglages d'essai dans le profil d'essai et non dans l'espace (1) ; garde contre l'écriture flash
+  en VIA-4 (2) ; profil réel défini en deux moitiés et relevé avant et après (3, 4) ; cartes de
+  P3 nommées (5) ; VIA-0 réordonnée, sans installation avant le PA-V1, geste d'A4 hors menu
+  contextuel (6, 7, 8) ; tension T12 et question Debian au PA-V2 (9) ; VIA-9 dépend de VIA-4
+  (10) ; cas L6-6 de VIA-6 rendu déterministe (15) ; règles de permission et volume disque au
+  PA-V3 (16, 17) ; VIA-11 recentrée sur les modèles et la skill de planification (19). Constats
+  8, 12 et 15 : appliqués sous leur forme prudente, leurs prémisses restant à prouver en VIA-0 et
+  en VIA-6. Suggestions non appliquées, dont deux portent sur des faits : exécutable du Mac déjà
+  consigné (`doc/devenv/rapports/env-66-mac.md`), contrôle de H14 déjà présent dans
+  `extension/test/package.test.ts`.
+- 2026-12-11 — Skill `vscodium-interface-automate-session` proposée à l'utilisateur dans la
+  session claude.ai (texte dérivé d'`espace-projet-session`, adapté aux règles de ce chantier :
+  profil réel, verdict calculé, écriture flash, réglages d'essai). Enregistrée sur le compte par
+  l'utilisateur (présente dans la copie synchronisée de la session claude.ai).
+- 2026-12-11 — **`scripts/importer-skills.sh` refuse l'import sur le Mac** (« absent de la copie
+  synchronisée »), pour la skill nouvelle comme pour `devenv-session`. Constat de l'utilisateur
+  (Claude Code 2.1.345) : les skills du compte ne sont plus sous
+  `~/.claude/skills/synced/<bucket>/<nom>/` (il n'y reste que les skills fournies par Anthropic),
+  mais sous `~/.claude/plugins/synced/<bucket>/<nom>/skills/<nom>/SKILL.md`, chacune emballée en
+  plugin ; sept d'entre elles existent en deux répertoires, `<nom>` et `<nom>~g2`, dont le sens
+  n'est pas établi. Le script, les tests `tests/test_importer_skills.py`, `CLAUDE.md` et
+  `doc/devenv/ORCHESTRATION.md` §5bis citent l'ancien emplacement : correction d'outillage à
+  décider (hors étape). Les cinq skills du dépôt sont identiques à celles du compte : rien à
+  réimporter pour elles.
+- 2026-12-11 — Suites du constat. (1) `~g2` : génération plus récente du même plugin (même
+  `server_plugin_id`, une entrée au manifeste) ; seule `lepton-cibles`, modifiée le jour même,
+  diffère entre ses générations, et c'est `~g2` qui égale le dépôt et le compte. (2) Skill
+  `vscodium-interface-automate-session` copiée par l'utilisateur de `plugins/synced/` vers
+  `.claude/skills/` (empreinte égale à celle du compte) : **non suivie, commit dédié à faire**.
+  (3) Correctif préparé par la session claude.ai sur demande de l'utilisateur, **non commité** :
+  `scripts/importer-skills.sh` cherche d'abord sous `plugins/synced/<bucket>/<nom>[~gN]/skills/<nom>/`
+  (génération la plus haute, identifiant du `.meta.json` associé au nom dans `manifest.json`),
+  puis à l'ancien emplacement ; `tests/test_importer_skills.py` : 35 tests (19 d'origine
+  inchangés, 16 nouveaux). Joués dans la session claude.ai seulement (bash 5.2, Linux) : **à
+  rejouer sur le Mac** (bash, awk et sed de macOS) avant commit. `CLAUDE.md` l. 17 cite encore
+  l'ancien emplacement.
+- 2026-12-11 — Tests du correctif rejoués sur le Mac par l'utilisateur : verts. Sur son
+  autorisation (« je t'autorise à le faire à ma place »), la session claude.ai a créé la branche
+  `vscodium-interface-automate/plan` depuis `main` 009c144 et fait deux commits, à l'identité git
+  de l'utilisateur : 39a5429 (import de la skill de session) et fb6ae61 (`importer-skills.sh` et
+  tests). `main` inchangé ; rien de poussé ; ce dossier et `.claude/settings.local.json` restent
+  non suivis. Droit de suppression accordé à la session pour les verrous de git. Essai à blanc
+  `scripts/importer-skills.sh -n` sur le Mac : non fait par la session (elle n'a pas accès à
+  `~/.claude`).
+- 2026-12-11 — Essai à blanc `scripts/importer-skills.sh -n` joué sur le Mac par l'utilisateur, à
+  fb6ae61 : six skills « identique » (cinq en génération 2, `vscodium-interface-automate-session`
+  en génération 1), avis « génération 1 (lepton-cibles) : contenu différent, ignorée ». Conforme
+  à l'attendu : le correctif fonctionne avec bash, awk et sed de macOS.
+- 2026-12-15 — PA-V0, session Claude Code (2.1.347) sur le Mac. État conforme à ce fichier ; `main`
+  égal au distant (009c144). Prémisses des suggestions contrôlées dans le dépôt, sauf S5 (non
+  rejouée) et S11 (à observer en VIA-0). Décisions de l'utilisateur : §Décisions, lignes PA-V0.
+  Suggestions retenues appliquées ; `tests/test_importer_skills.py` : 35 verts. `CLAUDE.md` complété
+  (chantier, skill, branches, copie synchronisée sous `~/.claude/plugins/synced/`). Pas de nouvelle
+  relecture indépendante : retouches issues de celle du 2026-12-11. Aucun VSCodium lancé, rien
+  d'installé. Deux commits sur `vscodium-interface-automate/plan` : ce dossier, puis `CLAUDE.md`.

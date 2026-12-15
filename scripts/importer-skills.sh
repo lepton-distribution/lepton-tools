@@ -6,15 +6,25 @@
 #   -n  essai à blanc : affiche l'état de chaque skill et le diff dépôt → compte, n'écrit rien.
 #
 # Les skills du dépôt se modifient sur le compte claude.ai (Claude Desktop). Claude Code en
-# télécharge une copie dans ~/.claude/skills/synced/<bucket>/<nom>/ au démarrage d'une session
-# (`claude -p` lancé hors du dépôt suffit). Ce script recopie cette copie dans
-# .claude/skills/<nom>/ du dépôt, fichiers retirés sur le compte compris.
+# télécharge une copie au démarrage d'une session (`claude -p` lancé hors du dépôt suffit). Ce
+# script recopie cette copie dans .claude/skills/<nom>/ du dépôt, fichiers retirés sur le compte
+# compris. Deux emplacements de la copie synchronisée, cherchés dans cet ordre :
+#   1. ~/.claude/plugins/synced/<bucket>/<nom>[~gN]/skills/<nom>/ (constaté le 2026-12-11, Claude
+#      Code 2.1.345 : chaque skill du compte est emballé en plugin). Le répertoire du plugin est
+#      <nom> (génération 1) ou <nom>~gN (génération N) ; plusieurs générations peuvent coexister
+#      (l'ancienne reste après une mise à jour du skill). La génération la plus haute est prise ;
+#      son <répertoire>.meta.json doit porter un `server_plugin_id` que manifest.json associe à ce
+#      nom. Une génération plus ancienne au contenu différent est signalée, sans bloquer.
+#   2. ~/.claude/skills/synced/<bucket>/<nom>/ (emplacement d'origine), si le skill n'est pas
+#      sous 1. S'il est aux deux endroits, 1 prime ; un contenu différent sous 2 est signalé.
 # Sans argument : les skills déjà présents dans .claude/skills/. Un nouveau skill se nomme en
-# argument ; les autres skills du compte ne sont jamais copiés.
-# Contrôles, pour tous les skills avant toute écriture (tout ou rien) : nom en [a-z0-9-], une seule
-# copie synchronisée (<bucket>), SKILL.md présent côté compte, `name:` du frontmatter égal au nom,
+# argument ; les autres skills du compte ne sont jamais copiés. Un skill fourni par un plugin à
+# plusieurs skills (<plugin>/skills/<autre nom>/) n'est pas importé par ce script.
+# Contrôles, pour tous les skills avant toute écriture (tout ou rien) : nom en [a-z0-9-], un seul
+# <bucket> par emplacement, SKILL.md présent côté compte, `name:` du frontmatter égal au nom,
 # aucun lien symbolique, aucune modification non commitée ni fichier non suivi sous
 # .claude/skills/<nom>/. Les .DS_Store ne sont ni comparés ni copiés. Le script ne commite pas.
+# Lancer d'abord avec -n : le diff montre ce que la génération retenue changerait.
 # Codes de retour : 0 copié ou rien à copier (ou accepté avec -n), 1 usage, 2 refus ou échec.
 set -u
 export LC_ALL=C
@@ -48,18 +58,33 @@ haut="$(cd "$haut" && pwd -P)"
 skills="$racine/.claude/skills"
 [ -L "$skills" ] && refus "$skills est un lien symbolique"
 
-# Copie synchronisée du compte : un seul <bucket> porteur d'un manifest.json.
-synced="$HOME/.claude/skills/synced"
+# Copies synchronisées du compte : par emplacement, un seul <bucket> porteur d'un manifest.json.
+plugins_synced="$HOME/.claude/plugins/synced"
+skills_synced="$HOME/.claude/skills/synced"
 relance="lancer une session Claude Code, ou claude -p hors du dépôt"
-buckets=()
-for m in "$synced"/*/manifest.json; do
-  [ -f "$m" ] && buckets+=("${m%/manifest.json}")
-done
-case ${#buckets[@]} in
-  0) refus "aucune copie synchronisée dans $synced ($relance)" ;;
-  1) compte="${buckets[0]}" ;;
-  *) refus "plusieurs copies synchronisées dans $synced : $(printf '%s ' "${buckets[@]##*/}")" ;;
-esac
+
+# bucket_de RACINE : pose `trouve` (chemin du <bucket>, vide s'il n'y en a pas) ; plusieurs : refus.
+trouve=""
+bucket_de() {
+  local m
+  local -a liste
+  liste=()
+  trouve=""
+  for m in "$1"/*/manifest.json; do
+    [ -f "$m" ] && liste+=("${m%/manifest.json}")
+  done
+  case ${#liste[@]} in
+    0) ;;
+    1) trouve="${liste[0]}" ;;
+    *) refus "plusieurs copies synchronisées dans $1 : $(printf '%s ' "${liste[@]##*/}")" ;;
+  esac
+}
+bucket_de "$plugins_synced"
+compte_plugins="$trouve"
+bucket_de "$skills_synced"
+compte_skills="$trouve"
+[ -n "$compte_plugins$compte_skills" ] \
+  || refus "aucune copie synchronisée dans $plugins_synced ni dans $skills_synced ($relance)"
 
 noms=()
 if [ $# -gt 0 ]; then
@@ -94,11 +119,111 @@ nom_frontmatter() {
     }' "$1"
 }
 
+# id_meta FICHIER : `server_plugin_id` d'un <répertoire>.meta.json.
+id_meta() {
+  sed -n 's/.*"server_plugin_id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$1" | head -n 1
+}
+
+# au_manifeste MANIFESTE ID NOM : vrai si un plugin du manifeste porte cet identifiant et ce nom.
+au_manifeste() {
+  awk -v id="$2" -v n="$3" '
+    BEGIN { RS = "{" }
+    index($0, "\"pluginId\"") {
+      if ($0 ~ ("\"pluginId\"[[:space:]]*:[[:space:]]*\"" id "\"") &&
+          $0 ~ ("\"name\"[[:space:]]*:[[:space:]]*\"" n "\"")) ok = 1
+    }
+    END { exit ok ? 0 : 1 }' "$1"
+}
+
+# generation REPERTOIRE NOM : numéro de génération d'un répertoire de plugin (<nom> : 1,
+# <nom>~gN : N) ; rien si le répertoire n'est pas une génération de ce nom.
+generation() {
+  local base="${1##*/}" g
+  if [ "$base" = "$2" ]; then
+    echo 1
+    return
+  fi
+  case "$base" in
+    "$2"~g*) ;;
+    *) return ;;
+  esac
+  g="${base#"$2"~g}"
+  case "$g" in
+    "" | *[!0-9]*) return ;;
+  esac
+  echo "$g"
+}
+
+# source_de NOM : pose `src` (répertoire du skill côté compte), `origine` (texte) et `avis`
+# (lignes d'information, vide le plus souvent). Refus si le skill est introuvable ou incohérent.
+src=""
+origine=""
+avis=""
+source_de() {
+  local s="$1" d g max=0 choisi="" meta id
+  src=""
+  origine=""
+  avis=""
+  if [ -n "$compte_plugins" ]; then
+    for d in "$compte_plugins/$s" "$compte_plugins/$s"~g*; do
+      [ -e "$d" ] || [ -L "$d" ] || continue
+      g="$(generation "$d" "$s")"
+      [ -n "$g" ] || continue
+      [ -L "$d" ] && refus "$s : $d est un lien symbolique"
+      [ -L "$d/skills" ] && refus "$s : $d/skills est un lien symbolique"
+      [ -L "$d/skills/$s" ] && refus "$s : $d/skills/$s est un lien symbolique"
+      [ -f "$d/skills/$s/SKILL.md" ] || continue
+      if [ "$g" -gt "$max" ]; then
+        max="$g"
+        choisi="$d"
+      fi
+    done
+  fi
+  if [ -n "$choisi" ]; then
+    meta="$choisi.meta.json"
+    [ -f "$meta" ] || refus "$s : $meta absent, copie synchronisée incomplète ($relance)"
+    id="$(id_meta "$meta")"
+    [ -n "$id" ] || refus "$s : server_plugin_id illisible dans $meta"
+    case "$id" in
+      *[!A-Za-z0-9_-]*) refus "$s : server_plugin_id inattendu dans $meta : « $id »" ;;
+    esac
+    au_manifeste "$compte_plugins/manifest.json" "$id" "$s" \
+      || refus "$s : $id (${choisi##*/}) n'est pas associé à ce nom dans $compte_plugins/manifest.json ($relance)"
+    src="$choisi/skills/$s"
+    origine="plugin, génération $max"
+    for d in "$compte_plugins/$s" "$compte_plugins/$s"~g*; do
+      [ "$d" = "$choisi" ] && continue
+      g="$(generation "$d" "$s")"
+      [ -n "$g" ] || continue
+      [ -f "$d/skills/$s/SKILL.md" ] || continue
+      diff -rq -x .DS_Store "$d/skills/$s" "$src" >/dev/null 2>&1 \
+        || avis="$avis  génération $g (${d##*/}) : contenu différent, ignorée
+"
+    done
+    if [ -n "$compte_skills" ] && [ -f "$compte_skills/$s/SKILL.md" ]; then
+      diff -rq -x .DS_Store "$compte_skills/$s" "$src" >/dev/null 2>&1 \
+        || avis="$avis  ancien emplacement ($compte_skills/$s) : contenu différent, ignoré
+"
+    fi
+    return
+  fi
+  if [ -n "$compte_skills" ]; then
+    [ -L "$compte_skills/$s" ] && refus "$s : $compte_skills/$s est un lien symbolique"
+    if [ -f "$compte_skills/$s/SKILL.md" ]; then
+      src="$compte_skills/$s"
+      origine="ancien emplacement"
+      return
+    fi
+  fi
+  refus "$s : absent de la copie synchronisée (cherché : ${compte_plugins:-$plugins_synced}/$s[~gN]/skills/$s, ${compte_skills:-$skills_synced}/$s ; téléversé sur claude.ai ? $relance)"
+}
+
 # Contrôles : tous les skills avant toute écriture.
+sources=()
+origines=()
+avis_tous=()
 for s in "${noms[@]}"; do
-  src="$compte/$s"
-  [ -L "$src" ] && refus "$s : $src est un lien symbolique"
-  [ -f "$src/SKILL.md" ] || refus "$s : absent de la copie synchronisée $compte (téléversé sur claude.ai ? $relance)"
+  source_de "$s"
   n="$(nom_frontmatter "$src/SKILL.md")"
   [ "$n" = "$s" ] || refus "$s : le frontmatter de $src/SKILL.md porte name: « $n »"
   [ -z "$(find "$src" -type l -print)" ] || refus "$s : lien symbolique dans $src"
@@ -107,13 +232,16 @@ for s in "${noms[@]}"; do
     || refus "$s : git status en échec"
   [ -z "$sale" ] || refus "$s : modifications non commitées ou fichiers non suivis dans .claude/skills/$s :
 $sale"
+  sources+=("$src")
+  origines+=("$origine")
+  avis_tous+=("$avis")
 done
 
 # Comparaison dépôt → compte.
 etats=()
 i=0
 for s in "${noms[@]}"; do
-  src="$compte/$s"
+  src="${sources[i]}"
   dst="$skills/$s"
   if [ ! -e "$dst" ]; then
     e="nouveau"
@@ -126,14 +254,15 @@ for s in "${noms[@]}"; do
     esac
   fi
   etats[i]="$e"
-  i=$((i + 1))
-  echo "$s : $e"
+  echo "$s : $e (${origines[i]})"
+  [ -n "${avis_tous[i]}" ] && printf '%s' "${avis_tous[i]}"
   if [ "$blanc" -eq 1 ]; then
     case "$e" in
       modifié) diff -ru -x .DS_Store "$dst" "$src" ;;
       nouveau) (cd "$src" && find . -type f ! -name .DS_Store | sort | sed 's|^\./|  + |') ;;
     esac
   fi
+  i=$((i + 1))
 done
 
 [ "$blanc" -eq 1 ] && exit 0
@@ -144,11 +273,12 @@ trap '[ -n "$tmp" ] && rm -rf "$tmp"' EXIT
 i=0
 for s in "${noms[@]}"; do
   e="${etats[i]}"
+  src="${sources[i]}"
   i=$((i + 1))
   [ "$e" = "identique" ] && continue
   mkdir -p "$skills" || refus "création de $skills impossible"
   tmp="$skills/.import-$s.$$"
-  cp -R "$compte/$s" "$tmp" || refus "$s : copie vers $tmp en échec"
+  cp -R "$src" "$tmp" || refus "$s : copie vers $tmp en échec"
   find "$tmp" -name .DS_Store -type f -exec rm -f {} + || refus "$s : retrait des .DS_Store en échec"
   rm -rf "${skills:?}/$s" || refus "$s : retrait de l'ancien $skills/$s en échec"
   mv "$tmp" "$skills/$s" || refus "$s : remplacement de $skills/$s en échec"
