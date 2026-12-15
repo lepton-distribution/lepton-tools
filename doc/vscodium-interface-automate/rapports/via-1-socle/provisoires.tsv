@@ -1,0 +1,4 @@
+scénario	rejeu	verdict	attendu	tenu	durée_s	cause
+provisoire/temoin-qui-passe	1	conforme	échec	NON	25.288	
+provisoire/tierces	1	conforme	conforme	oui	26.139	
+provisoire/vsix-053	1	conforme	conforme	oui	24.632	

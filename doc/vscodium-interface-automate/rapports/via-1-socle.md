@@ -102,3 +102,78 @@ fonction en a un : `autoGraft.enabled` (F2), `redirectTrunkCreations` (F3), `con
 - Relevé du profil réel avant et après les deux appels à `codium` : identique.
 - Quatre clones lus de `<ROOTSTOCK>` : mêmes têtes, aucun fichier modifié.
 - `npm test` : 35 réussis. `pytest` : 718 réussis (12 min 54).
+
+## 2. Réalisé (selon le PA-V3, `STATUS.md` §Décisions)
+
+`essais-vscodium/` ; mode d'emploi : `essais-vscodium/README.md` (lancer, lire le rapport, écrire un
+scénario). Commits 6aa9d8b (socle) et e4ae081 (règle de permission).
+
+| Fichier | Rôle | Repris de |
+| --- | --- | --- |
+| `lancer.mjs` | Choix des scénarios, exécution, synthèse, code de retour, suppressions | — |
+| `socle/vscodium.mjs` | Relevé du profil réel, profil d'essai, lancement, attache, fermeture | `pilote.mjs`, `relever-profil-reel.sh` (VIA-0) |
+| `socle/rootstock.mjs` | Modèle, copie, instantané et écarts, état de `<ROOTSTOCK>` | `bout-en-bout.sh`, `a4.mjs` |
+| `socle/moteur.mjs` | Étapes, preuves, verdict, contre-épreuve | `a4.mjs` |
+| `socle/fenetre.mjs`, `socle/hote.mjs` | Gestes partagés ; emplacements par hôte | `a4.mjs`, `pilote.mjs` |
+| `outils/` | Enveloppe de `lepton`, instantané | `env-69-extension/` (originaux intacts) |
+| `scenarios/lot6/a4.mjs` | Point A4 | `a4.mjs` |
+| `scenarios/socle/` | Témoin faux, témoin de l'enveloppe, espace régénéré | — |
+
+## 3. Preuves
+
+Pièces : `via-1-socle/`.
+
+| Critère | Résultat | Pièce |
+| --- | --- | --- |
+| A4, dix exécutions | 10 « conforme » sur 10 (24,8 à 26,2 s) | `rejeux-a4.tsv` |
+| Témoin faux (redirection coupée) | « échec », parce que `file owner` manque au journal | `tout.tsv` |
+| Témoin faux qui passerait (scénario provisoire : même attente, redirection active) | signalé « ÉCART », code 1 | `provisoires.tsv` |
+| Enveloppe contournée (`lepton.path` sur le vrai `lepton`) | « enveloppe contournée » | `temoin-enveloppe.json` |
+| Espace régénéré en cours de scénario (`seed config add`, qui appelle `lepton generate`) | fichier d'espace réécrit, puis A4 conforme, appels au journal | `regeneration.json` |
+| VSCodium qui sort aussitôt, puis exécutable absent | « VSCodium n'a pas démarré (…) », code 1 | `vscodium-absent.tsv` |
+| `lepton` introuvable | « lepton introuvable : … », code 2 | `lepton-introuvable.json` |
+| Port 9333 occupé | refus avant toute suppression et tout lancement, code 2 | — |
+| Profil hors d'`essais/vscodium/` | refusé | — |
+| Interruption (SIGINT, SIGTERM) pendant un scénario | code 130, aucun processus d'essai restant | — |
+| Extensions tierces | clangd, CMake Tools, Cortex-Debug et ses dépendances, XML, pack français : installées aux versions épinglées ; A4 conforme avec les quatre premières | `provisoires.tsv` |
+| `.vsix` 0.5.3 tiré de l'historique | installé ; A4 conforme avec lepton 0.5.1 | `provisoires.tsv` |
+| Profil réel, clones lus de `<ROOTSTOCK>` | identiques avant et après, à chaque exécution menée à son terme | `tout-execution.json` |
+| `grep -rn /Users/ essais-vscodium` (hors `node_modules/`) | vide | — |
+| `npm test` | 35 avant, 35 après | — |
+| `pytest` | 718 avant, 718 après | — |
+
+Contre-épreuve d'A4 (T2) : `--contre-epreuve lot6/a4`, réglage `lepton.redirectTrunkCreations: false`,
+verdict « échec » (`contre-epreuve-a4.tsv`).
+
+## 4. Écarts avec le texte de l'étape
+
+- **Garde de l'enveloppe.** L'étape demandait de comparer l'heure du dernier appel à celle du dernier
+  geste. Ce critère ne distingue pas une enveloppe contournée d'une extension qui n'appelle rien : le
+  témoin faux serait tombé dans « enveloppe contournée ». La garde compare le journal au canal
+  « Lepton » (§1.10), où l'extension écrit l'exécutable de chaque appel : tout appel annoncé doit être
+  au journal. Elle vaut aussi pour un scénario d'absence.
+- **Régénération.** Dans un rootstock inchangé, `lepton generate` ne réécrit rien (« inchangé »).
+  L'essai passe par `seed config add`, qui change la graine puis appelle la même fonction.
+
+## 5. Constats
+
+- **Socket de VSCodium (macOS).** VSCodium crée un socket dans `--user-data-dir` ; au-delà de 103
+  caractères, aucune fenêtre ne s'ouvre. Première exécution perdue ainsi. Répertoires de travail
+  raccourcis (`t<NN>/p/donnees`) et refus explicite au-delà.
+- **Preuve trop faible.** La première preuve de fenêtre d'A4 (nom du fichier dans l'explorateur)
+  passait aussi dans le témoin faux. Remplacée par le message de l'extension dans la barre d'état.
+- **Badge de lien.** Après l'adoption, l'explorateur ne montre pas encore le badge de lien sur le
+  fichier (`a4.png`), alors que l'instantané prouve le lien. Affichage de VSCodium ; non suivi plus loin.
+
+## 6. Limites
+
+- Debian : emplacements écrits d'après les documents, rien d'exécuté. A4 y est à rejouer avant VIA-2
+  (T12).
+- La preuve « aucun appel de telle forme » n'est pas écrite : aucun scénario ne la demande encore. VIA-2
+  l'ajoutera si un point l'exige ; la garde de l'enveloppe la rend fiable.
+- Les extensions tierces sont installées ; leur fonctionnement dans la fenêtre est à prouver en VIA-2.
+- Construction dans un scénario : démarche mesurée (§1.2), pas encore de fonction dans le socle.
+- Règle de permission : les lancements faits seuls, dans la forme de la règle, ont été acceptés sans
+  intervention ; la session n'a pas vérifié si la règle ou le classifieur en a décidé.
+- Les rapports s'accumulent sous `essais/vscodium/` (61 Mo après onze exécutions) : seuls les
+  profils et les rootstocks sont supprimés d'office.

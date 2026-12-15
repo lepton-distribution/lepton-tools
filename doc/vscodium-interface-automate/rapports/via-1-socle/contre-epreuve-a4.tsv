@@ -1,0 +1,2 @@
+scénario	rejeu	verdict	attendu	tenu	durée_s	cause
+lot6/a4	1	échec	échec	oui	63.648	nouveau fichier dans le trunk : journal : « file owner /Users/cle_d_anton/lepton-tools-dev/essais/vscodium/20261215-152553/t01/rootstock/trunk/sys/user/essai/etc/essai_a4.c --json » absent
