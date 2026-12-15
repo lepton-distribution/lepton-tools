@@ -1,0 +1,12 @@
+{
+  "lepton.path": "/Users/cle_d_anton/lepton-tools-dev/lepton-tools/doc/vscodium-interface-automate/rapports/via-0-prototype/lepton-horodate.sh",
+  "files.simpleDialog.enable": true,
+  "window.dialogStyle": "custom",
+  "workbench.startupEditor": "none",
+  "workbench.editor.restoreEditors": false,
+  "explorer.compactFolders": false,
+  "update.mode": "none",
+  "extensions.autoUpdate": "off",
+  "extensions.autoCheckUpdates": false,
+  "extensions.ignoreRecommendations": true
+}

@@ -1,0 +1,4 @@
+## menu explorateur (defaut)
+absent du contenu de la fenêtre après 5 s
+## sortie
+délai dépassé (20000 ms) : sortie de VSCodium
