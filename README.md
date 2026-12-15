@@ -150,6 +150,7 @@ Bout en bout (construction et fumée QEMU, chaîne Arm et QEMU requis) :
 | `.claude/hooks/proteger-trunk.py`, `.claude/settings.json` | Hook refusant les écritures dans le trunk |
 | `scripts/oracle/` | Capture et comparaison d'oracle de non-régression |
 | `scripts/bout-en-bout.sh` | Bout en bout de `lepton` : graine an386 → check → lock → cmake → fumée QEMU |
+| `essais-vscodium/lancer.mjs` | Scénarios d'essai de l'extension, joués dans VSCodium (`essais-vscodium/README.md`) |
 | `doc/devenv/SPECIFICATION.md` | Spécification fonctionnelle (exigences et décisions) |
 | `doc/devenv/ORCHESTRATION.md` | Organisation : dépôts, hôtes, cycle de session, points d'arrêt, dépendances |
 | `doc/devenv/DEVENV-STATUS.md` | État du chantier (source unique) |

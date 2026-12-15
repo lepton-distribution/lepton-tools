@@ -1,0 +1,156 @@
+// Joue un scénario et calcule son verdict. Forme d'un scénario : README.md.
+// Verdicts : conforme ; échec (une preuve manque ou est en trop) ; enveloppe contournée (des appels de
+// lepton échappent au journal : les preuves du journal ne valent rien) ; erreur (pas de verdict).
+import fs from "node:fs";
+import path from "node:path";
+import { Arret, attendre, DEPOT, LEPTON, lireSiPresent, pause } from "./hote.mjs";
+import { copierModele, ecarts, executer, instantane, PROJET } from "./rootstock.mjs";
+import { canalLepton, creerProfil, ouvrir } from "./vscodium.mjs";
+
+const DELAI_PREUVE = 20000;    // attente de chaque ligne du journal et de chaque texte
+const CALME = 3000;            // fin des appels : aucun en cours, aucune ligne nouvelle depuis CALME
+
+/** Même scénario, rendu défectueux par sa contre-épreuve (PA-V3, T2) : il doit échouer. */
+export function contreEpreuve(s) {
+  const c = s.contreEpreuve;
+  if (!c) throw new Arret(`aucune contre-épreuve déclarée : ${s.titre}`);
+  if (c.omettre && !s.etapes.some((e) => e.nom === c.omettre)) throw new Arret(`étape à omettre inconnue : ${c.omettre}`);
+  return { ...s, titre: `${s.titre} — contre-épreuve`, attendu: "échec", raison: c.raison, vsix: c.vsix,
+    omettre: c.omettre, reglages: { ...s.reglages, ...c.reglages } };
+}
+
+/** Appels lus dans le journal de l'enveloppe. */
+function lireJournal(fichier) {
+  return lireSiPresent(fichier).split("\n").filter(Boolean).map((l) => {
+    const [, ms, quoi, pid, code, args] = /^(\d+) (début|fin) (\d+) (\S+) ?(.*)$/.exec(l) ?? [];
+    if (!ms) throw new Arret(`ligne du journal illisible : ${l}`);
+    return { ms: Number(ms), quoi, pid, code, args };
+  });
+}
+
+/** Appels que l'extension dit avoir faits (canal « Lepton » : `$ <exécutable> <arguments>    (<cwd>)`). */
+const appelsDuCanal = (profil) => canalLepton(profil).split("\n").filter((l) => /^\$ .* {4}\(.*\)$/.test(l));
+
+/** Joue `scenario` : pièces dans `dir` ; profil et rootstock dans `travail` (chemin court : SOCKET_MAX). */
+export async function jouer(scenario, dir, travail, modele) {
+  const racine = path.join(travail, "rootstock");
+  const profil = path.join(travail, "p");
+  const enveloppe = path.join(travail, "lepton-journal.sh");
+  const journal = path.join(travail, "appels.log");
+  const raisons = [];
+  const etapes = [];
+  const debut = Date.now();
+  let vscodium, page, erreur, extension, contournee = false;
+
+  const appelsFinis = () => attendre("fin des appels de lepton", async () => {
+    const l = lireJournal(journal);
+    if (l.filter((a) => a.quoi === "début").length !== l.filter((a) => a.quoi === "fin").length) return false;
+    await pause(CALME);
+    return lireJournal(journal).length === l.length;
+  }, 60000);
+
+  try {
+    fs.mkdirSync(travail, { recursive: true });
+    copierModele(modele, racine);
+    fs.copyFileSync(path.join(DEPOT, "essais-vscodium/outils/lepton-journal.sh"), enveloppe);
+    fs.chmodSync(enveloppe, 0o755);
+    fs.symlinkSync(LEPTON, path.join(travail, "lepton-reel"));
+    extension = creerProfil(profil, { ...scenario, reglages: { "lepton.path": enveloppe, ...scenario.reglages } });
+
+    vscodium = await ouvrir(profil, path.join(racine, `${PROJET}.code-workspace`), path.join(dir, "vscodium.log"));
+    page = vscodium.page;
+    // avant que l'observateur soit posé, un geste dans le trunk passe inaperçu (H7)
+    await attendre("observateur de l'extension posé (canal « Lepton »)",
+      () => /^Watching \d+ scion/m.test(canalLepton(profil)), 60000);
+    await appelsFinis();
+
+    const ctx = {
+      page, racine, projet: PROJET, trunk: path.join(racine, "trunk"),
+      clone: `depots/lepton-project/${PROJET}/scion`,
+      /** Geste fait au terminal dans l'essai d'origine : vrai lepton, hors du journal de l'extension. */
+      lepton: (...args) => executer(LEPTON, args, { cwd: racine }),
+    };
+    for (const [i, etape] of scenario.etapes.entries()) {
+      const prefixe = path.join(dir, `etape-${i + 1}`);
+      const avant = etape.instantane && instantane(racine, `${prefixe}-avant.tsv`);
+      const deja = lireJournal(journal).length;
+      const r = { nom: etape.nom, preuves: 0 };
+      etapes.push(r);
+      const constater = (ok, raison) => { r.preuves++; if (!ok) raisons.push(`${etape.nom} : ${raison}`); };
+      if (scenario.omettre !== etape.nom) await etape.geste(ctx);
+      // fenêtre : les présences se guettent dès la fin du geste (message bref de la barre d'état,
+      // notification) ; les absences se jugent après la fin des appels
+      const fenetre = etape.fenetre?.(ctx) ?? [];
+      const voir = ({ cible, present = true }) => cible(page).first()
+        .waitFor({ state: present ? "visible" : "hidden", timeout: DELAI_PREUVE }).then(() => true, () => false);
+      const vus = fenetre.filter((f) => f.present !== false).map((f) => [f, voir(f)]);
+
+      // journal : appels attendus, dans l'ordre, terminés avec le code attendu (0 par défaut)
+      let rang = deja - 1;
+      for (const attendu of etape.journal?.(ctx) ?? []) {
+        const { args, code = 0 } = typeof attendu === "string" ? { args: attendu } : attendu;
+        const trouve = await attendre(args, () => {
+          const n = lireJournal(journal).findIndex((a, k) => k > rang && a.quoi === "fin" && a.args === args);
+          return n >= 0 && { n };
+        }, DELAI_PREUVE).catch(() => null);
+        if (trouve) rang = trouve.n;
+        const obtenu = trouve && lireJournal(journal)[trouve.n].code;
+        constater(trouve && Number(obtenu) === code, trouve
+          ? `journal : « ${args} » : code ${obtenu}, attendu ${code}` : `journal : « ${args} » absent`);
+      }
+      await appelsFinis();
+      for (const [f, vu] of vus) constater(await vu, `fenêtre : absent : ${f.quoi}`);
+      for (const f of fenetre.filter((x) => x.present === false)) {
+        constater(await voir(f), `fenêtre : présent : ${f.quoi}`);
+      }
+      // instantané : exactement ces écarts, rien d'autre
+      if (avant) {
+        const attendus = etape.instantane(ctx);
+        const obtenus = ecarts(avant, instantane(racine, `${prefixe}-apres.tsv`));
+        fs.writeFileSync(`${prefixe}-ecarts.tsv`, obtenus.join("\n") + "\n");
+        for (const l of attendus) constater(obtenus.includes(l), `instantané : attendu et absent : ${l}`);
+        for (const l of obtenus) if (!attendus.includes(l)) constater(false, `instantané : en trop : ${l}`);
+      }
+      await page.screenshot({ path: `${prefixe}.png` });
+      if (!r.preuves) throw new Arret(`étape sans preuve : ${etape.nom}`);
+      if (raisons.length) break;       // les étapes suivantes partiraient d'un état faux
+    }
+    if (!etapes.length) throw new Arret("scénario sans étape");
+  } catch (e) {
+    erreur = e instanceof Arret ? e.message : e.stack;
+    await page?.screenshot({ path: path.join(dir, "erreur.png") }).catch(() => {});
+  } finally {
+    await vscodium?.fermer().catch((e) => { erreur ??= `fermeture : ${e.message}`; });
+  }
+
+  // garde de l'enveloppe : tout appel annoncé par l'extension doit être dans le journal. Sans elle, un
+  // lepton.path perdu ferait taire le journal, et une absence d'appel passerait pour prouvée.
+  let appels = [];
+  try {
+    appels = lireJournal(journal);
+    const annonces = appelsDuCanal(profil);
+    const ailleurs = annonces.filter((l) => !l.startsWith(`$ ${enveloppe} `));
+    const notes = appels.filter((a) => a.quoi === "début").length;
+    contournee = Boolean(vscodium) && (ailleurs.length > 0 || annonces.length !== notes || !notes);
+    if (contournee) {
+      raisons.push(`enveloppe : ${annonces.length} appel(s) dans le canal, ${notes} dans le journal`,
+        ...ailleurs.slice(0, 3).map((l) => `enveloppe : appel hors enveloppe : ${l}`));
+    }
+    fs.writeFileSync(path.join(dir, "canal-lepton.log"), canalLepton(profil));
+    if (fs.existsSync(journal)) fs.copyFileSync(journal, path.join(dir, "appels.log"));
+  } catch (e) {
+    erreur ??= e.message;
+  }
+  const verdict = erreur ? "erreur" : contournee ? "enveloppe contournée" : raisons.length ? "échec" : "conforme";
+  // un échec attendu doit l'être pour la raison attendue
+  const attendu = scenario.attendu ?? "conforme";
+  const bonneRaison = !scenario.raison || raisons.some((r) => r.includes(scenario.raison));
+  const resultat = {
+    titre: scenario.titre, source: scenario.source, verdict, attendu,
+    tenu: verdict === attendu && bonneRaison, raisonAttendue: scenario.raison, raisons, erreur,
+    duree_s: (Date.now() - debut) / 1000, travail, extension, reglages: scenario.reglages, etapes,
+    journal: appels.filter((a) => a.quoi === "fin").map((a) => `${a.code} ${a.args}`),
+  };
+  fs.writeFileSync(path.join(dir, "resultat.json"), JSON.stringify(resultat, null, 2) + "\n");
+  return resultat;
+}
