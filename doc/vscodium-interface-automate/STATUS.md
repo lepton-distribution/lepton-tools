@@ -17,7 +17,7 @@ VIA-1 (`etapes/VIA-1-socle.md`), jusqu'au PA-V3 : branche `vscodium-interface-au
 | plan | Plan du chantier (skill `lepton-portage-instructions`) | terminée (2026-12-15) ; PA-V0 clos | lepton-tools `vscodium-interface-automate/plan` (depuis `main` 009c144) : 39a5429 (skill de session), fb6ae61 (`importer-skills.sh` et tests), puis ce dossier et `CLAUDE.md` (2026-12-15) | — |
 | VIA-0 | Prototype : un point de grille rejoué par Playwright attaché à VSCodium | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/via-0` (depuis `main` 97c6c78), fusionnée dans `main` | `handoff/via-0.md` |
 | VSCodium 1.143 | Relèvement de l'épinglage de VSCodium, hors étape (PA-V2) | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/vscodium-1.143` (depuis `main` 6baeae4), fusionnée dans `main` | `handoff/vscodium-1.143.md` |
-| VIA-1 | Socle : lanceur, profil et rootstock d'essai, outils de preuve, forme d'un scénario | à faire | | |
+| VIA-1 | Socle : lanceur, profil et rootstock d'essai, outils de preuve, forme d'un scénario | en cours (2026-12-15) | lepton-tools `vscodium-interface-automate/via-1` (depuis `main` 7aec7c6) | |
 | VIA-2 | Conversion des grilles de l'extension : lots 3 à 6 (hors débogage et cartes) | à faire | | |
 | VIA-3 | Scénarios de débogage sous QEMU (F8) | à faire | | |
 | VIA-4 | Conversion des essais de l'extension : ENV-64, ENV-69, espace-projet | à faire | | |
@@ -100,6 +100,13 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
 | VSCodium 1.143 (documentation) | 2026-12-15 | Ligne VSCodium de `doc/devenv/DEVENV-STATUS.md` §Versions épinglées mise à jour ; `extension/` non modifiée (ses commentaires citent 1.135 ; y toucher imposerait une nouvelle version du `.vsix`). | utilisateur (accord sur le plan de session) |
 | VSCodium 1.143 (script) | 2026-12-15 | Défaut de `version_vscodium()` sur Debian (codium retiré, vu comme installé) corrigé dans cette session ; commit 3046571 et push de la branche accordés. | utilisateur (question posée) |
 | VSCodium 1.143 (clôture, PA-P) | 2026-12-15 | Fusion `--no-ff` de `vscodium-interface-automate/vscodium-1.143` dans `main` et push de `main` accordés. | utilisateur |
+| PA-V3 (emplacement) | 2026-12-15 | `essais-vscodium/` à la racine du dépôt, avec son propre `package.json` ; `playwright-core` 1.66.0 exact, seule dépendance, `package-lock.json` versionné, `node_modules/` ignoré ; installation par npm accordée. `extension/` inchangée. | utilisateur (questions posées) |
+| PA-V3 (scénario) | 2026-12-15 | Un module `.mjs` par point de grille : source, extensions et réglages déclarés, étapes (geste ; preuves : journal, écart de l'instantané, texte de la fenêtre) ; le socle calcule le verdict. Réglages d'essai dans `User/settings.json` du profil d'essai. | utilisateur (question posée) |
+| PA-V3 (rapport) | 2026-12-15 | Sous `~/lepton-tools-dev/essais/vscodium/<date-heure>/` : un JSON par scénario, une synthèse TSV, les pièces ; seul ce qu'une étape cite va dans `rapports/`. `scripts/comparer-releves.py` réservé à VIA-10. | utilisateur (question posée) |
+| PA-V3 (rootstock, T1) | 2026-12-15 | Modèle créé par `lepton seed new` à chaque exécution, copie et profil neufs par scénario ; supprimés si le verdict est celui attendu, gardés sinon jusqu'à l'exécution suivante ; toute suppression par `scripts/supprimer-essai.sh`, lancé par le lanceur. Un trunk n'est jamais réparé. | utilisateur (question posée) |
+| PA-V3 (langue, extensions) | 2026-12-15 | Interface en anglais, sans pack. Extensions tierces (pack français compris) déclarées par scénario, copiées du profil réel, lu seulement, à la version de `scripts/extensions.lst`. | utilisateur (question posée) |
+| PA-V3 (équivalence, T2) | 2026-12-15 | Un scénario doit échouer une fois, à sa mise au point : avec l'ancien `.vsix` si le point a un défaut connu et que ce `.vsix` fonctionne avec lepton 0.5.1 ; sinon fonction coupée par son réglage ; sinon geste omis. Preuve notée au rapport. | utilisateur (question posée) |
+| PA-V3 (permission) | 2026-12-15 | Règle `allow` de `.claude/settings.json` pour `essais-vscodium/lancer.mjs`, deux formes : `Bash(essais-vscodium/lancer.mjs:*)` et `Bash(~/lepton-tools-dev/lepton-tools/essais-vscodium/lancer.mjs:*)`. | utilisateur (question posée) |
 
 ## Journal
 
