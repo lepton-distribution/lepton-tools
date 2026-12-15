@@ -217,3 +217,15 @@ couvraient pas cet emplacement.** Liste laissée en l'état (décision de l'util
 | ACCUSÉ RVIA1-1 | 2026-12-15 | consigne conforme ; la VM se voit en [5f0718], autres sessions hors ligne |
 | AVANCEMENT × 4 | 2026-12-15 | §4 tenu, cas B ; §5 non tenu ; §6 non tenu ; « À CONFIRMER » |
 | FIN-ÉCHEC RVIA1-1 | 2026-12-15 | C3 et C4 non tenus ; 5478433 poussé avec l'accord de l'utilisateur |
+| ORDRE RVIA1-2 | 2026-12-15 | Mac → même session ; consigne `via-1-debian-2.md` @ cf2ac2e, par référence et sha256 |
+| ACCUSÉ RVIA1-2 | 2026-12-15 | consigne et arbre `essais-vscodium` conformes, aucun écart |
+| AVANCEMENT × 4 | 2026-12-15 | préalables ; A4 tenu ; grille `socle` tenue ; « À CONFIRMER » |
+| FIN-SUCCÈS RVIA1-2 | 2026-12-15 | C3 à C6 tenus ; 90d0dd3 poussé avec l'accord de l'utilisateur |
+
+### 7.5 Second passage, `RVIA1-2` : succès
+Rapport : `via-1-debian.md` §8 ; pièces `via-1-debian/passage-2/`, contrôlées par la session Mac : A4 10
+« conforme » sur 10 (21,5 à 23,2 s) ; `regeneration` conforme, `temoin-enveloppe` « enveloppe contournée »,
+`temoin-faux` « échec » ; profil réel (relevé élargi) et clones « identique ». **T12 est prouvée**, sous X11
+(MATE) et Node v20.19.2. Les limites « Debian » du §6 sont levées pour A4 et la grille `socle`.
+
+Non prouvé : Wayland. Non contrôlé par la session Mac, sur la seule foi du `FIN-*` : le nettoyage de la VM.
