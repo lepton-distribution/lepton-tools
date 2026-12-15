@@ -18,7 +18,7 @@ grilles des lots 3 à 6 pour le PA-V5. Lire `handoff/via-1.md` §Reprise.
 | VSCodium 1.143 | Relèvement de l'épinglage de VSCodium, hors étape (PA-V2) | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/vscodium-1.143` (depuis `main` 6baeae4), fusionnée dans `main` | `handoff/vscodium-1.143.md` |
 | VIA-1 | Socle : lanceur, profil et rootstock d'essai, outils de preuve, forme d'un scénario | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/via-1` (depuis `main` 7aec7c6), fusionnée dans `main` | `handoff/via-1.md` |
 | VIA-1, Debian | A4 et grille `socle` sur la VM, hors étape (T12, PA-V4) ; correction du socle (59ac947) | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/via-1` et `via-1-debian` (VM), fusionnées dans `main` | `handoff/via-1.md` |
-| VIA-2 | Conversion des grilles de l'extension : lots 3 à 6 (hors débogage et cartes) | à faire | | |
+| VIA-2 | Conversion des grilles de l'extension : lots 3 à 6 (hors débogage et cartes) | en cours | lepton-tools `vscodium-interface-automate/via-2` (depuis `main` 6572cae) | |
 | VIA-3 | Scénarios de débogage sous QEMU (F8) | à faire | | |
 | VIA-4 | Conversion des essais de l'extension : ENV-64, ENV-69, espace-projet | à faire | | |
 | VIA-5 | Scénarios de l'espace généré | à faire | | |
