@@ -1,0 +1,4 @@
+# appel du traceur puis transmission
+onDidSendMessage(c);try{c=F8(c,!0)}catch(u){let m=c.type+"_"+(c.command??c.event??"");throw this._telemetryProxy.$publicLog2("debugProtocolMessageError",{type:m,from:i.type}),u}o._debugServiceProxy.$acceptDAMessage(e,c)
+# délai d'abandon d'un traceur
+Promise.race([Promise.all(i).then(s=>{let a=Et(s);if(a.length>0)return new OU(a)}),new Promise(s=>setTimeout(()=>s(void 0),1e3))])

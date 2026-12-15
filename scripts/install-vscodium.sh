@@ -37,18 +37,18 @@
 # remplacer un VSCodium d'une autre version (il s'arrête), désinstaller une extension, créer un
 # lien de `codium` dans un répertoire système.
 # Téléchargements dans un répertoire temporaire (mktemp -d, sous $TMPDIR, défaut /tmp), supprimé
-# à la sortie : prévoir environ 300 Mo libres (.dmg 241 Mo ou .deb 168 Mo de VSCodium, puis
+# à la sortie : prévoir environ 300 Mo libres (.dmg 214 Mo ou .deb 152 Mo de VSCodium, puis
 # .vsix de CodeLLDB jusqu'à 56 Mo).
 # Code de retour : 0 succès, 1 échec (message avec l'action corrective), 2 usage.
 # Compatible bash 3.2.
 
 set -euo pipefail
 
-# --- Versions épinglées (PA-10, 2026-10-15) ------------------------------------
-VSCODIUM_VERSION="1.135.06055"
-VSCODIUM_SHA256_DARWIN_X64="7a879b8e5d650b3b1143f62339c068022b313402680afb0ee9ff59e869a82dfe"
-VSCODIUM_SHA256_DARWIN_ARM64="a012e4f84f447bb3e7fd596331242ded7cae575dbd734147f4f7cb33ea0b9fe4"
-VSCODIUM_SHA256_LINUX_AMD64="5f5c00a9da9d232e4c84e9eee68bbdeb4d8737462022626ce3bdb6948f3d8649"
+# --- Versions épinglées (PA-10, 2026-10-15 ; VSCodium relevé le 2026-12-15) -----
+VSCODIUM_VERSION="1.143.17232"
+VSCODIUM_SHA256_DARWIN_X64="a9df6a0aa4c17b3ba3c0e71a329d473ab54d570a8254b813739b185264e02920"
+VSCODIUM_SHA256_DARWIN_ARM64="da2d91385ae73594b13208bc9df20cf4d905a94f84796a33bb3e09162481e475"
+VSCODIUM_SHA256_LINUX_AMD64="988330df203f4d2dbfb9ee0052a0356a27af7c0a2a7ff606424c531ae4a7b538"
 CODELLDB_ID="vadimcn.vscode-lldb"
 CODELLDB_SHA256_DARWIN_X64="e25cc716b94c62c07fec268ff2785d2b797245b160502baef8b9c970a0c4d8e8"
 CODELLDB_SHA256_DARWIN_ARM64="2f114a990e1b368dd1dbd33c80c0e719767af2d228391ec0df0571c957f9ac91"
@@ -188,7 +188,9 @@ version_vscodium() {
       /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist" 2>/dev/null || true
     fi
   else
-    dpkg-query -W -f='${Version}' codium 2>/dev/null || true
+    # Après « apt-get remove », dpkg garde la version du paquet (état config-files) : seul l'état
+    # installed compte.
+    dpkg-query -W -f='${db:Status-Status} ${Version}' codium 2>/dev/null | sed -n 's/^installed //p' || true
   fi
 }
 

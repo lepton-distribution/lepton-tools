@@ -86,7 +86,8 @@ d'origine. **PA-V8** : rapport accepté ; fusion dans `main` et push (PA-P).
   durée de construction du délai d'attente de l'arrêt.
 - F8 dépend du comportement de l'hôte d'extensions de VSCodium 1.135 (L6-4) : un échec après un
   changement de version de VSCodium est un résultat attendu de ce scénario, pas un défaut du
-  socle.
+  socle. Épinglage à 1.143.17232 depuis le 2026-12-15 : même ordre lu dans le code, **F8 non
+  exécuté sur cette version** (`rapports/vscodium-1.143.md`) ; cette étape en apporte la preuve.
 - Cortex-Debug est une extension tierce (T5) : distinguer « la session ne démarre pas » de « les
   sources ne sont pas ramenées au trunk ».
 

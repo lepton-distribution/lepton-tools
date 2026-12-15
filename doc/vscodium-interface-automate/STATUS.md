@@ -1,15 +1,14 @@
 # État du chantier « vscodium-interface-automate »
 
 Source unique de l'état. Mis à jour en fin de chaque session (ORCHESTRATION §3).
-Dernière mise à jour : 2026-12-15 — VIA-0 terminée, PA-V1 et PA-V2 clos ; fusion dans `main` et push
-accordés par l'utilisateur (PA-P).
+Dernière mise à jour : 2026-12-15 — épinglage de VSCodium relevé à 1.143.17232 (dépôt, Mac, VM),
+session hors étape terminée.
 
 ## Prochaine action
 
-Session dédiée, avant VIA-1 : relever l'épinglage de VSCodium de 1.135.06055 à 1.143.17232
-(décision PA-V2, VSCodium) ; au début de cette session, faire fixer par l'utilisateur son
-rattachement (étape, branche) et son périmètre (`scripts/install-vscodium.sh`, VM, documentation,
-contrôle de F8 d'après L6-4). Ensuite VIA-1 (`etapes/VIA-1-socle.md`), jusqu'au PA-V3.
+VIA-1 (`etapes/VIA-1-socle.md`), jusqu'au PA-V3 : branche `vscodium-interface-automate/via-1` depuis
+`main`. Lire `handoff/via-0.md` et
+`handoff/vscodium-1.143.md`.
 
 ## Étapes
 
@@ -17,6 +16,7 @@ contrôle de F8 d'après L6-4). Ensuite VIA-1 (`etapes/VIA-1-socle.md`), jusqu'a
 | --- | --- | --- | --- | --- |
 | plan | Plan du chantier (skill `lepton-portage-instructions`) | terminée (2026-12-15) ; PA-V0 clos | lepton-tools `vscodium-interface-automate/plan` (depuis `main` 009c144) : 39a5429 (skill de session), fb6ae61 (`importer-skills.sh` et tests), puis ce dossier et `CLAUDE.md` (2026-12-15) | — |
 | VIA-0 | Prototype : un point de grille rejoué par Playwright attaché à VSCodium | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/via-0` (depuis `main` 97c6c78), fusionnée dans `main` | `handoff/via-0.md` |
+| VSCodium 1.143 | Relèvement de l'épinglage de VSCodium, hors étape (PA-V2) | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/vscodium-1.143` (depuis `main` 6baeae4), fusionnée dans `main` | `handoff/vscodium-1.143.md` |
 | VIA-1 | Socle : lanceur, profil et rootstock d'essai, outils de preuve, forme d'un scénario | à faire | | |
 | VIA-2 | Conversion des grilles de l'extension : lots 3 à 6 (hors débogage et cartes) | à faire | | |
 | VIA-3 | Scénarios de débogage sous QEMU (F8) | à faire | | |
@@ -61,7 +61,7 @@ Le profil réel n'est jamais la cible d'un scénario ; relevé avant et après :
 | lepton-tools | `main` 009c144 = distant (`git ls-remote`, 2026-12-15) | |
 | Extension Lepton | 0.6.1 (`extension/dist/lepton-0.6.1.vsix`) ; `npm test` : 35 tests | |
 | lepton | 0.5.1 | |
-| VSCodium | 1.135.06055 (`scripts/install-vscodium.sh`) ; Electron 42.8.1, Node du runtime 24.18.1 (R66-1) | **Mac : 1.143.17232, Electron 43.7.7**, constaté au début de VIA-0 (2026-12-15) ; origine non établie ; l'épinglage du dépôt reste 1.135.06055 |
+| VSCodium | 1.135.06055 (`scripts/install-vscodium.sh`) ; Electron 42.8.1, Node du runtime 24.18.1 (R66-1) | **Mac : 1.143.17232, Electron 43.7.7**, constaté au début de VIA-0 (2026-12-15) ; origine non établie. **Dépôt, Mac et VM : 1.143.17232** (commit c072cf64 ; Mac : Electron 43.7.7, Node du runtime 24.21.0) depuis le 2026-12-15, `rapports/vscodium-1.143.md` |
 | Node.js | Mac v22.15.0 ; VM v20.19.2, npm 9.2.0 (EP-10) | |
 | `playwright-core` | non installé ; version à fixer au PA-V1 | 1.66.0 (PA-V1, 2026-12-15), sous `essais/via-0/` |
 | Claude Code | 2.1.347 (Mac, 2026-12-15) | |
@@ -93,6 +93,13 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
 | PA-V2 (observation O1) | 2026-12-15 | Fichier créé dans le trunk avant la pose de l'observateur : hors plan, H7. | utilisateur (question posée) |
 | PA-V2 (essais) | 2026-12-15 | `essais/via-0/` gardé jusqu'à VIA-1 ; suppression à proposer en fin de VIA-1. | utilisateur (question posée) |
 | PA-V2 (clôture, PA-P) | 2026-12-15 | Fusion `--no-ff` de `vscodium-interface-automate/via-0` dans `main` et push de `main` accordés. La branche n'est pas poussée. | utilisateur (question posée) |
+| VSCodium 1.143 (rattachement) | 2026-12-15 | Session hors étape du chantier VIA : branche `vscodium-interface-automate/vscodium-1.143`, passation `handoff/vscodium-1.143.md` ; aucune étape renumérotée. | utilisateur (question posée) |
+| VSCodium 1.143 (F8) | 2026-12-15 | Contrôle demandé par L6-4 : lecture du code de l'hôte d'extensions de 1.143 seule ; preuve par exécution laissée à VIA-3. | utilisateur (question posée) |
+| VSCodium 1.143 (VM) | 2026-12-15 | Commandes lancées sur la VM par l'utilisateur, sorties collées et contrôlées par la session ; ni consigne ni ordre. | utilisateur (question posée) |
+| VSCodium 1.143 (Mac) | 2026-12-15 | Réinstallation par `scripts/install-vscodium.sh`, l'application présente étant mise à la corbeille par l'utilisateur. | utilisateur (question posée) |
+| VSCodium 1.143 (documentation) | 2026-12-15 | Ligne VSCodium de `doc/devenv/DEVENV-STATUS.md` §Versions épinglées mise à jour ; `extension/` non modifiée (ses commentaires citent 1.135 ; y toucher imposerait une nouvelle version du `.vsix`). | utilisateur (accord sur le plan de session) |
+| VSCodium 1.143 (script) | 2026-12-15 | Défaut de `version_vscodium()` sur Debian (codium retiré, vu comme installé) corrigé dans cette session ; commit 3046571 et push de la branche accordés. | utilisateur (question posée) |
+| VSCodium 1.143 (clôture, PA-P) | 2026-12-15 | Fusion `--no-ff` de `vscodium-interface-automate/vscodium-1.143` dans `main` et push de `main` accordés. | utilisateur |
 
 ## Journal
 
@@ -168,3 +175,7 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
   témoin faux en échec, palette et vue « Architecture » pilotées, menus contextuels dans la fenêtre
   avec `window.menuStyle: custom` seulement. Profil réel et clones lus de `<ROOTSTOCK>` inchangés.
   Debian et Node 20.19.2 : non conclus. Rapport : `rapports/via-0-prototype.md`.
+- 2026-12-15 — Session hors étape, VSCodium 1.143.17232. Script relevé (88debd3) ; Mac réinstallé par
+  le script, application d'origine de même signature ; VM passée à 1.143 par l'utilisateur, après
+  correction d'un défaut du script (3046571). Réglages et extensions inchangés sur les deux hôtes.
+  F8 : code lu, non exécuté (VIA-3). Rapport : `rapports/vscodium-1.143.md`.
