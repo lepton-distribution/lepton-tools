@@ -2,8 +2,10 @@
 
 Session VM du 2026-12-15, consigne `consignes/via-1-debian.md` (4aef6c3). Pièces : `via-1-debian/`.
 
-**Résultat : échec. C3 et C4 ne sont pas tenus.** Les treize scénarios (dix A4, trois `socle`) s'arrêtent
-en « erreur » au même endroit, avant leur premier geste. Cause établie : sous Linux, VSCodium n'écrit pas
+**Résultat : succès au second passage (`RVIA1-2`, socle corrigé) : C3 à C5 tenus, voir §8.**
+
+**Premier passage (`RVIA1-1`, §1 à §7) : échec. C3 et C4 ne sont pas tenus.**
+Les treize scénarios (dix A4, trois `socle`) s'arrêtent en « erreur » au même endroit, avant leur premier geste. Cause établie : sous Linux, VSCodium n'écrit pas
 ses journaux dans le profil d'essai, où le socle les lit. Le défaut est dans le socle, pas dans l'extension.
 Les gestes, les preuves et les témoins n'ont donc pas été éprouvés sur Debian.
 
@@ -105,3 +107,53 @@ L'ordre visait `debian-linux-vm [9fad81]` ; la liste des sessions de la VM donne
 - `lot6-a4-01/etape-1.png` n'existe pas : la pièce `a4.png` du §7 de la consigne est remplacée par
   `lot6-a4-01/erreur.png`.
 - Nettoyage du §8.
+
+## 8. Second passage (RVIA1-2)
+
+Même jour, même session VM, consigne `consignes/via-1-debian-2.md` (cf2ac2e), socle corrigé (59ac947, arbre
+`essais-vscodium` 0ae4b0fe). Pièces : `via-1-debian/passage-2/`.
+
+**Résultat : succès.** A4 est conforme dix fois sur dix et les trois verdicts de la grille `socle` sont ceux
+attendus. Les gestes, les preuves et les témoins fonctionnent sur Debian (X11, MATE).
+
+### 8.1 Critères
+
+| Critère | Résultat | Constat |
+| --- | --- | --- |
+| Préalables (§2) | tenus | avance rapide jusqu'à cf2ac2e ; `XDG_STATE_HOME` absente ; cas B ; `playwright-core` 1.66.0 |
+| C3 A4 | tenu | code 0, 10 « conforme » sur 10 |
+| C4 Socle | tenu | code 0, trois verdicts tenus |
+| C5 Intégrité | tenu | profil réel et clones « identique » aux deux exécutions ; relevé du point 7 identique au premier après chacune ; `pgrep=1`, port 9333 libre |
+| C6 Nettoyage | donné dans le `FIN-*` | à faire après le push, comme le demande la consigne |
+
+### 8.2 Verdicts et durées
+
+| Scénario | Verdict | Durée |
+| --- | --- | --- |
+| `lot6/a4` × 10 | conforme | 21,452 s à 23,159 s (Mac : environ 25 s) |
+| `socle/regeneration` | conforme | 26,9 s |
+| `socle/temoin-enveloppe` | enveloppe contournée | 56,1 s (Mac : environ 63 s) |
+| `socle/temoin-faux` | échec | 56,1 s (Mac : environ 63 s) |
+
+Raisons relevées, qui montrent que les témoins jouent leur rôle :
+- `temoin-enveloppe` : « 5 appel(s) dans le canal, 0 dans le journal » ; les appels vont à
+  `~/.local/bin/lepton`, hors enveloppe.
+- `temoin-faux` : `file owner` et `file add` absents du journal ; message de la barre d'état absent ; le
+  fichier créé reste un fichier régulier du trunk, sans lien ni copie dans le clone.
+
+### 8.3 Correction du socle
+
+`--logsPath` et `--shared-data-dir` ont l'effet voulu sur Debian :
+- le canal « Lepton » est lu dans le profil d'essai, observateur compris ;
+- `~/.local/state/VSCodium` et `~/.vscode-oss-shared/sharedStorage` gardent les mêmes noms, tailles et dates.
+
+Les dix répertoires de journaux restés dans `~/.local/state/VSCodium` viennent de `RVIA1-1`. Ils sont hors
+du périmètre du nettoyage et sont laissés en place.
+
+### 8.4 Permissions, messages, écarts
+
+- `passage-2/decisions.tsv` couvre toute la session, donc aussi `RVIA1-1`. Les deux lancements de ce passage
+  (cas B) : voir les deux dernières lignes `--rejeux 10` et `socle`.
+- Messages : `ACCUSÉ`, puis `AVANCEMENT` après les préalables, après A4 et après la grille. « À CONFIRMER » et
+  `FIN-*` suivent le commit.
+- Aucun écart, aucune relance. Non fait : essai sous Wayland, la VM étant sous X11.
