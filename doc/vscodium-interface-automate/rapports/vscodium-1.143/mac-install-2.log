@@ -1,0 +1,59 @@
+
+== Hôte
+  Darwin x86_64 → macos (darwin-x64)
+
+== Chaîne de construction (install-macos.sh du noyau)
+  sautée (--skip-toolchain)
+
+== scion 0.6.4.0
+  déjà installé (/Users/cle_d_anton/.local/bin/scion)
+
+== VSCodium 1.143.17232
+  déjà installé
+
+== Commande codium
+  /Applications/VSCodium.app/Contents/Resources/app/bin/codium
+
+== Extensions (/Users/cle_d_anton/lepton-tools-dev/lepton-tools/scripts/extensions.lst)
+  llvm-vs-code-extensions.vscode-clangd@0.6.0 : déjà installée
+  ms-vscode.cmake-tools@1.24.42 : déjà installée
+  mcu-debug.debug-tracker-vscode@0.0.15 : déjà installée
+  mcu-debug.memory-view@0.0.29 : déjà installée
+  mcu-debug.rtos-views@0.0.16 : déjà installée
+  mcu-debug.peripheral-viewer@1.6.4 : déjà installée
+  marus25.cortex-debug@1.13.0-pre6 : déjà installée
+  vadimcn.vscode-lldb@1.12.3 : déjà installée (paquet darwin-x64)
+  redhat.vscode-xml@0.29.3 : déjà installée
+  anthropic.claude-code@2.1.300 : déjà installée
+  ms-ceintl.vscode-language-pack-fr@1.131.0 : déjà installée
+
+== Extension Lepton (/Users/cle_d_anton/lepton-tools-dev/lepton-tools/extension/dist)
+  lepton-distribution.lepton@0.6.1 : déjà installée
+
+== Réglages utilisateur (/Users/cle_d_anton/Library/Application Support/VSCodium/User/settings.json)
+  déjà conformes
+
+== Langue de VSCodium (/Users/cle_d_anton/.vscode-oss/argv.json)
+  locale fr : déjà réglée
+
+== lepton (/Users/cle_d_anton/lepton-tools-dev/lepton-tools)
+  sauté (--no-lepton)
+
+== Bilan
+  VSCodium     1.143.17232
+               anthropic.claude-code@2.1.300
+               lepton-distribution.lepton@0.6.1
+               llvm-vs-code-extensions.vscode-clangd@0.6.0
+               marus25.cortex-debug@1.13.0-pre6
+               mcu-debug.debug-tracker-vscode@0.0.15
+               mcu-debug.memory-view@0.0.29
+               mcu-debug.peripheral-viewer@1.6.4
+               mcu-debug.rtos-views@0.0.16
+               ms-ceintl.vscode-language-pack-fr@1.131.0
+               ms-vscode.cmake-tools@1.24.42
+               redhat.vscode-xml@0.29.3
+               vadimcn.vscode-lldb@1.12.3
+  scion        scion version: 0.6.4.0
+  lepton       lepton 0.5.1
+  changements  0
+code=0

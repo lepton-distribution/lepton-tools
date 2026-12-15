@@ -97,7 +97,8 @@ Selon le PA-V13 :
   « passent ».
 - `onDidSendMessage` modifie le message en place (L6-4) : l'effet dépend de l'ordre dans lequel
   l'hôte d'extensions de VSCodium 1.135 transmet le message ; le test constate cet ordre, il ne le
-  garantit pas pour une autre version.
+  garantit pas pour une autre version. Même ordre lu dans le code de 1.143.17232, version
+  épinglée depuis le 2026-12-15 (`rapports/vscodium-1.143.md`).
 - L'extension s'active à l'ouverture de toute fenêtre (`onStartupFinished`) et lance
   `seed status --json` : sans rootstock ouvert, pas de table clone → trunk, donc pas de
   réécriture.

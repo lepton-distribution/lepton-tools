@@ -1,0 +1,50 @@
+# ls ~/.vscode-oss/extensions
+anthropic.claude-code-2.1.300-darwin-x64
+extensions.json
+lepton-distribution.lepton-0.6.1
+llvm-vs-code-extensions.vscode-clangd-0.6.0-universal
+marus25.cortex-debug-1.13.0-pre6-universal
+mcu-debug.debug-tracker-vscode-0.0.15-universal
+mcu-debug.memory-view-0.0.29-universal
+mcu-debug.peripheral-viewer-1.6.4-universal
+mcu-debug.rtos-views-0.0.16-universal
+ms-ceintl.vscode-language-pack-fr-1.131.0-universal
+ms-vscode.cmake-tools-1.24.42-universal
+redhat.vscode-xml-0.29.3-darwin-x64
+vadimcn.vscode-lldb-1.12.3
+# empreintes
+7c0e4327f1b526c8c8c99ec4086709e202ec41e519d21f858415bf67a40a9104  /Users/cle_d_anton/.vscode-oss/argv.json
+b1f2f01a885f90f472ca110af17895b23faa6aaaafa8ab3e8c9d2b512f9139d2  /Users/cle_d_anton/.vscode-oss/extensions/extensions.json
+e809024036a112036fb07d3140faba6f38526718d778a5f81cf8beefbbce83be  /Users/cle_d_anton/Library/Application Support/VSCodium/User/settings.json
+# ls -lT données
+total 264
+drwxr-xr-x@  2 cle_d_anton  staff     64  3 déc 12:11:08 2026 Backups
+drwx------@  3 cle_d_anton  staff     96 11 déc 15:52:53 2026 blob_storage
+drwx------@  4 cle_d_anton  staff    128  6 oct 14:26:03 2026 Cache
+drwxr-xr-x@  4 cle_d_anton  staff    128 11 déc 15:46:25 2026 CachedData
+drwxr-xr-x@  2 cle_d_anton  staff     64 20 oct 17:25:03 2026 CachedExtensionVSIXs
+drwxr-xr-x@  3 cle_d_anton  staff     96  6 oct 14:26:06 2026 CachedProfilesData
+drwxr-xr-x   3 cle_d_anton  staff     96 20 oct 17:30:26 2026 clp
+drwx------@  5 cle_d_anton  staff    160  6 oct 14:26:04 2026 Code Cache
+-rw-------@  1 cle_d_anton  staff  20480  6 oct 14:26:06 2026 Cookies
+-rw-------@  1 cle_d_anton  staff      0  6 oct 14:26:06 2026 Cookies-journal
+drwx------@  7 cle_d_anton  staff    224  6 oct 14:26:03 2026 DawnGraphiteCache
+drwx------@  7 cle_d_anton  staff    224  6 oct 14:26:03 2026 DawnWebGPUCache
+-rw-------@  1 cle_d_anton  staff  36864 11 déc 15:51:27 2026 DIPS
+drwx------@  7 cle_d_anton  staff    224  6 oct 14:26:03 2026 GPUCache
+-rw-r--r--@  1 cle_d_anton  staff  16042 11 déc 15:52:55 2026 languagepacks.json
+-rw-------@  1 cle_d_anton  staff     57  6 oct 14:26:13 2026 Local State
+drwx------@  3 cle_d_anton  staff     96  6 oct 14:26:03 2026 Local Storage
+drwxr-xr-x@ 16 cle_d_anton  staff    512 15 déc 09:50:29 2026 logs
+-rw-r--r--@  1 cle_d_anton  staff     36  6 oct 14:26:06 2026 machineid
+-rw-------   1 cle_d_anton  staff    559 11 déc 15:47:40 2026 Network Persistent State
+-rw-------@  1 cle_d_anton  staff     38  6 oct 14:26:13 2026 Preferences
+drwx------@  4 cle_d_anton  staff    128 14 oct 19:02:07 2026 Service Worker
+drwx------@  8 cle_d_anton  staff    256 11 déc 15:52:58 2026 Session Storage
+drwx------@  5 cle_d_anton  staff    160  6 oct 14:26:03 2026 Shared Dictionary
+-rw-------@  1 cle_d_anton  staff   4096  6 oct 14:28:03 2026 SharedStorage
+-rw-------   1 cle_d_anton  staff    523 11 déc 15:51:27 2026 TransportSecurity
+-rw-------@  1 cle_d_anton  staff  36864  6 oct 14:26:03 2026 Trust Tokens
+-rw-------@  1 cle_d_anton  staff      0  6 oct 14:26:03 2026 Trust Tokens-journal
+drwxr-xr-x@  9 cle_d_anton  staff    288 27 nov 17:25:34 2026 User
+drwx------@  7 cle_d_anton  staff    224 16 oct 17:17:53 2026 WebStorage

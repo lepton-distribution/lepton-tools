@@ -133,7 +133,7 @@ Statuts possibles : à faire, en cours, bloquée (raison), terminée (date), aba
 | ninja | 1.13.2 — `/opt/local/bin` (MacPorts) | 2026-10-12 |
 | MacPorts | 2.12.6 | 2026-10-12 |
 | embOS (paquet Segger, hors git) | 5.20.0.0 — `~/lepton/third_party/embos/cortexm-gcc/5.20.0.0`, via `LEPTON_EMBOS_ROOT` (`scripts/lepton-env.sh` du clone noyau) | 2026-10-12 |
-| VSCodium | 1.135.06055 (commit 1a46a584) épinglé (PA-10) — `/Applications/VSCodium.app` par `.dmg` vérifié SHA-256 (`scripts/install-vscodium.sh`) ; cask Homebrew retiré ; `codium` = lien `~/.local/bin/codium` ; Debian 13 : `.deb` amd64, `dpkg-query` = `1.135.06055` | 2026-10-15 |
+| VSCodium | **1.143.17232** (commit c072cf64) épinglé le 2026-12-15 (décision PA-V2 du chantier vscodium-interface-automate ; `doc/vscodium-interface-automate/rapports/vscodium-1.143.md`) ; avant : 1.135.06055 (commit 1a46a584) épinglé (PA-10) — `/Applications/VSCodium.app` par `.dmg` vérifié SHA-256 (`scripts/install-vscodium.sh`) ; cask Homebrew retiré ; `codium` = lien `~/.local/bin/codium` ; Debian 13 : `.deb` amd64, `dpkg-query` = `1.135.06055` | 2026-10-15 |
 | Manifeste de greffon | `lepton-greffon.json` dans `sys/root/src/<destination>/` (noyau : `sys/root/src/`), lu par `cmake/lepton_greffons.cmake` du clone noyau ; schéma amendé en ENV-6 (`compilation.<portée>.inclusions`, fichier dans `sources`) ; BSP choisi par `LEPTON_BOARD` = `nom`, XML par `LEPTON_MKCONF` ; champ `openocd` lu (un fichier) | 2026-10-13 |
 | Format XML mklepton | 2 (`<mklepton version="2">`, `schemas/mklepton.xsd`) ; format 1 refusé | 2026-10-13 |
 | clangd | 21.1.8 — `/opt/local/bin/clangd-mp-21`, MacPorts `clang-21 @21.1.8_3` | 2026-10-12 |
