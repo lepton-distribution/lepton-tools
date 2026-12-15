@@ -135,3 +135,100 @@ celle de l'extension tierce. Le groupe en échec oriente la recherche :
 
 clangd lit aussi `~/Library/Preferences/clangd/config.yaml` (survol et inclusions inutiles) : lecture seule,
 sans effet sur la navigation de `lot3/15`.
+
+## 2. Scénarios et verdicts
+
+Les 44 points retenus sont convertis selon la colonne « Scénario » des tableaux du §1 : 30 scénarios, 29
+écrits ici et A4 (VIA-1). Aucun classement du PA-V5 n'a changé à l'exécution.
+
+| Exécution (`essais/vscodium/`) | Commande | Résultat |
+| --- | --- | --- |
+| 20261215-175102 | `--rejeux 3 tout` | 99 passages sur 99 au verdict attendu ; trois verdicts identiques par scénario ; 54 min 51 s |
+| 20261215-184731 | les 33 scénarios nommés en ordre inverse | 33 sur 33 au verdict attendu, mêmes verdicts que dans l'ordre ; 17 min 59 s |
+| 20261215-171046 | `--contre-epreuve lot6` | 10 échecs attendus, chacun pour la raison déclarée |
+| 20261215-173240 | `--contre-epreuve lot3 lot4 lot5` | 20 échecs attendus, chacun pour la raison déclarée |
+
+À chaque exécution, profil réel de VSCodium et clones lus de `<ROOTSTOCK>` : identiques avant et après. Les
+témoins du socle tiennent : `temoin-faux` en échec, `temoin-enveloppe` « enveloppe contournée » ; aucun
+scénario converti n'a ce second verdict. `git diff --stat main -- extension lepton` : vide.
+
+Durée d'une suite complète : environ 18 minutes, témoins compris.
+
+| Scénario | Étapes | Durée moyenne (s) | Contre-épreuve |
+| --- | --- | --- | --- |
+| `lot3/1` | 1 | 32 | langue `en` |
+| `lot3/10` | 1 | 26 | geste omis |
+| `lot3/11-12` | 2 | 27 | geste omis |
+| `lot3/15` | 4 | 54 | `lepton.restartClangd` faux |
+| `lot3/2` | 1 | 18 | `lepton.autoGraft.enabled` faux |
+| `lot3/4` | 1 | 22 | `lepton.autoGraft.enabled` faux |
+| `lot3/5` | 2 | 31 | `lepton.autoGraft.enabled` faux |
+| `lot3/6` | 3 | 33 | `lepton.autoGraft.enabled` faux |
+| `lot3/7` | 2 | 32 | `lepton.autoGraft.enabled` faux |
+| `lot3/8` | 2 | 30 | `lepton.redirectTrunkCreations` faux |
+| `lot3/9` | 2 | 30 | `lepton.redirectTrunkCreations` faux |
+| `lot4/1` | 3 | 29 | `lepton.diagnostics.enabled` faux |
+| `lot4/2` | 3 | 30 | `lepton.diagnostics.enabled` faux |
+| `lot4/3` | 2 | 25 | geste omis |
+| `lot4/5-7` | 5 | 45 | `lepton.diagnostics.enabled` faux |
+| `lot4/8` | 2 | 30 | geste omis |
+| `lot5/3` | 1 | 24 | geste omis |
+| `lot5/4` | 3 | 41 | geste omis |
+| `lot5/5-6` | 2 | 46 | geste omis |
+| `lot5/7` | 1 | 25 | geste omis |
+| `lot6/a1` | 1 | 25 | geste omis |
+| `lot6/a2` | 1 | 29 | geste omis |
+| `lot6/a3` | 2 | 29 | `lepton.autoGraft.enabled` faux |
+| `lot6/a4` | 1 | 26 | `lepton.redirectTrunkCreations` faux |
+| `lot6/a5` | 2 | 40 | geste omis |
+| `lot6/a6` | 3 | 30 | `lepton.diagnostics.enabled` faux |
+| `lot6/a7` | 3 | 31 | geste omis |
+| `lot6/b1` | 1 | 29 | `lepton.restartClangd` faux |
+| `lot6/b2-b3` | 5 | 53 | geste omis |
+| `lot6/b4` | 1 | 25 | geste omis |
+| `socle/regeneration` | 2 | 31 | — |
+| `socle/temoin-enveloppe` | 1 | 61 | — |
+| `socle/temoin-faux` | 1 | 60 | — |
+
+## 3. Ce que les contre-épreuves ne montrent pas
+
+- 16 coupent la fonction (réglage de l'extension, ou langue) : elles montrent que la preuve dépend d'elle.
+  14 omettent un geste, faute de réglage qui coupe la fonction : elles montrent seulement que la preuve
+  dépend du geste.
+- Un scénario s'arrête à sa première étape en échec : les preuves des étapes suivantes ne sont pas éprouvées.
+  C'est net pour `lot4/1`, `lot4/2` et `lot6/a6`, qui échouent dès l'ouverture du fichier.
+- Aucun ancien `.vsix` n'a servi.
+
+## 4. Écarts avec les essais d'origine
+
+Aucun défaut de l'extension n'a été trouvé. Aucun constat ne contredit les rapports d'origine, aux
+comportements changés du §1 près.
+
+| N° | Scénario | Écart | Explication |
+| --- | --- | --- | --- |
+| E1 | `lot6/a1` | 19 commandes, la grille en dit 18 ; la palette en montre une de plus, « Lepton: Focus on Architecture View » | 19 dès la 0.5.0 (§1.3) ; la vingtième vient de VSCodium, une par vue : écartée du décompte |
+| E2 | `lot4/8` | Réglage changé dans le `settings.json` du profil, fenêtre ouverte, et non par l'écran des réglages | Le constat porte sur l'effet du réglage ; l'écran est celui de VSCodium |
+| E3 | `lot3/7` | 2 répertoires `build/` reconfigurés au lieu de 4 | Rootstock d'essai (§1.2) |
+| E4 | `lot6/b4` | Autre XML de référence | Celui de la grille est passé au projet `lepton-basic` (EP-3) |
+| E5 | `lot6/a5` | Confirmation « Delete Permanently » au lieu de la mise à la corbeille | Corbeille coupée (PA-V5, isolation) ; même événement pour l'extension |
+| E6 | `lot4/3` | Textes attendus pris dans le schéma | La grille dit « conforme » sans les citer (PA-V5) |
+| E7 | `lot3/15` | Réglage `workbench.editor.enablePreview` à faux | `heap.c` doit rester ouvert pendant que F12 ouvre un autre fichier : c'est le « sans réouverture » de la grille |
+
+## 5. Défauts du socle et des scénarios, corrigés
+
+- **Saisie** : remplacer une sélection doublait le dernier caractère. Le socle efface d'abord, puis insère,
+  et contrôle la longueur de la ligne dans la barre d'état. Cause non cherchée au-delà.
+- **Clavier AZERTY** : l'annulation fermait l'onglet (Cmd+Z reçu comme Cmd+W). Réglage
+  `keyboard.dispatch: keyCode`.
+- **Pack de langue** : VSCodium le recense au premier démarrage et l'applique au suivant. Le socle démarre
+  deux fois quand un scénario déclare une `langue`.
+- **Listes virtuelles** : presets, palette et *Problèmes* ne montrent qu'une partie de leurs lignes. Les
+  presets sont filtrés par saisie ; *Problèmes* est recoupé avec le compteur de la barre d'état.
+- **Menu contextuel** : un clic trop proche de l'ouverture est ignoré ; il est répété.
+
+## 6. Limites
+
+- Joué sur le Mac seulement ; Debian : VIA-10.
+- CMake Tools affiche ses textes en français dans une interface en anglais. Cause probable, non vérifiée :
+  `"locale": "fr"` dans `~/.vscode-oss/argv.json`, lu quel que soit le profil. Aucun scénario ne s'appuie sur
+  ces textes, sauf les noms de presets, qui viennent du rootstock.
