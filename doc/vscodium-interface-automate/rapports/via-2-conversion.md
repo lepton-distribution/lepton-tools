@@ -155,6 +155,8 @@ Les 44 points retenus sont convertis selon la colonne « Scénario » des tablea
 Les deux premières exécutions précèdent le renforcement des contre-épreuves (PA-V6) ; il a changé le moteur,
 le lanceur et les gestes de `lot4/8`, d'où les rejeux et la dernière suite.
 
+Répertoires d'exécution supprimés à la clôture (PA-V6) : captures et journaux ne sont plus consultables.
+
 À chaque exécution, profil réel de VSCodium et clones lus de `<ROOTSTOCK>` : identiques avant et après. Les
 témoins du socle tiennent : `temoin-faux` en échec, `temoin-enveloppe` « enveloppe contournée » ; aucun
 scénario converti n'a ce second verdict. `git diff --stat main -- extension lepton` : vide.
