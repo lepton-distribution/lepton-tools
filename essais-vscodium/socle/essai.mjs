@@ -1,4 +1,5 @@
 // Emplacements du rootstock d'essai (rootstock.mjs, creerModele) et écarts d'instantané courants.
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { PROJET } from "./rootstock.mjs";
 
@@ -24,5 +25,8 @@ export const ajoute = (clone, rel, empreinte = VIDE) => [
 ];
 /** Écarts : fichier retiré du clone et du trunk. */
 export const retire = (clone, rel) => [`-\t${clone}/${rel}\tf`, `-\ttrunk/${rel}\tl`];
+/** Écart : répertoire ajouté dans un clone, avec ces entrées (empreinte d'outils/instantane.py). */
+export const repertoire = (clone, rep, entrees) => `+\t${clone}/${rep}\td\t${
+  createHash("sha256").update([...entrees].sort().join("\0")).digest("hex").slice(0, 16)}`;
 /** Écart : entrées d'un répertoire d'un clone changées. */
 export const change = (clone, rep) => `~\t${clone}/${rep}\td`;

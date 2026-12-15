@@ -54,17 +54,33 @@ export default {
   source: "doc/devenv/rapports/….md §n, point",
   extensions: ["ms-vscode.cmake-tools"],      // facultatif : copiées du profil réel (scripts/extensions.lst)
   reglages: { "lepton.autoGraft.delay": 500 },  // facultatif : profil d'essai, jamais l'espace
+  langue: "fr",                               // facultatif : interface dans cette langue (défaut : anglais)
+  preparer: (c) => c.configurer("essai-debug-qemu"),   // facultatif : rootstock, avant l'ouverture de VSCodium
   etapes: [{
     nom: "…",
-    geste: async (c) => { … },                // c.page (Playwright), c.lepton(...) pour un geste au terminal
+    geste: async (c) => { … },                // contexte c : ci-dessous
     journal: (c) => ["file owner … --json", { args: "…", code: 1 }],   // appels, dans l'ordre
     instantane: (c) => ["+\tchemin\tf\tempreinte", "~\tchemin\td"],    // écarts exacts
-    fenetre: (c) => [{ quoi: "…", cible: (page) => page.getByText("…"), present: true }],
+    compte: (c) => [{ forme: /^graft /, n: 1 }],   // nombre exact d'appels d'une forme, zéro compris
+    canal: (c) => [/clangd restarted/],        // texte du canal « Lepton » écrit depuis le début de l'étape
+    fenetre: (c) => [
+      { quoi: "…", cible: (page) => page.getByText("…"), present: true },
+      { quoi: "…", verifier: async (page) => true, tierce: "CMake Tools", delai: 60000 },
+    ],
   }],
   contreEpreuve: { reglages: { … }, raison: "texte attendu dans une raison de l'échec" },
 };
 ```
 
+Contexte `c` : `page` (Playwright, après l'ouverture) ; `racine`, `trunk`, `profil`, `projet` ;
+`lepton(...)` et `terminal(programme, args, cwd)` pour un geste au terminal, hors du journal ;
+`configurer(preset)`, `construire(preset)` ; `canal()`, `appels()`.
+
+- `journal` : une chaîne exacte ou une expression ; `{ args, code }` si le code attendu n'est pas 0.
+- `canalDepuisOuverture: true` : `canal` porte aussi sur ce qui précède l'étape.
+- `verifier` : preuve calculée, redemandée jusqu'au délai, jugée après la fin des appels. `tierce` nomme
+  l'extension tierce qui produit le constat : la raison d'un échec la cite. L'échec reste un échec.
+- Un contrôle à la saisie (`check --json --stdin`) est au journal, jamais au canal.
 - Chaque étape a au moins une preuve ; sinon le verdict est « erreur ». Une étape en échec arrête le
   scénario.
 - Choisir une preuve qui distingue : la contre-épreuve montre celles qui passent aussi quand la
@@ -72,7 +88,11 @@ export default {
 - **Contre-épreuve**, jouée à la mise au point et notée au rapport : un ancien
   `vsix: { commit, version }` si le point a un défaut connu ; sinon `reglages` qui coupent la fonction ;
   sinon `omettre: "<nom de l'étape>"`.
-- Interface en anglais ; gestes partagés dans `socle/fenetre.mjs`.
+- Interface en anglais ; gestes partagés dans `socle/fenetre.mjs` ; emplacements du rootstock et écarts
+  courants dans `socle/essai.mjs`.
+- Rien ne s'écrit hors du profil d'essai : `XDG_DATA_HOME` (CMake Tools) et le cache de l'extension XML y
+  sont détournés, la corbeille et la télémétrie Red Hat coupées. Le relevé du profil réel couvre aussi
+  `~/.local/share/CMakeTools`, `~/.lemminx` et `~/.redhat`.
 - Attendre une condition (`attendre`), jamais une durée.
 - Un `build/` ne se copie pas d'un rootstock à l'autre : construire dans le scénario, preset `host`
   avant le preset de la cible.

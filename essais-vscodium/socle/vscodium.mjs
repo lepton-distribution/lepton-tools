@@ -6,7 +6,8 @@ import fs from "node:fs";
 import net from "node:net";
 import path from "node:path";
 import {
-  ARGV_REEL, Arret, attendre, DEPOT, ESSAIS, ETAT_REEL, EXTENSIONS_REELLES, HOTE, PARTAGE_REEL, TIERS_REELS,
+  ARGV_REEL, Arret, attendre, DEPOT, ESSAIS, ETAT_REEL, EXTENSIONS_REELLES, HOTE, lireSiPresent, PARTAGE_REEL,
+  TIERS_REELS,
 } from "./hote.mjs";
 import { executer } from "./rootstock.mjs";
 
@@ -131,6 +132,23 @@ export function creerProfil(profil, { extensions = [], reglages = {}, vsix } = {
   return version;
 }
 
+/** Premier démarrage, sans espace : VSCodium y recense les packs de langue, pris en compte au suivant. */
+export async function recenserLangues(profil, journalVscodium) {
+  const { fermer } = await ouvrir(profil, null, journalVscodium);
+  try {
+    await attendre("packs de langue recensés",
+      () => lireSiPresent(path.join(optionsProfil(profil)[1], "languagepacks.json")).length > 2, 30000);
+  } finally {
+    await fermer();
+  }
+}
+
+/** Change (ou retire : `undefined`) un réglage utilisateur du profil d'essai, fenêtre ouverte ou non. */
+export function regler(profil, cle, valeur) {
+  const f = path.join(optionsProfil(profil)[1], "User/settings.json");
+  fs.writeFileSync(f, JSON.stringify({ ...JSON.parse(fs.readFileSync(f, "utf8")), [cle]: valeur }, null, 2) + "\n");
+}
+
 /** Texte du canal « Lepton », que VSCodium écrit aussi sur disque. */
 export function canalLepton(profil) {
   const logs = path.join(profil, "donnees/logs");
@@ -158,7 +176,7 @@ process.on("exit", () => enCours?.kill("SIGKILL"));
 for (const s of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(s, () => process.exit(130));
 
 /** Lance l'exécutable Electron (jamais le lanceur `codium`, qui rend 0 aussitôt) et s'attache à sa fenêtre. */
-export async function ouvrir(profil, espace, journalVscodium) {
+export async function ouvrir(profil, espace, journalVscodium, langue) {
   let chromium;
   try {
     ({ chromium } = await import("playwright-core"));
@@ -169,7 +187,8 @@ export async function ouvrir(profil, espace, journalVscodium) {
   await verifierPort();
   const sortie = fs.openSync(journalVscodium, "a");
   const proc = spawn(HOTE.executable, [...options, `--remote-debugging-port=${PORT}`,
-    "--disable-workspace-trust", "--new-window", espace], { stdio: ["ignore", sortie, sortie], env: environnement(profil) });
+    ...(langue ? ["--locale", langue] : []), "--disable-workspace-trust", "--new-window", ...(espace ? [espace] : [])],
+  { stdio: ["ignore", sortie, sortie], env: environnement(profil) });
   fs.closeSync(sortie);
   let sorti = null;
   proc.once("error", (e) => { sorti = { erreur: e.message }; });

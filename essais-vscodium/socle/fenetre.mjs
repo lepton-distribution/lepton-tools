@@ -176,10 +176,9 @@ const ACTIF = ".editor-group-container.active .tab.active";
 export const ongletActif = async (page) =>
   ligneDeTexte(await page.locator(`${ACTIF} .label-name`).first().innerText({ timeout: 1000 }).catch(() => ""));
 
-/** Chemin de l'éditeur actif, tel que la fenêtre l'annonce : fil d'Ariane, segments séparés par `/`. */
-export const filAriane = (page) => page.locator(".editor-group-container.active .breadcrumbs-control .monaco-breadcrumb-item")
-  .evaluateAll((l) => l.filter((x) => x.querySelector(".monaco-icon-label.folder-icon, .monaco-icon-label.file-icon, .monaco-icon-label"))
-    .map((x) => x.textContent.trim()).filter(Boolean).join("/"));
+/** Chemin de l'éditeur actif, tel que le fil d'Ariane le montre : segments joints par `/`. */
+export const filAriane = (page) => page.locator(".editor-group-container.active .monaco-breadcrumb-item")
+  .evaluateAll((l) => l.map((x) => x.textContent.trim()).filter(Boolean).join("/"));
 
 const modifie = async (page) => (await page.locator(`${ACTIF}.dirty`).count()) > 0;
 
@@ -204,11 +203,11 @@ export async function placer(page, { ligne, colonne }) {
   await page.locator(".quick-input-widget").first().waitFor({ state: "hidden", timeout: 5000 });
   await page.locator(".editor-group-container.active .monaco-editor.focused").first().waitFor({ timeout: 5000 });
   await attendre(`curseur en ${ligne}:${colonne}`,
-    async () => (await selection(page)).startsWith(`Ln ${ligne}, Col ${colonne}`), 5000);
+    async () => (await curseur(page)).startsWith(`Ln ${ligne}, Col ${colonne}`), 5000);
 }
 
 /** Position et longueur sélectionnée, telles que la barre d'état les annonce. */
-const selection = async (page) =>
+export const curseur = async (page) =>
   ligneDeTexte(await page.locator('.statusbar [id="status.editor.selection"]').first().innerText().catch(() => ""));
 
 /** Position de `cherche` dans un texte. */
@@ -226,14 +225,14 @@ export async function remplacer(page, contenu, ancien, neuf) {
   for (let i = 0; i < ancien.length; i++) await page.keyboard.press("Shift+ArrowRight");
   // une touche perdue laisserait un caractère de trop, et une faute que le scénario n'a pas voulue
   await attendre(`sélection de « ${ancien} »`,
-    async () => (await selection(page)).endsWith(`(${ancien.length} selected)`), 5000);
+    async () => (await curseur(page)).endsWith(`(${ancien.length} selected)`), 5000);
   await page.keyboard.press("Delete");         // remplacer la sélection doublerait le dernier caractère
   if (neuf) await page.keyboard.insertText(neuf);
   await page.keyboard.press("Escape");         // liste de suggestions
   await page.keyboard.press(process.platform === "darwin" ? "Meta+ArrowRight" : "End");
   const fin = contenu.split("\n")[ligne - 1].length + neuf.length - ancien.length + 1;
   await attendre(`ligne ${ligne} longue de ${fin - 1} caractères après la saisie`,
-    async () => (await selection(page)) === `Ln ${ligne}, Col ${fin}`, 5000);
+    async () => (await curseur(page)) === `Ln ${ligne}, Col ${fin}`, 5000);
   if (!(await modifie(page))) throw new Arret(`éditeur non modifié : ${ancien} → ${neuf}`);
 }
 
@@ -251,6 +250,45 @@ export async function enregistrer(page) {
   await attendre("fichier enregistré", async () => !(await modifie(page)), 10000);
 }
 
+/** Valeurs que l'éditeur propose au curseur ; la liste est refermée sans rien insérer. */
+export async function textesSuggeres(page) {
+  await page.keyboard.press("Control+Space");
+  const lignes = page.locator(".suggest-widget.visible .monaco-list-row .label-name");
+  await lignes.first().waitFor({ timeout: 15000 });
+  const l = (await lignes.allTextContents()).map(ligneDeTexte);
+  await page.keyboard.press("Escape");
+  return l;
+}
+
+/** Pose la souris sur le premier fragment de l'éditeur actif dont le texte est `texte`. */
+export async function survoler(page, texte) {
+  const f = page.locator(".editor-group-container.active .view-line span:not(:has(span))")
+    .filter({ hasText: exact(texte) }).first();
+  await page.mouse.move(0, 0);
+  await f.hover({ timeout: 10000 });
+}
+
+/** Définition du symbole sous le curseur (F12) ; redemandée tant que le serveur de langage n'est pas prêt. */
+export async function definition(page, delai = 60000) {
+  const depart = await ongletActif(page);
+  await attendre(`définition depuis ${depart}`, async () => {
+    await page.keyboard.press("F12");
+    await page.waitForTimeout(1000);
+    return (await ongletActif(page)) !== depart;
+  }, delai);
+}
+
+export const revenirA = (page, nom) =>
+  page.locator(".editor-group-container.active .tab").filter({ hasText: nom }).first().click();
+
+/** Tâche de l'espace, par son nom. */
+export async function tache(page, nom) {
+  await commande(page, "Tasks: Run Task");
+  await page.locator(LIGNES).first().waitFor({ timeout: 15000 });
+  await page.keyboard.type(nom);
+  await choisir(page, nom);
+}
+
 // ------------------------------------------------------------------ Problèmes
 
 const PROBLEMES = (page) => page.locator(".markers-panel").first();
@@ -258,6 +296,11 @@ const PROBLEMES = (page) => page.locator(".markers-panel").first();
 export async function ouvrirProblemes(page) {
   if (!(await PROBLEMES(page).isVisible())) await page.locator('.statusbar [id="status.problems"]').click();
   await PROBLEMES(page).waitFor({ timeout: 10000 });
+}
+
+export async function fermerProblemes(page) {
+  if (await PROBLEMES(page).isVisible()) await page.locator('.statusbar [id="status.problems"]').click();
+  await PROBLEMES(page).waitFor({ state: "hidden", timeout: 10000 });
 }
 
 /** Entrées de *Problèmes* : { gravite, texte }. La liste est virtuelle : celles que le compteur de la barre

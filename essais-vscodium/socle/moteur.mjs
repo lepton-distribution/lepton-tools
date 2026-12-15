@@ -5,9 +5,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { Arret, attendre, DEPOT, LEPTON, lireSiPresent, pause } from "./hote.mjs";
 import { configurer, construire, copierModele, ecarts, executer, instantane, PROJET } from "./rootstock.mjs";
-import { canalLepton, creerProfil, ouvrir } from "./vscodium.mjs";
+import { canalLepton, creerProfil, ouvrir, recenserLangues } from "./vscodium.mjs";
 
 const DELAI_PREUVE = 20000;    // attente de chaque ligne du journal et de chaque texte
+const OBSERVATEUR = /^(Watching \d+ scion|Observation de \d+ greffon)/m;     // anglais, ou pack français
 const CALME = 3000;            // fin des appels : aucun en cours, aucune ligne nouvelle depuis CALME
 
 /** Même scénario, rendu défectueux par sa contre-épreuve (PA-V3, T2) : il doit échouer. */
@@ -16,7 +17,8 @@ export function contreEpreuve(s) {
   if (!c) throw new Arret(`aucune contre-épreuve déclarée : ${s.titre}`);
   if (c.omettre && !s.etapes.some((e) => e.nom === c.omettre)) throw new Arret(`étape à omettre inconnue : ${c.omettre}`);
   return { ...s, titre: `${s.titre} — contre-épreuve`, attendu: "échec", raison: c.raison, vsix: c.vsix,
-    omettre: c.omettre, reglages: { ...s.reglages, ...c.reglages } };
+    omettre: c.omettre,
+    langue: c.langue ?? s.langue, reglages: { ...s.reglages, ...c.reglages } };
 }
 
 /** Appels lus dans le journal de l'enveloppe. */
@@ -77,16 +79,19 @@ export async function jouer(scenario, dir, travail, modele) {
       configurer: (preset) => configurer(racine, preset),
       construire: (preset) => construire(racine, preset),
       canal: () => canalLepton(profil),
+      appels: () => lireJournal(journal),
     };
     await scenario.preparer?.(ctx);
 
     extension = creerProfil(profil, { ...scenario, reglages: { "lepton.path": enveloppe, ...scenario.reglages } });
 
-    vscodium = await ouvrir(profil, path.join(racine, `${PROJET}.code-workspace`), path.join(dir, "vscodium.log"));
+    if (scenario.langue) await recenserLangues(profil, path.join(dir, "vscodium.log"));
+    vscodium = await ouvrir(profil, path.join(racine, `${PROJET}.code-workspace`), path.join(dir, "vscodium.log"),
+      scenario.langue);
     page = ctx.page = vscodium.page;
     // avant que l'observateur soit posé, un geste dans le trunk passe inaperçu (H7)
     await attendre("observateur de l'extension posé (canal « Lepton »)",
-      () => /^Watching \d+ scion/m.test(canalLepton(profil)), 60000);
+      () => OBSERVATEUR.test(canalLepton(profil)), 60000);
     await appelsFinis();
 
     for (const [i, etape] of scenario.etapes.entries()) {
