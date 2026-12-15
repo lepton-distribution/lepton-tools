@@ -7,7 +7,7 @@ session hors étape terminée.
 ## Prochaine action
 
 VIA-1 (`etapes/VIA-1-socle.md`), jusqu'au PA-V3 : branche `vscodium-interface-automate/via-1` depuis
-`main`, une fois `vscodium-interface-automate/vscodium-1.143` fusionnée. Lire `handoff/via-0.md` et
+`main`. Lire `handoff/via-0.md` et
 `handoff/vscodium-1.143.md`.
 
 ## Étapes
@@ -16,7 +16,7 @@ VIA-1 (`etapes/VIA-1-socle.md`), jusqu'au PA-V3 : branche `vscodium-interface-au
 | --- | --- | --- | --- | --- |
 | plan | Plan du chantier (skill `lepton-portage-instructions`) | terminée (2026-12-15) ; PA-V0 clos | lepton-tools `vscodium-interface-automate/plan` (depuis `main` 009c144) : 39a5429 (skill de session), fb6ae61 (`importer-skills.sh` et tests), puis ce dossier et `CLAUDE.md` (2026-12-15) | — |
 | VIA-0 | Prototype : un point de grille rejoué par Playwright attaché à VSCodium | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/via-0` (depuis `main` 97c6c78), fusionnée dans `main` | `handoff/via-0.md` |
-| VSCodium 1.143 | Relèvement de l'épinglage de VSCodium, hors étape (PA-V2) | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/vscodium-1.143` (depuis `main` 6baeae4), poussée | `handoff/vscodium-1.143.md` |
+| VSCodium 1.143 | Relèvement de l'épinglage de VSCodium, hors étape (PA-V2) | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/vscodium-1.143` (depuis `main` 6baeae4), fusionnée dans `main` | `handoff/vscodium-1.143.md` |
 | VIA-1 | Socle : lanceur, profil et rootstock d'essai, outils de preuve, forme d'un scénario | à faire | | |
 | VIA-2 | Conversion des grilles de l'extension : lots 3 à 6 (hors débogage et cartes) | à faire | | |
 | VIA-3 | Scénarios de débogage sous QEMU (F8) | à faire | | |
@@ -99,6 +99,7 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
 | VSCodium 1.143 (Mac) | 2026-12-15 | Réinstallation par `scripts/install-vscodium.sh`, l'application présente étant mise à la corbeille par l'utilisateur. | utilisateur (question posée) |
 | VSCodium 1.143 (documentation) | 2026-12-15 | Ligne VSCodium de `doc/devenv/DEVENV-STATUS.md` §Versions épinglées mise à jour ; `extension/` non modifiée (ses commentaires citent 1.135 ; y toucher imposerait une nouvelle version du `.vsix`). | utilisateur (accord sur le plan de session) |
 | VSCodium 1.143 (script) | 2026-12-15 | Défaut de `version_vscodium()` sur Debian (codium retiré, vu comme installé) corrigé dans cette session ; commit 3046571 et push de la branche accordés. | utilisateur (question posée) |
+| VSCodium 1.143 (clôture, PA-P) | 2026-12-15 | Fusion `--no-ff` de `vscodium-interface-automate/vscodium-1.143` dans `main` et push de `main` accordés. | utilisateur |
 
 ## Journal
 
