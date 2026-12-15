@@ -1,0 +1,13 @@
+
+DevTools listening on ws://127.0.0.1:9333/devtools/browser/91ef3517-5cb5-4f16-981c-be6e1231c9e4
+Warning: 'remote-debugging-port' is not in the list of known options, but still passed to Electron/Chromium.
+[90m[main 2026-12-15T14:51:35.897Z][0m [node-compile-cache] main: packaged cache inactive (status: disabled, configured: /usr/share/codium/resources/app/node-compile-cache/main, active: none)
+[90m[main 2026-12-15T14:51:35.958Z][0m StorageMainService: creating application shared storage
+[795217:1215/155136.087238:ERROR:media/gpu/vaapi/vaapi_wrapper.cc:1796] vaInitialize failed: unknown libva error
+[90m[main 2026-12-15T14:51:36.293Z][0m [shared storage] Creating shared storage database at '/home/lepton-user/.vscode-oss-shared/sharedStorage/state.vscdb' (wasCreated: false)
+[90m[main 2026-12-15T14:51:36.294Z][0m [shared storage] Initializing fallback application storage (path: /home/lepton-user/lepton-tools-dev/essais/vscodium/20261215-155129/t01/p/donnees/User/globalStorage/state.vscdb)
+[795252:1215/155136.332966:ERROR:gpu/ipc/client/command_buffer_proxy_impl.cc:285] ContextResult::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer.
+[90m[main 2026-12-15T14:51:36.418Z][0m [shared storage] Fallback application storage initialized with 3 items
+[90m[main 2026-12-15T14:51:36.461Z][0m update#setState disabled
+[90m[main 2026-12-15T14:51:36.461Z][0m update#ctor - updates are disabled as there is no update URL
+[90m[main 2026-12-15T14:52:39.534Z][0m Extension host with pid 795310 exited with code: 0, signal: unknown.

@@ -1,0 +1,10 @@
+$ /home/lepton-user/lepton-tools-dev/essais/vscodium/20261215-155129/t10/lepton-journal.sh seed status --json    (/home/lepton-user/lepton-tools-dev/essais/vscodium/20261215-155129/t10/rootstock)
+clangd restarted when /home/lepton-user/lepton-tools-dev/essais/vscodium/20261215-155129/t10/rootstock/build/.active/compile_commands.json changes
+
+→ code 0
+
+$ /home/lepton-user/lepton-tools-dev/essais/vscodium/20261215-155129/t10/lepton-journal.sh seed status --json    (/home/lepton-user/lepton-tools-dev/essais/vscodium/20261215-155129/t10/rootstock)
+→ code 0
+
+Watching 5 scion(s) and the trunk /home/lepton-user/lepton-tools-dev/essais/vscodium/20261215-155129/t10/rootstock/trunk
+
