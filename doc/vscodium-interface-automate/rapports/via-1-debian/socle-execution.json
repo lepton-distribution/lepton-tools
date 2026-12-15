@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-15T15:03:38.761Z",
+  "node": "v20.19.2",
+  "scenarios": [
+    {
+      "nom": "socle/regeneration",
+      "rejeu": 1,
+      "verdict": "erreur",
+      "attendu": "conforme",
+      "tenu": false,
+      "duree_s": 65.619,
+      "cause": "délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)"
+    },
+    {
+      "nom": "socle/temoin-enveloppe",
+      "rejeu": 1,
+      "verdict": "erreur",
+      "attendu": "enveloppe contournée",
+      "tenu": false,
+      "duree_s": 64.568,
+      "cause": "délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)"
+    },
+    {
+      "nom": "socle/temoin-faux",
+      "rejeu": 1,
+      "verdict": "erreur",
+      "attendu": "échec",
+      "tenu": false,
+      "duree_s": 64.612,
+      "cause": "délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)"
+    }
+  ],
+  "vscodium": "1.143.17232",
+  "lepton": "lepton 0.5.1",
+  "profil": "identique",
+  "reference": "identique"
+}

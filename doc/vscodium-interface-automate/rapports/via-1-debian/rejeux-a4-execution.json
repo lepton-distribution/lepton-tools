@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-15T14:51:29.199Z",
+  "node": "v20.19.2",
+  "scenarios": [
+    {
+      "nom": "lot6/a4",
+      "rejeu": 1,
+      "verdict": "erreur",
+      "attendu": "conforme",
+      "tenu": false,
+      "duree_s": 65.971,
+      "cause": "délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)"
+    },
+    {
+      "nom": "lot6/a4",
+      "rejeu": 2,
+      "verdict": "erreur",
+      "attendu": "conforme",
+      "tenu": false,
+      "duree_s": 65.078,
+      "cause": "délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)"
+    },
+    {
+      "nom": "lot6/a4",
+      "rejeu": 3,
+      "verdict": "erreur",
+      "attendu": "conforme",
+      "tenu": false,
+      "duree_s": 64.957,
+      "cause": "délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)"
+    },
+    {
+      "nom": "lot6/a4",
+      "rejeu": 4,
+      "verdict": "erreur",
+      "attendu": "conforme",
+      "tenu": false,
+      "duree_s": 64.959,
+      "cause": "délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)"
+    },
+    {
+      "nom": "lot6/a4",
+      "rejeu": 5,
+      "verdict": "erreur",
+      "attendu": "conforme",
+      "tenu": false,
+      "duree_s": 64.65,
+      "cause": "délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)"
+    },
+    {
+      "nom": "lot6/a4",
+      "rejeu": 6,
+      "verdict": "erreur",
+      "attendu": "conforme",
+      "tenu": false,
+      "duree_s": 65.062,
+      "cause": "délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)"
+    },
+    {
+      "nom": "lot6/a4",
+      "rejeu": 7,
+      "verdict": "erreur",
+      "attendu": "conforme",
+      "tenu": false,
+      "duree_s": 65.248,
+      "cause": "délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)"
+    },
+    {
+      "nom": "lot6/a4",
+      "rejeu": 8,
+      "verdict": "erreur",
+      "attendu": "conforme",
+      "tenu": false,
+      "duree_s": 65.101,
+      "cause": "délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)"
+    },
+    {
+      "nom": "lot6/a4",
+      "rejeu": 9,
+      "verdict": "erreur",
+      "attendu": "conforme",
+      "tenu": false,
+      "duree_s": 65.059,
+      "cause": "délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)"
+    },
+    {
+      "nom": "lot6/a4",
+      "rejeu": 10,
+      "verdict": "erreur",
+      "attendu": "conforme",
+      "tenu": false,
+      "duree_s": 65.014,
+      "cause": "délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)"
+    }
+  ],
+  "vscodium": "1.143.17232",
+  "lepton": "lepton 0.5.1",
+  "profil": "identique",
+  "reference": "identique"
+}

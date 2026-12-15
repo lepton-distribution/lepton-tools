@@ -1,0 +1,4 @@
+scénario	rejeu	verdict	attendu	tenu	durée_s	cause
+socle/regeneration	1	erreur	conforme	NON	65.619	délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)
+socle/temoin-enveloppe	1	erreur	enveloppe contournée	NON	64.568	délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)
+socle/temoin-faux	1	erreur	échec	NON	64.612	délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)
