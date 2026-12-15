@@ -1,0 +1,28 @@
+{
+  "titre": "Espace régénéré avant A4 : appels toujours au journal",
+  "source": "doc/devenv/rapports/env-12-lot6.md §9, A4",
+  "verdict": "conforme",
+  "attendu": "conforme",
+  "tenu": true,
+  "raisons": [],
+  "duree_s": 33.312,
+  "travail": "/Users/cle_d_anton/lepton-tools-dev/essais/vscodium/20261215-152231/t02",
+  "extension": "0.6.1",
+  "etapes": [
+    {
+      "nom": "lepton seed config add (lepton generate)",
+      "preuves": 3
+    },
+    {
+      "nom": "nouveau fichier dans le trunk",
+      "preuves": 6
+    }
+  ],
+  "journal": [
+    "0 seed status --json",
+    "0 seed status --json",
+    "0 file owner /Users/cle_d_anton/lepton-tools-dev/essais/vscodium/20261215-152231/t02/rootstock/trunk/sys/user/essai/etc/essai_a4.c --json",
+    "0 file add /Users/cle_d_anton/lepton-tools-dev/essais/vscodium/20261215-152231/t02/rootstock/trunk/sys/user/essai/etc/essai_a4.c --adopt",
+    "0 graft --path /Users/cle_d_anton/lepton-tools-dev/essais/vscodium/20261215-152231/t02/rootstock/depots/lepton-project/essai/scion/sys/user/essai/etc/essai_a4.c"
+  ]
+}

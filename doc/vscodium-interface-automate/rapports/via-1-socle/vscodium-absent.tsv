@@ -1,0 +1,2 @@
+lot6/a4	1	erreur	conforme	NON	4.146	VSCodium n'a pas démarré (/usr/bin/false) : {"code":1,"signal":null}
+lot6/a4	1	erreur	conforme	NON	4.535	VSCodium n'a pas démarré (/absent/VSCodium) : {"erreur":"spawn /absent/VSCodium ENOENT"}

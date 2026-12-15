@@ -1,0 +1,28 @@
+{
+  "titre": "Témoin : enveloppe contournée",
+  "source": "doc/devenv/rapports/env-12-lot6.md §9, A4",
+  "verdict": "enveloppe contournée",
+  "attendu": "enveloppe contournée",
+  "tenu": true,
+  "raisons": [
+    "nouveau fichier dans le trunk : journal : « file owner /Users/cle_d_anton/lepton-tools-dev/essais/vscodium/20261215-152231/t03/rootstock/trunk/sys/user/essai/etc/essai_a4.c --json » absent",
+    "nouveau fichier dans le trunk : journal : « file add /Users/cle_d_anton/lepton-tools-dev/essais/vscodium/20261215-152231/t03/rootstock/trunk/sys/user/essai/etc/essai_a4.c --adopt » absent",
+    "enveloppe : 5 appel(s) dans le canal, 0 dans le journal",
+    "enveloppe : appel hors enveloppe : $ /Users/cle_d_anton/.local/bin/lepton seed status --json    (/Users/cle_d_anton/lepton-tools-dev/essais/vscodium/20261215-152231/t03/rootstock)",
+    "enveloppe : appel hors enveloppe : $ /Users/cle_d_anton/.local/bin/lepton seed status --json    (/Users/cle_d_anton/lepton-tools-dev/essais/vscodium/20261215-152231/t03/rootstock)",
+    "enveloppe : appel hors enveloppe : $ /Users/cle_d_anton/.local/bin/lepton file owner /Users/cle_d_anton/lepton-tools-dev/essais/vscodium/20261215-152231/t03/rootstock/trunk/sys/user/essai/etc/essai_a4.c --json    (/Users/cle_d_anton/lepton-tools-dev/essais/vscodium/20261215-152231/t03/rootstock)"
+  ],
+  "duree_s": 63.367,
+  "travail": "/Users/cle_d_anton/lepton-tools-dev/essais/vscodium/20261215-152231/t03",
+  "extension": "0.6.1",
+  "reglages": {
+    "lepton.path": "/Users/cle_d_anton/.local/bin/lepton"
+  },
+  "etapes": [
+    {
+      "nom": "nouveau fichier dans le trunk",
+      "preuves": 6
+    }
+  ],
+  "journal": []
+}

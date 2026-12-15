@@ -3,6 +3,8 @@
     "allow": [
       "Bash(scripts/supprimer-essai.sh:*)",
       "Bash(~/lepton-tools-dev/lepton-tools/scripts/supprimer-essai.sh:*)",
+      "Bash(essais-vscodium/lancer.mjs:*)",
+      "Bash(~/lepton-tools-dev/lepton-tools/essais-vscodium/lancer.mjs:*)",
       "Bash(pipx install --force ~/lepton-tools-dev/lepton-tools)",
       "Bash(git clone file://*)",
       "Bash(git clone https://github.com/lepton-distribution/*)",
