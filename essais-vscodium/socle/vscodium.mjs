@@ -1,11 +1,11 @@
 // Profil d'essai, lancement de VSCodium et attache de Playwright. Tout appel à VSCodium passe par
-// optionsProfil() : les deux options de profil, sous le répertoire d'essais, ou un refus.
+// optionsProfil() : données, extensions, stockage partagé et journaux sous le répertoire d'essais, ou un refus.
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import net from "node:net";
 import path from "node:path";
-import { ARGV_REEL, Arret, attendre, DEPOT, ESSAIS, EXTENSIONS_REELLES, HOTE } from "./hote.mjs";
+import { ARGV_REEL, Arret, attendre, DEPOT, ESSAIS, ETAT_REEL, EXTENSIONS_REELLES, HOTE, PARTAGE_REEL } from "./hote.mjs";
 import { executer } from "./rootstock.mjs";
 
 export const PORT = 9333;
@@ -14,31 +14,33 @@ const SOCKET = "/1.143-main.sock";
 
 // ------------------------------------------------------------------ profil réel (lu seulement)
 
-/** Relevé du profil réel (ORCHESTRATION §1) : extensions, empreintes, liste datée des données. */
+/** Relevé du profil réel (ORCHESTRATION §1) : extensions, empreintes, listes datées. */
 export function releverProfilReel() {
   const empreinte = (f) => (fs.existsSync(f)
     ? createHash("sha256").update(fs.readFileSync(f)).digest("hex") : "absent");
   const lister = (d) => (fs.existsSync(d) ? fs.readdirSync(d).sort() : ["absent"]);
+  const dater = (d) => lister(d).map((n) => {
+    const s = fs.lstatSync(path.join(d, n), { throwIfNoEntry: false });
+    return s ? `${s.mtime.toISOString()} ${s.size} ${n}` : n;
+  });
   const donnees = HOTE.donneesReelles;
   return [
     "# extensions", ...lister(EXTENSIONS_REELLES),
     "# empreintes",
     ...[ARGV_REEL, path.join(EXTENSIONS_REELLES, "extensions.json"), path.join(donnees, "User/settings.json")]
       .map((f) => `${empreinte(f)} ${path.basename(f)}`),
-    "# données",
-    ...lister(donnees).map((n) => {
-      const s = fs.lstatSync(path.join(donnees, n), { throwIfNoEntry: false });
-      return s ? `${s.mtime.toISOString()} ${s.size} ${n}` : n;
-    }),
+    "# données", ...dater(donnees),
+    "# stockage partagé", ...dater(PARTAGE_REEL),
+    "# état (journaux sous Linux)", ...dater(ETAT_REEL),
   ].join("\n") + "\n";
 }
 
 // ------------------------------------------------------------------ profil d'essai
 
-/** Les deux options de profil ; refus si un répertoire n'est pas réellement sous le répertoire d'essais. */
+/** Options de profil ; refus si un répertoire n'est pas réellement sous le répertoire d'essais. */
 function optionsProfil(profil) {
   const racine = fs.realpathSync(ESSAIS) + path.sep;
-  const [donnees, extensions] = ["donnees", "extensions"].map((n) => {
+  const [donnees, extensions, partage] = ["donnees", "extensions", "partage"].map((n) => {
     const d = path.resolve(profil, n);
     const refuser = (c) => { throw new Arret(`profil hors du répertoire d'essais, refusé : ${c}`); };
     if (!d.startsWith(ESSAIS + path.sep)) refuser(d);      // avant de créer quoi que ce soit
@@ -50,7 +52,9 @@ function optionsProfil(profil) {
   if (process.platform === "darwin" && donnees.length + SOCKET.length > SOCKET_MAX) {
     throw new Arret(`répertoire de données trop long pour le socket de VSCodium (${SOCKET_MAX} caractères) : ${donnees}`);
   }
-  return ["--user-data-dir", donnees, "--extensions-dir", extensions];
+  // --user-data-dir ne déplace ni le stockage partagé, ni, sous Linux, les journaux, que canalLepton() lit
+  return ["--user-data-dir", donnees, "--extensions-dir", extensions,
+    "--shared-data-dir", partage, "--logsPath", path.join(donnees, "logs")];
 }
 
 // Réglages communs à tous les profils (VIA-0 §3 ; T9 : menus dessinés dans la fenêtre)
