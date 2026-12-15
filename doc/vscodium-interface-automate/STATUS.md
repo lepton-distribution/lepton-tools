@@ -17,6 +17,7 @@ contrôle de F8 d'après L6-4). Ensuite VIA-1 (`etapes/VIA-1-socle.md`), jusqu'a
 | --- | --- | --- | --- | --- |
 | plan | Plan du chantier (skill `lepton-portage-instructions`) | terminée (2026-12-15) ; PA-V0 clos | lepton-tools `vscodium-interface-automate/plan` (depuis `main` 009c144) : 39a5429 (skill de session), fb6ae61 (`importer-skills.sh` et tests), puis ce dossier et `CLAUDE.md` (2026-12-15) | — |
 | VIA-0 | Prototype : un point de grille rejoué par Playwright attaché à VSCodium | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/via-0` (depuis `main` 97c6c78), fusionnée dans `main` | `handoff/via-0.md` |
+| VSCodium 1.143 | Relèvement de l'épinglage de VSCodium, hors étape (PA-V2) | en cours | lepton-tools `vscodium-interface-automate/vscodium-1.143` (depuis `main` 6baeae4) | |
 | VIA-1 | Socle : lanceur, profil et rootstock d'essai, outils de preuve, forme d'un scénario | à faire | | |
 | VIA-2 | Conversion des grilles de l'extension : lots 3 à 6 (hors débogage et cartes) | à faire | | |
 | VIA-3 | Scénarios de débogage sous QEMU (F8) | à faire | | |
@@ -93,6 +94,11 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
 | PA-V2 (observation O1) | 2026-12-15 | Fichier créé dans le trunk avant la pose de l'observateur : hors plan, H7. | utilisateur (question posée) |
 | PA-V2 (essais) | 2026-12-15 | `essais/via-0/` gardé jusqu'à VIA-1 ; suppression à proposer en fin de VIA-1. | utilisateur (question posée) |
 | PA-V2 (clôture, PA-P) | 2026-12-15 | Fusion `--no-ff` de `vscodium-interface-automate/via-0` dans `main` et push de `main` accordés. La branche n'est pas poussée. | utilisateur (question posée) |
+| VSCodium 1.143 (rattachement) | 2026-12-15 | Session hors étape du chantier VIA : branche `vscodium-interface-automate/vscodium-1.143`, passation `handoff/vscodium-1.143.md` ; aucune étape renumérotée. | utilisateur (question posée) |
+| VSCodium 1.143 (F8) | 2026-12-15 | Contrôle demandé par L6-4 : lecture du code de l'hôte d'extensions de 1.143 seule ; preuve par exécution laissée à VIA-3. | utilisateur (question posée) |
+| VSCodium 1.143 (VM) | 2026-12-15 | Commandes lancées sur la VM par l'utilisateur, sorties collées et contrôlées par la session ; ni consigne ni ordre. | utilisateur (question posée) |
+| VSCodium 1.143 (Mac) | 2026-12-15 | Réinstallation par `scripts/install-vscodium.sh`, l'application présente étant mise à la corbeille par l'utilisateur. | utilisateur (question posée) |
+| VSCodium 1.143 (documentation) | 2026-12-15 | Ligne VSCodium de `doc/devenv/DEVENV-STATUS.md` §Versions épinglées mise à jour ; `extension/` non modifiée (ses commentaires citent 1.135 ; y toucher imposerait une nouvelle version du `.vsix`). | utilisateur (accord sur le plan de session) |
 
 ## Journal
 
