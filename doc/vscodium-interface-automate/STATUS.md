@@ -1,14 +1,14 @@
 # État du chantier « vscodium-interface-automate »
 
 Source unique de l'état. Mis à jour en fin de chaque session (ORCHESTRATION §3).
-Dernière mise à jour : 2026-12-15 — épinglage de VSCodium relevé à 1.143.17232 (dépôt, Mac, VM),
-session hors étape terminée.
+Dernière mise à jour : 2026-12-15 — VIA-1 terminée (socle `essais-vscodium/`), PA-V3 et PA-V4 clos.
 
 ## Prochaine action
 
-VIA-1 (`etapes/VIA-1-socle.md`), jusqu'au PA-V3 : branche `vscodium-interface-automate/via-1` depuis
-`main`. Lire `handoff/via-0.md` et
-`handoff/vscodium-1.143.md`.
+Session hors étape, avant VIA-2 (T12, PA-V4) : rejouer A4 et la grille `socle` sur la VM Debian. Depuis
+`main`, écrire la consigne `consignes/via-1-debian.md` (règles : `doc/devenv/ORCHESTRATION.md` §2bis),
+la pousser sur accord (PA-P), puis envoyer l'ordre `RVIA1-1` à la session Claude Code de la VM. Lire
+`handoff/via-1.md` §Reprise. Ensuite : VIA-2.
 
 ## Étapes
 
@@ -17,7 +17,7 @@ VIA-1 (`etapes/VIA-1-socle.md`), jusqu'au PA-V3 : branche `vscodium-interface-au
 | plan | Plan du chantier (skill `lepton-portage-instructions`) | terminée (2026-12-15) ; PA-V0 clos | lepton-tools `vscodium-interface-automate/plan` (depuis `main` 009c144) : 39a5429 (skill de session), fb6ae61 (`importer-skills.sh` et tests), puis ce dossier et `CLAUDE.md` (2026-12-15) | — |
 | VIA-0 | Prototype : un point de grille rejoué par Playwright attaché à VSCodium | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/via-0` (depuis `main` 97c6c78), fusionnée dans `main` | `handoff/via-0.md` |
 | VSCodium 1.143 | Relèvement de l'épinglage de VSCodium, hors étape (PA-V2) | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/vscodium-1.143` (depuis `main` 6baeae4), fusionnée dans `main` | `handoff/vscodium-1.143.md` |
-| VIA-1 | Socle : lanceur, profil et rootstock d'essai, outils de preuve, forme d'un scénario | en cours (2026-12-15) | lepton-tools `vscodium-interface-automate/via-1` (depuis `main` 7aec7c6) | |
+| VIA-1 | Socle : lanceur, profil et rootstock d'essai, outils de preuve, forme d'un scénario | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/via-1` (depuis `main` 7aec7c6), fusionnée dans `main` | `handoff/via-1.md` |
 | VIA-2 | Conversion des grilles de l'extension : lots 3 à 6 (hors débogage et cartes) | à faire | | |
 | VIA-3 | Scénarios de débogage sous QEMU (F8) | à faire | | |
 | VIA-4 | Conversion des essais de l'extension : ENV-64, ENV-69, espace-projet | à faire | | |
@@ -41,7 +41,8 @@ Valeurs recopiées de `doc/espace-projet/STATUS.md` §Emplacements et de
 | --- | --- |
 | `<LEPTON_TOOLS>` | `/Users/cle_d_anton/lepton-tools-dev/lepton-tools` |
 | `<ROOTSTOCK>` | `/Users/cle_d_anton/lepton` (lu seulement) |
-| Essais du chantier | `~/lepton-tools-dev/essais/via-<N>…` |
+| Essais du chantier | `~/lepton-tools-dev/essais/via-<N>…` ; exécutions des scénarios : `~/lepton-tools-dev/essais/vscodium/<date-heure>/` (VIA-1) |
+| Scénarios et socle | `<LEPTON_TOOLS>/essais-vscodium/` (`README.md` : mode d'emploi) |
 | VSCodium (Mac) | `/Applications/VSCodium.app` ; lanceur `Contents/Resources/app/bin/codium` ; exécutable Electron `Contents/MacOS/VSCodium` (`doc/devenv/rapports/env-66-mac.md` ; lancement et attache prouvés en VIA-0, 2026-12-15) |
 | VSCodium (VM) | `/usr/share/codium/codium` ; lanceur `codium` du `PATH` |
 | Profil réel, extensions (Mac et VM) | `~/.vscode-oss/extensions/` ; `~/.vscode-oss/argv.json` (locale) |
@@ -63,7 +64,7 @@ Le profil réel n'est jamais la cible d'un scénario ; relevé avant et après :
 | lepton | 0.5.1 | |
 | VSCodium | 1.135.06055 (`scripts/install-vscodium.sh`) ; Electron 42.8.1, Node du runtime 24.18.1 (R66-1) | **Mac : 1.143.17232, Electron 43.7.7**, constaté au début de VIA-0 (2026-12-15) ; origine non établie. **Dépôt, Mac et VM : 1.143.17232** (commit c072cf64 ; Mac : Electron 43.7.7, Node du runtime 24.21.0) depuis le 2026-12-15, `rapports/vscodium-1.143.md` |
 | Node.js | Mac v22.15.0 ; VM v20.19.2, npm 9.2.0 (EP-10) | |
-| `playwright-core` | non installé ; version à fixer au PA-V1 | 1.66.0 (PA-V1, 2026-12-15), sous `essais/via-0/` |
+| `playwright-core` | non installé ; version à fixer au PA-V1 | 1.66.0 (PA-V1, 2026-12-15) ; depuis VIA-1 : `essais-vscodium/package.json`, `npm ci` |
 | Claude Code | 2.1.347 (Mac, 2026-12-15) | |
 
 ## Décisions
@@ -107,6 +108,10 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
 | PA-V3 (langue, extensions) | 2026-12-15 | Interface en anglais, sans pack. Extensions tierces (pack français compris) déclarées par scénario, copiées du profil réel, lu seulement, à la version de `scripts/extensions.lst`. | utilisateur (question posée) |
 | PA-V3 (équivalence, T2) | 2026-12-15 | Un scénario doit échouer une fois, à sa mise au point : avec l'ancien `.vsix` si le point a un défaut connu et que ce `.vsix` fonctionne avec lepton 0.5.1 ; sinon fonction coupée par son réglage ; sinon geste omis. Preuve notée au rapport. | utilisateur (question posée) |
 | PA-V3 (permission) | 2026-12-15 | Règle `allow` de `.claude/settings.json` pour `essais-vscodium/lancer.mjs`, deux formes : `Bash(essais-vscodium/lancer.mjs:*)` et `Bash(~/lepton-tools-dev/lepton-tools/essais-vscodium/lancer.mjs:*)`. | utilisateur (question posée) |
+| PA-V4 (rapport) | 2026-12-15 | Rapport accepté, y compris la garde de l'enveloppe par le canal « Lepton » au lieu des heures. | utilisateur (question posée) |
+| PA-V4 (essais) | 2026-12-15 | `essais/via-0/`, `essais/via-1/` et `essais/vscodium/` supprimés par `scripts/supprimer-essai.sh`. | utilisateur (question posée) |
+| PA-V4 (Debian, T12) | 2026-12-15 | A4 rejoué sur la VM par un ordre `RVIA1-1` à la session Claude Code de la VM, dans une session hors étape, avant VIA-2. | utilisateur (question posée) |
+| PA-V4 (clôture, PA-P) | 2026-12-15 | Fusion `--no-ff` de `vscodium-interface-automate/via-1` dans `main` et push de `main` accordés. La branche n'est pas poussée. | utilisateur (question posée) |
 
 ## Journal
 
@@ -186,3 +191,7 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
   le script, application d'origine de même signature ; VM passée à 1.143 par l'utilisateur, après
   correction d'un défaut du script (3046571). Réglages et extensions inchangés sur les deux hôtes.
   F8 : code lu, non exécuté (VIA-3). Rapport : `rapports/vscodium-1.143.md`.
+- 2026-12-15 — VIA-1 (Mac). Audit, PA-V3, socle `essais-vscodium/` (6aa9d8b), règle de permission
+  (e4ae081). A4 conforme dix fois sur dix, témoin faux en échec, enveloppe contournée détectée, causes
+  d'arrêt dites avec un code non nul. `npm test` 35 et `pytest` 718, avant et après. Profil réel et
+  clones lus de `<ROOTSTOCK>` inchangés. Rien de joué sur Debian. Rapport : `rapports/via-1-socle.md`.

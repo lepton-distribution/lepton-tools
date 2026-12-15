@@ -1,7 +1,7 @@
 # VIA-1 — Socle : audit, conception, preuves
 
 Session du 2026-12-15, Mac (VSCodium 1.143.17232, Node v22.15.0, lepton 0.5.1, extension 0.6.1).
-Mesures sous `~/lepton-tools-dev/essais/via-1/audit/`.
+Mesures et exécutions supprimées au PA-V4 ; pièces gardées : `via-1-socle/`.
 
 ## 1. Audit (avant toute modification)
 
