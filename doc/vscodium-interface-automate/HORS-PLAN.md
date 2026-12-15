@@ -1,0 +1,15 @@
+# Points hors plan du chantier « vscodium-interface-automate » — à rappeler en fin de chantier
+
+Liste tenue par la session principale. Elle regroupe ce qui est écarté du plan, laissé en l'état
+ou relevé sans suite, avec sa source. À présenter à l'utilisateur à la fin du plan (PA-V24), pour
+décision : traiter, garder hors plan, ou abandonner. Toute session qui écarte un point l'ajoute
+ici. Choix entre hors plan et ticket : règle en tête de `doc/devenv/HORS-PLAN.md`.
+
+| ID | Point | Source | Suite |
+| --- | --- | --- | --- |
+| H1 | Exploration autonome de l'extension par un agent (mission libre, sans scénario écrit). P3 retient l'agent en appoint : mise au point des scripts, analyse d'un échec, points qu'un script n'atteint pas. | `sources/proposition_tests_extension_vscodium_agent_ia.md` §8.2 ; `CADRAGE.md` §4 | hors plan (confirmé par l'utilisateur, PA-V0, 2026-12-15) |
+| H2 | Comparaison de captures d'écran à des images de référence. Les captures restent des pièces jointes. | proposition §4.3 ; `CADRAGE.md` §4 | hors plan (confirmé par l'utilisateur, PA-V0, 2026-12-15) |
+| H3 | Serveur MCP sur mesure ; pilotage au niveau du système (PyAutoGUI, OpenCV, Tesseract, AT-SPI, API Accessibility de macOS) ; ExTester. | proposition §3, §5, §7 ; `CADRAGE.md` §4 | hors plan (confirmé par l'utilisateur, PA-V0, 2026-12-15) |
+| H4 | Intégration continue hébergée (matrice Linux et macOS lancée à chaque poussée). Les scénarios se lancent sur le Mac et sur la VM, par une session ou par l'utilisateur. | proposition §12 ; non discuté avec l'utilisateur | hors plan (confirmé par l'utilisateur, PA-V0, 2026-12-15) |
+| H5 | Instrumentation de l'extension activable en essai (état d'initialisation, vues, opérations en cours, dernière erreur). L'extension n'est pas modifiée pour être testée (`CADRAGE.md` §6.2). Ne préjuge pas de T3, tranchée au PA-V13 : une retouche minimale pour les tests dans l'éditeur reste une question ouverte. | proposition §10 ; relecture du plan (S10) | hors plan (utilisateur, PA-V0, 2026-12-15) |
+| H6 | `@vscode/test-cli` comme lanceur des tests dans l'éditeur : il sert d'abord à télécharger VS Code ; VSCodium est épinglé et installé. | proposition §4.1, §5 ; `CADRAGE.md` §4 ; relecture du plan (S10) | hors plan (utilisateur, PA-V0, 2026-12-15) |
