@@ -1,20 +1,20 @@
 # État du chantier « vscodium-interface-automate »
 
 Source unique de l'état. Mis à jour en fin de chaque session (ORCHESTRATION §3).
-Dernière mise à jour : 2026-12-15 — PA-V0 : décisions prises, suggestions retenues appliquées,
-dossier commité, `CLAUDE.md` complété ; fusion dans `main` et push (PA-P) à accorder.
+Dernière mise à jour : 2026-12-15 — PA-V0 clos : décisions prises, suggestions retenues appliquées,
+dossier et `CLAUDE.md` commités ; fusion dans `main` et push accordés par l'utilisateur (PA-P).
 
 ## Prochaine action
 
-PA-V0, fin : sur accord de l'utilisateur, fusionner `vscodium-interface-automate/plan` dans `main`
-(`--no-ff`) et pousser `main` (PA-P). Ensuite, dans une session neuve : VIA-0
-(`etapes/VIA-0-prototype.md`), branche `vscodium-interface-automate/via-0` depuis `main`.
+VIA-0 (`etapes/VIA-0-prototype.md`), dans une session neuve, sur la branche
+`vscodium-interface-automate/via-0` créée depuis `main` : tâche 1 (relevés, sans rien installer ni
+lancer), puis arrêt au PA-V1.
 
 ## Étapes
 
 | Étape | Titre | Statut | Branche(s) | Passation |
 | --- | --- | --- | --- | --- |
-| plan | Plan du chantier (skill `lepton-portage-instructions`) | en cours ; PA-V0 : décisions prises, fusion et push à accorder | lepton-tools `vscodium-interface-automate/plan` (depuis `main` 009c144) : 39a5429 (skill de session), fb6ae61 (`importer-skills.sh` et tests), puis ce dossier et `CLAUDE.md` (2026-12-15) | — |
+| plan | Plan du chantier (skill `lepton-portage-instructions`) | terminée (2026-12-15) ; PA-V0 clos | lepton-tools `vscodium-interface-automate/plan` (depuis `main` 009c144) : 39a5429 (skill de session), fb6ae61 (`importer-skills.sh` et tests), puis ce dossier et `CLAUDE.md` (2026-12-15) | — |
 | VIA-0 | Prototype : un point de grille rejoué par Playwright attaché à VSCodium | à faire | | |
 | VIA-1 | Socle : lanceur, profil et rootstock d'essai, outils de preuve, forme d'un scénario | à faire | | |
 | VIA-2 | Conversion des grilles de l'extension : lots 3 à 6 (hors débogage et cartes) | à faire | | |
@@ -83,6 +83,7 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
 | PA-V0 (besoins) | 2026-12-15 | B1 et B3 de `CADRAGE.md` §3 confirmés. Les essais avec cartes (VIA-9) restent une exception à B1 : ils demandent la présence de l'utilisateur. | utilisateur (question posée) |
 | PA-V0 (découpage) | 2026-12-15 | VIA-0 à VIA-11 confirmées, cartes en VIA-9 (P5, T11). | utilisateur (question posée) |
 | PA-V0 (hors plan) | 2026-12-15 | H1 à H4 gardés hors plan (P7) ; H5 et H6 ajoutés par S10. | utilisateur (question posée) |
+| PA-V0 (clôture, PA-P) | 2026-12-15 | Fusion `--no-ff` de `vscodium-interface-automate/plan` dans `main` et push de `main` accordés (« oui fusionne et pousse »). La branche n'est pas poussée. | utilisateur |
 
 ## Journal
 
