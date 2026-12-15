@@ -5,7 +5,9 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import net from "node:net";
 import path from "node:path";
-import { ARGV_REEL, Arret, attendre, DEPOT, ESSAIS, ETAT_REEL, EXTENSIONS_REELLES, HOTE, PARTAGE_REEL } from "./hote.mjs";
+import {
+  ARGV_REEL, Arret, attendre, DEPOT, ESSAIS, ETAT_REEL, EXTENSIONS_REELLES, HOTE, PARTAGE_REEL, TIERS_REELS,
+} from "./hote.mjs";
 import { executer } from "./rootstock.mjs";
 
 export const PORT = 9333;
@@ -32,6 +34,7 @@ export function releverProfilReel() {
     "# données", ...dater(donnees),
     "# stockage partagé", ...dater(PARTAGE_REEL),
     "# état (journaux sous Linux)", ...dater(ETAT_REEL),
+    ...TIERS_REELS.flatMap((d) => [`# extensions tierces : ${path.basename(d)}`, ...dater(d)]),
   ].join("\n") + "\n";
 }
 
@@ -57,6 +60,14 @@ function optionsProfil(profil) {
     "--shared-data-dir", partage, "--logsPath", path.join(donnees, "logs")];
 }
 
+/** Environnement de VSCodium : données de CMake Tools dans le profil d'essai (PA-V5), et sans les variables
+ *  héritées d'un terminal ou d'un hôte Electron, qui changent le mode de lancement. */
+function environnement(profil) {
+  const env = { ...process.env, XDG_DATA_HOME: path.join(path.resolve(profil), "xdg") };
+  for (const k of Object.keys(env)) if (/^(ELECTRON_|VSCODE_)/.test(k)) delete env[k];
+  return env;
+}
+
 // Réglages communs à tous les profils (VIA-0 §3 ; T9 : menus dessinés dans la fenêtre)
 const REGLAGES = {
   "files.simpleDialog.enable": true,
@@ -69,6 +80,9 @@ const REGLAGES = {
   "extensions.autoUpdate": "off",
   "extensions.autoCheckUpdates": false,
   "extensions.ignoreRecommendations": true,
+  "keyboard.dispatch": "keyCode",         // raccourcis selon le caractère, quel que soit le clavier (AZERTY)
+  "files.enableTrash": false,             // sinon l'explorateur supprime vers la corbeille réelle (PA-V5)
+  "redhat.telemetry.enabled": false,
 };
 
 /** Copie du profil réel une extension tierce à la version de scripts/extensions.lst, et ses dépendances. */
@@ -105,14 +119,15 @@ export function creerProfil(profil, { extensions = [], reglages = {}, vsix } = {
   const dest = options[3];
   for (const id of extensions) copierExtension(id, dest);
   const { version, fichier } = trouverVsix(vsix, profil);
-  executer(HOTE.lanceur, [...options, "--install-extension", fichier]);
+  executer(HOTE.lanceur, [...options, "--install-extension", fichier], { env: environnement(profil) });
   // le lanceur peut rendre 0 sans avoir installé : on contrôle le résultat
   if (!fs.existsSync(path.join(dest, `lepton-distribution.lepton-${version}`))) {
     throw new Arret(`extension Lepton ${version} non installée dans le profil d'essai`);
   }
   fs.mkdirSync(path.join(options[1], "User"), { recursive: true });
   fs.writeFileSync(path.join(options[1], "User/settings.json"),
-    JSON.stringify({ ...REGLAGES, ...reglages }, null, 2) + "\n");
+    JSON.stringify({ ...REGLAGES, "xml.server.workDir": path.join(path.resolve(profil), "lemminx"), ...reglages },
+      null, 2) + "\n");
   return version;
 }
 
@@ -152,12 +167,9 @@ export async function ouvrir(profil, espace, journalVscodium) {
   }
   const options = optionsProfil(profil);
   await verifierPort();
-  const env = { ...process.env };
-  // variables héritées d'un terminal ou d'un hôte Electron : elles changent le mode de lancement
-  for (const k of Object.keys(env)) if (/^(ELECTRON_|VSCODE_)/.test(k)) delete env[k];
   const sortie = fs.openSync(journalVscodium, "a");
   const proc = spawn(HOTE.executable, [...options, `--remote-debugging-port=${PORT}`,
-    "--disable-workspace-trust", "--new-window", espace], { stdio: ["ignore", sortie, sortie], env });
+    "--disable-workspace-trust", "--new-window", espace], { stdio: ["ignore", sortie, sortie], env: environnement(profil) });
   fs.closeSync(sortie);
   let sorti = null;
   proc.once("error", (e) => { sorti = { erreur: e.message }; });

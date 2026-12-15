@@ -122,6 +122,10 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
 | RVIA1-1 (espaces récents) | 2026-12-15 | Les 30 espaces d'essai de la liste réelle des récents du Mac sont laissés en l'état. | utilisateur (question posée) |
 | RVIA1-2 (consigne, PA-P) | 2026-12-15 | Consigne `consignes/via-1-debian-2.md` validée, push de `vscodium-interface-automate/via-1`, envoi de l'ordre. | utilisateur |
 | RVIA1-2 (clôture, PA-P) | 2026-12-15 | Fusion de `via-1-debian` dans `via-1`, puis `--no-ff` dans `main` ; push de `main` ; suppression d'`essais/vscodium/` du Mac par `scripts/supprimer-essai.sh`. | utilisateur |
+| PA-V5 (classement) | 2026-12-15 | Inventaire des 45 points validé (`rapports/via-2-conversion.md` §1) : 42 convertis, 2 en partie, 1 caduc ; 30 scénarios. Lot 3 n° 14 abandonné. Installation sur le profil réel (lot 3 n° 1) et Finder (lot 5 n° 7) : hors plan, H8 et H9. | utilisateur (question posée) |
+| PA-V5 (extensions tierces, T5) | 2026-12-15 | Constats de CMake Tools, clangd et XML inclus dans la suite ; un échec fait échouer le scénario et sa raison nomme l'extension tierce ; il est présenté à l'utilisateur, rien n'est corrigé d'office. | utilisateur (question posée) |
+| PA-V5 (rootstock, socle) | 2026-12-15 | Rootstock `essai` du socle gardé (T6). Trois ajouts au socle : préparation avant l'ouverture de VSCodium ; preuve lue dans le canal « Lepton » ; nombre exact d'appels d'une forme, zéro compris. Complète la forme du PA-V3. | utilisateur (question posée) |
+| PA-V5 (isolation) | 2026-12-15 | `XDG_DATA_HOME` et cache XML détournés vers le profil d'essai, télémétrie Red Hat et corbeille coupées ; `~/.local/share/CMakeTools`, `~/.lemminx` et `~/.redhat` entrent dans le relevé du profil réel. | utilisateur (question posée) |
 
 ## Journal
 
