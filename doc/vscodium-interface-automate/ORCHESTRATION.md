@@ -33,8 +33,9 @@ ENV-N, en pause) et « espace-projet » (`doc/espace-projet/`, étapes EP-N, pla
   scénario.
 - **Relevé du profil réel**, à faire avant et après toute exécution qui lance VSCodium, et à
   comparer : `ls ~/.vscode-oss/extensions` ; empreinte de `User/settings.json` du répertoire de
-  données réel ; liste datée de ce répertoire (`ls -l`), de `~/.vscode-oss-shared/sharedStorage` et
-  de `~/.local/state/VSCodium`.
+  données réel ; liste datée de ce répertoire (`ls -l`), de `~/.vscode-oss-shared/sharedStorage`,
+  de `~/.local/state/VSCodium`, de `~/.local/share/CMakeTools`, de `~/.lemminx` et de `~/.redhat`
+  (PA-V5 : les extensions tierces écrivent aussi hors du profil).
 - Une session = une étape (ou un lot borné d'une étape). Jamais deux étapes dans une session.
 - `STATUS.md` est la source unique de l'état du chantier. Ce qui n'y est pas consigné n'existe pas
   pour la session suivante.
@@ -135,8 +136,8 @@ La session s'arrête, expose la question et attend la réponse. La réponse est 
 | PA-V2 | VIA-0 | Résultats du prototype : §6.1 à §6.3 de `CADRAGE.md` maintenues ou révisées ; effets sur VIA-1 à VIA-5, VIA-8, VIA-9 ; T9 ; A4 rejoué sur la VM avant VIA-2, ou preuve Debian laissée à VIA-10 (T12) ; révision du plan s'il y a lieu ; sort des essais ; fusion dans `main` et push (PA-P) | clos (2026-12-15) : `STATUS.md` §Décisions |
 | PA-V3 | VIA-1 | Conception du socle avant tout code : emplacement des scénarios et des outils, emplacement de la dépendance `playwright-core`, forme d'un scénario, forme du rapport, source du rootstock d'essai, **où se posent les réglages d'essai** (`lepton.path`, réglages de témoin), langue de l'interface, extensions tierces du profil, hook et trunk d'essai (T1), équivalence avec l'essai manuel (T2), commande de lancement et règles de permission, suppression des profils et rootstocks d'essai et budget disque | clos (2026-12-15) : `STATUS.md` §Décisions |
 | PA-V4 | VIA-1 | Rapport, essai témoin faux, sort des essais, publication | clos (2026-12-15) : `STATUS.md` §Décisions |
-| PA-V5 | VIA-2 | Inventaire point par point des grilles des lots 3 à 6 : converti, caduc, non convertible (T6) ; constats produits par CMake Tools et clangd, B1 à B3 (T5) ; rootstock d'essai | ouvert |
-| PA-V6 | VIA-2 | Rapport, écarts avec les essais manuels consignés, publication | ouvert |
+| PA-V5 | VIA-2 | Inventaire point par point des grilles des lots 3 à 6 : converti, caduc, non convertible (T6) ; constats produits par CMake Tools et clangd, B1 à B3 (T5) ; rootstock d'essai | clos (2026-12-15) : `STATUS.md` §Décisions |
+| PA-V6 | VIA-2 | Rapport, écarts avec les essais manuels consignés, publication | clos (2026-12-15) : `STATUS.md` §Décisions |
 | PA-V7 | VIA-3 | Conception des scénarios de débogage : construction préalable, extensions du profil, preuves, témoin `lepton.debug.trunkPaths` ; points caducs (T6) ; part de Cortex-Debug (T5) | ouvert |
 | PA-V8 | VIA-3 | Rapport, publication | ouvert |
 | PA-V9 | VIA-4 | Inventaire des essais d'ENV-64, d'ENV-69 et d'espace-projet : converti, caduc, non convertible (T6) ; choix de la sonde : déclenchement de `lepton.choisirSonde`, simulation de `lepton probe list`, **garde contre toute écriture flash** | ouvert |

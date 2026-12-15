@@ -37,6 +37,11 @@ export const ARGV_REEL = path.join(H, ".vscode-oss/argv.json");
 // Hors des deux moitiés du profil, VSCodium 1.143 écrit aussi là si on ne l'en détourne pas (RVIA1-1) :
 export const PARTAGE_REEL = path.join(H, ".vscode-oss-shared/sharedStorage");   // espaces récents, entre autres
 export const ETAT_REEL = path.join(process.env.XDG_STATE_HOME || path.join(H, ".local/state"), "VSCodium"); // journaux, Linux
+// Les extensions tierces écrivent aussi hors du profil (VIA-2, PA-V5) ; CMake Tools suit XDG_DATA_HOME :
+export const TIERS_REELS = [
+  path.join(process.env.XDG_DATA_HOME || path.join(H, ".local/share"), "CMakeTools"),
+  path.join(H, ".lemminx"), path.join(H, ".redhat"),
+];
 export const ROOTSTOCK_REF = process.env.LEPTON_REF_ROOTSTOCK || path.join(H, "lepton");
 export const LEPTON = process.env.LEPTON || path.join(H, ".local/bin/lepton");
 

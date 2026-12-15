@@ -50,6 +50,19 @@ export function copierModele(modele, dir) {
   executer(LEPTON, ["generate", "-C", dir]);
 }
 
+/** Configure un preset dans un rootstock d'essai (un `build/` ne se copie pas : il porte le chemin absolu). */
+export const configurer = (racine, preset) =>
+  executer("cmake", ["--preset", preset], { cwd: path.join(racine, "trunk") });
+
+/** Construit un preset ; `host` d'abord, qui fournit mklepton. */
+export function construire(racine, preset) {
+  const trunk = path.join(racine, "trunk");
+  configurer(racine, "host");
+  executer("cmake", ["--build", "--preset", "host", "--target", "mklepton"], { cwd: trunk });
+  configurer(racine, preset);
+  executer("cmake", ["--build", "--preset", preset], { cwd: trunk });
+}
+
 /** Suppression d'un essai : scripts/supprimer-essai.sh, seule voie admise. */
 export function supprimer(...cibles) {
   if (cibles.length) executer(path.join(DEPOT, "scripts/supprimer-essai.sh"), cibles);

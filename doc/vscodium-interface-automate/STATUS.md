@@ -1,13 +1,12 @@
 # État du chantier « vscodium-interface-automate »
 
 Source unique de l'état. Mis à jour en fin de chaque session (ORCHESTRATION §3).
-Dernière mise à jour : 2026-12-15 — A4 et grille `socle` prouvés sur Debian (T12, RVIA1-2), après correction
-du socle.
+Dernière mise à jour : 2026-12-15 — VIA-2 terminée : grilles des lots 3 à 6 converties en 30 scénarios.
 
 ## Prochaine action
 
-VIA-2 (`etapes/VIA-2-conversion-extension-lots-3-6.md`), depuis `main` : commencer par l'inventaire des
-grilles des lots 3 à 6 pour le PA-V5. Lire `handoff/via-1.md` §Reprise.
+VIA-3 (`etapes/VIA-3-debogage-qemu.md`), depuis `main` : préparer la conception des scénarios de débogage pour
+le PA-V7, avant tout scénario. Lire `handoff/via-2.md` §Reprise. VIA-4 est possible aussi (ORCHESTRATION §6).
 
 ## Étapes
 
@@ -18,7 +17,7 @@ grilles des lots 3 à 6 pour le PA-V5. Lire `handoff/via-1.md` §Reprise.
 | VSCodium 1.143 | Relèvement de l'épinglage de VSCodium, hors étape (PA-V2) | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/vscodium-1.143` (depuis `main` 6baeae4), fusionnée dans `main` | `handoff/vscodium-1.143.md` |
 | VIA-1 | Socle : lanceur, profil et rootstock d'essai, outils de preuve, forme d'un scénario | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/via-1` (depuis `main` 7aec7c6), fusionnée dans `main` | `handoff/via-1.md` |
 | VIA-1, Debian | A4 et grille `socle` sur la VM, hors étape (T12, PA-V4) ; correction du socle (59ac947) | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/via-1` et `via-1-debian` (VM), fusionnées dans `main` | `handoff/via-1.md` |
-| VIA-2 | Conversion des grilles de l'extension : lots 3 à 6 (hors débogage et cartes) | à faire | | |
+| VIA-2 | Conversion des grilles de l'extension : lots 3 à 6 (hors débogage et cartes) | terminée (2026-12-15) ; 30 scénarios | lepton-tools `vscodium-interface-automate/via-2` (depuis `main` 6572cae), fusionnée dans `main` | `handoff/via-2.md` |
 | VIA-3 | Scénarios de débogage sous QEMU (F8) | à faire | | |
 | VIA-4 | Conversion des essais de l'extension : ENV-64, ENV-69, espace-projet | à faire | | |
 | VIA-5 | Scénarios de l'espace généré | à faire | | |
@@ -122,6 +121,15 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
 | RVIA1-1 (espaces récents) | 2026-12-15 | Les 30 espaces d'essai de la liste réelle des récents du Mac sont laissés en l'état. | utilisateur (question posée) |
 | RVIA1-2 (consigne, PA-P) | 2026-12-15 | Consigne `consignes/via-1-debian-2.md` validée, push de `vscodium-interface-automate/via-1`, envoi de l'ordre. | utilisateur |
 | RVIA1-2 (clôture, PA-P) | 2026-12-15 | Fusion de `via-1-debian` dans `via-1`, puis `--no-ff` dans `main` ; push de `main` ; suppression d'`essais/vscodium/` du Mac par `scripts/supprimer-essai.sh`. | utilisateur |
+| PA-V5 (classement) | 2026-12-15 | Inventaire des 45 points validé (`rapports/via-2-conversion.md` §1) : 42 convertis, 2 en partie, 1 caduc ; 30 scénarios. Lot 3 n° 14 abandonné. Installation sur le profil réel (lot 3 n° 1) et Finder (lot 5 n° 7) : hors plan, H8 et H9. | utilisateur (question posée) |
+| PA-V5 (extensions tierces, T5) | 2026-12-15 | Constats de CMake Tools, clangd et XML inclus dans la suite ; un échec fait échouer le scénario et sa raison nomme l'extension tierce ; il est présenté à l'utilisateur, rien n'est corrigé d'office. | utilisateur (question posée) |
+| PA-V5 (rootstock, socle) | 2026-12-15 | Rootstock `essai` du socle gardé (T6). Trois ajouts au socle : préparation avant l'ouverture de VSCodium ; preuve lue dans le canal « Lepton » ; nombre exact d'appels d'une forme, zéro compris. Complète la forme du PA-V3. | utilisateur (question posée) |
+| PA-V5 (isolation) | 2026-12-15 | `XDG_DATA_HOME` et cache XML détournés vers le profil d'essai, télémétrie Red Hat et corbeille coupées ; `~/.local/share/CMakeTools`, `~/.lemminx` et `~/.redhat` entrent dans le relevé du profil réel. | utilisateur (question posée) |
+| PA-V6 (rapport, 1re présentation) | 2026-12-15 | Renforcer d'abord : contre-épreuves à compléter pour les étapes non éprouvées, avant validation ; l'étape reste en cours. | utilisateur (question posée) |
+| PA-V6 (écarts) | 2026-12-15 | E1 à E7 : aucune suite ; expliqués au rapport §4, sans ligne hors plan. | utilisateur (question posée) |
+| PA-V6 (essais) | 2026-12-15 | `essais/vscodium` et `essais/via-2` supprimés par `scripts/supprimer-essai.sh`, une fois le rapport accepté. | utilisateur (question posée) |
+| PA-P (VIA-2) | 2026-12-15 | Une fois le rapport accepté : fusion `--no-ff` de `via-2` dans `main` et push de `main` ; branche d'étape non poussée. | utilisateur (question posée) |
+| PA-V6 (rapport, 2e présentation) | 2026-12-15 | Rapport accepté ; VIA-2 close. Suppression des essais, fusion et push confirmés. | utilisateur (question posée) |
 
 ## Journal
 
@@ -210,3 +218,8 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
   modifié par les essais, au Mac aussi ; les relevés « identique » de VIA-0 et VIA-1 ne le couvraient pas.
   Socle corrigé (59ac947), rejoué au Mac (quatre verdicts tenus, A4 10 sur 10). `RVIA1-2` : `FIN-SUCCÈS`,
   A4 10 sur 10, grille `socle` tenue. Rapports : `rapports/via-1-socle.md` §7, `rapports/via-1-debian.md`.
+- 2026-12-15 — VIA-2 (Mac). 45 points inventoriés, 44 convertis en 30 scénarios, un caduc (lot 3 n° 14). Trois
+  rejeux et ordre inverse : mêmes verdicts. PA-V6 en deux temps : contre-épreuves renforcées à la demande de
+  l'utilisateur (70 pour 63 étapes), suite complète rejouée (33 sur 33, 18 min), rapport accepté. Aucun défaut
+  de l'extension ; `extension/` et `lepton/` inchangés. `npm test` 35 ; `pytest` non joué. Profil réel et
+  clones lus de `<ROOTSTOCK>` inchangés. Rapport : `rapports/via-2-conversion.md`.
