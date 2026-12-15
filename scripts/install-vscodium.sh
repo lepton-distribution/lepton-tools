@@ -188,7 +188,9 @@ version_vscodium() {
       /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist" 2>/dev/null || true
     fi
   else
-    dpkg-query -W -f='${Version}' codium 2>/dev/null || true
+    # Après « apt-get remove », dpkg garde la version du paquet (état config-files) : seul l'état
+    # installed compte.
+    dpkg-query -W -f='${db:Status-Status} ${Version}' codium 2>/dev/null | sed -n 's/^installed //p' || true
   fi
 }
 
