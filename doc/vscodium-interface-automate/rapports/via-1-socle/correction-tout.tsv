@@ -1,0 +1,5 @@
+scénario	rejeu	verdict	attendu	tenu	durée_s	cause
+lot6/a4	1	conforme	conforme	oui	27.545	
+socle/regeneration	1	conforme	conforme	oui	30.757	
+socle/temoin-enveloppe	1	enveloppe contournée	enveloppe contournée	oui	60.181	nouveau fichier dans le trunk : journal : « file owner /Users/cle_d_anton/lepton-tools-dev/essais/vscodium/20261215-161019/t03/rootstock/trunk/sys/user/essai/etc/essai_a4.c --json » absent
+socle/temoin-faux	1	échec	échec	oui	59.866	nouveau fichier dans le trunk : journal : « file owner /Users/cle_d_anton/lepton-tools-dev/essais/vscodium/20261215-161019/t04/rootstock/trunk/sys/user/essai/etc/essai_a4.c --json » absent

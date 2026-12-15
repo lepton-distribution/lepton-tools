@@ -112,6 +112,10 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
 | PA-V4 (essais) | 2026-12-15 | `essais/via-0/`, `essais/via-1/` et `essais/vscodium/` supprimés par `scripts/supprimer-essai.sh`. | utilisateur (question posée) |
 | PA-V4 (Debian, T12) | 2026-12-15 | A4 rejoué sur la VM par un ordre `RVIA1-1` à la session Claude Code de la VM, dans une session hors étape, avant VIA-2. | utilisateur (question posée) |
 | PA-V4 (clôture, PA-P) | 2026-12-15 | Fusion `--no-ff` de `vscodium-interface-automate/via-1` dans `main` et push de `main` accordés. La branche n'est pas poussée. | utilisateur (question posée) |
+| RVIA1-1 (consigne, PA-P) | 2026-12-15 | Consigne `consignes/via-1-debian.md` validée (dérogation du §4.4 comprise), push de `vscodium-interface-automate/via-1`, envoi de l'ordre. | utilisateur |
+| RVIA1-1 (correction) | 2026-12-15 | Le socle est corrigé dans la session hors étape, avant VIA-2, puis rejoué sur la VM par un second ordre, `RVIA1-2`. | utilisateur (question posée) |
+| RVIA1-1 (isolation) | 2026-12-15 | Périmètre : `--logsPath` et `--shared-data-dir` vers le profil d'essai ; `~/.vscode-oss-shared/sharedStorage` et `~/.local/state/VSCodium` entrent dans le relevé du profil réel. | utilisateur (question posée) |
+| RVIA1-1 (espaces récents) | 2026-12-15 | Les 30 espaces d'essai de la liste réelle des récents du Mac sont laissés en l'état. | utilisateur (question posée) |
 
 ## Journal
 

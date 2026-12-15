@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-15T15:10:19.642Z",
+  "node": "v22.15.0",
+  "scenarios": [
+    {
+      "nom": "lot6/a4",
+      "rejeu": 1,
+      "verdict": "conforme",
+      "attendu": "conforme",
+      "tenu": true,
+      "duree_s": 27.545,
+      "cause": ""
+    },
+    {
+      "nom": "socle/regeneration",
+      "rejeu": 1,
+      "verdict": "conforme",
+      "attendu": "conforme",
+      "tenu": true,
+      "duree_s": 30.757,
+      "cause": ""
+    },
+    {
+      "nom": "socle/temoin-enveloppe",
+      "rejeu": 1,
+      "verdict": "enveloppe contournée",
+      "attendu": "enveloppe contournée",
+      "tenu": true,
+      "duree_s": 60.181,
+      "cause": "nouveau fichier dans le trunk : journal : « file owner /Users/cle_d_anton/lepton-tools-dev/essais/vscodium/20261215-161019/t03/rootstock/trunk/sys/user/essai/etc/essai_a4.c --json » absent"
+    },
+    {
+      "nom": "socle/temoin-faux",
+      "rejeu": 1,
+      "verdict": "échec",
+      "attendu": "échec",
+      "tenu": true,
+      "duree_s": 59.866,
+      "cause": "nouveau fichier dans le trunk : journal : « file owner /Users/cle_d_anton/lepton-tools-dev/essais/vscodium/20261215-161019/t04/rootstock/trunk/sys/user/essai/etc/essai_a4.c --json » absent"
+    }
+  ],
+  "vscodium": "1.143.17232",
+  "lepton": "lepton 0.5.1",
+  "profil": "identique",
+  "reference": "identique"
+}

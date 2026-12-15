@@ -26,12 +26,15 @@ ENV-N, en pause) et « espace-projet » (`doc/espace-projet/`, étapes EP-N, pla
 - **Profil réel de VSCodium.** Il a deux moitiés (`STATUS.md` §Emplacements) : les extensions et
   `argv.json` sous `~/.vscode-oss`, et le répertoire de données (réglages, état). Tout appel à
   VSCodium fait par une session de ce chantier passe `--user-data-dir` **et** `--extensions-dir`
-  sous le répertoire d'essais. Seule exception possible : `scripts/install-vscodium.sh`, qui vise
+  sous le répertoire d'essais, ainsi que `--shared-data-dir` et `--logsPath` (RVIA1-1, 2026-12-15 :
+  VSCodium écrit aussi sous `~/.vscode-oss-shared`, et sous Linux ses journaux sous
+  `~/.local/state/VSCodium`). Seule exception possible : `scripts/install-vscodium.sh`, qui vise
   le profil réel, sur décision d'un point d'arrêt. `<ROOTSTOCK>` n'est jamais la cible d'un
   scénario.
 - **Relevé du profil réel**, à faire avant et après toute exécution qui lance VSCodium, et à
   comparer : `ls ~/.vscode-oss/extensions` ; empreinte de `User/settings.json` du répertoire de
-  données réel ; liste datée de ce répertoire (`ls -l`).
+  données réel ; liste datée de ce répertoire (`ls -l`), de `~/.vscode-oss-shared/sharedStorage` et
+  de `~/.local/state/VSCodium`.
 - Une session = une étape (ou un lot borné d'une étape). Jamais deux étapes dans une session.
 - `STATUS.md` est la source unique de l'état du chantier. Ce qui n'y est pas consigné n'existe pas
   pour la session suivante.

@@ -177,3 +177,43 @@ verdict « échec » (`contre-epreuve-a4.tsv`).
   intervention ; la session n'a pas vérifié si la règle ou le classifieur en a décidé.
 - Les rapports s'accumulent sous `essais/vscodium/` (61 Mo après onze exécutions) : seuls les
   profils et les rootstocks sont supprimés d'office.
+
+## 7. Debian (T12) et correction du socle — session hors étape du 2026-12-15
+
+### 7.1 Premier passage, `RVIA1-1` : échec
+Rapport de la VM : `via-1-debian.md`, contrôlé par la session Mac sur les pièces poussées (verdicts, causes,
+`execution.json`, capture) : conforme à ce qu'il annonce. C1 et C2 tenus ; C3 et C4 non tenus : treize
+scénarios en « erreur » avant leur premier geste. VSCodium démarre, Playwright s'attache, interface en
+anglais, extension active.
+
+**Cause** : `canalLepton()` lit `<profil>/donnees/logs`. Sous Linux, VSCodium 1.143 écrit ses journaux sous
+`~/.local/state/VSCodium/`. Contrôlé au Mac : dans `mainImpl.js` de la même version, `logsHome` part de
+`userDataPath` ; le défaut ne pouvait pas s'y voir.
+
+### 7.2 Le profil réel n'était pas entièrement isolé, sur les deux hôtes
+VSCodium ouvre aussi `~/.vscode-oss-shared/sharedStorage/state.vscdb`, hors de `--user-data-dir`. Au Mac, ce
+fichier a été modifié le 2026-12-15 à 15:26, pendant la dernière exécution de VIA-1 ; sa liste des espaces
+récents contient 30 espaces d'essai du chantier sur 54. **Les « profil réel identique » du §3 et de VIA-0 ne
+couvraient pas cet emplacement.** Liste laissée en l'état (décision de l'utilisateur).
+
+### 7.3 Correction (59ac947)
+- `optionsProfil()` ajoute `--shared-data-dir <profil>/partage` et `--logsPath <profil>/donnees/logs`, pour le
+  lanceur comme pour l'exécutable.
+- `releverProfilReel()` relève aussi `~/.vscode-oss-shared/sharedStorage` et
+  `${XDG_STATE_HOME:-~/.local/state}/VSCodium`.
+
+| Preuve (Mac) | Résultat | Pièce |
+| --- | --- | --- |
+| `lancer.mjs tout` | quatre verdicts tenus, témoins compris | `correction-tout.tsv` |
+| `lancer.mjs --rejeux 10 lot6/a4` | 10 « conforme » sur 10 (25,1 à 26,6 s) | `correction-rejeux-a4.tsv` |
+| Stockage partagé réel | dates inchangées après les quatorze scénarios ; base créée dans le profil d'essai (`vscodium.log`) | `correction-tout-execution.json` |
+| Relevé élargi, dans un faux répertoire personnel | un changement à chacun des deux emplacements est vu | — |
+
+### 7.4 Messages (§2bis)
+
+| Message | Date | Contenu |
+| --- | --- | --- |
+| ORDRE RVIA1-1 | 2026-12-15 | Mac → `debian-linux-vm` [9fad81] ; consigne `via-1-debian.md` @ 4aef6c3, par référence et sha256 |
+| ACCUSÉ RVIA1-1 | 2026-12-15 | consigne conforme ; la VM se voit en [5f0718], autres sessions hors ligne |
+| AVANCEMENT × 4 | 2026-12-15 | §4 tenu, cas B ; §5 non tenu ; §6 non tenu ; « À CONFIRMER » |
+| FIN-ÉCHEC RVIA1-1 | 2026-12-15 | C3 et C4 non tenus ; 5478433 poussé avec l'accord de l'utilisateur |
