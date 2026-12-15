@@ -1,0 +1,19 @@
+{
+  "titre": "A4 — fichier créé dans le trunk par l'explorateur : déplacé dans le clone, lien à sa place",
+  "source": "doc/devenv/rapports/env-12-lot6.md §9, A4",
+  "verdict": "erreur",
+  "attendu": "conforme",
+  "tenu": false,
+  "raisons": [
+    "enveloppe : 0 appel(s) dans le canal, 2 dans le journal"
+  ],
+  "erreur": "délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)",
+  "duree_s": 65.971,
+  "travail": "/home/lepton-user/lepton-tools-dev/essais/vscodium/20261215-155129/t01",
+  "extension": "0.6.1",
+  "etapes": [],
+  "journal": [
+    "0 seed status --json",
+    "0 seed status --json"
+  ]
+}

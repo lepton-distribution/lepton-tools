@@ -26,12 +26,15 @@ ENV-N, en pause) et « espace-projet » (`doc/espace-projet/`, étapes EP-N, pla
 - **Profil réel de VSCodium.** Il a deux moitiés (`STATUS.md` §Emplacements) : les extensions et
   `argv.json` sous `~/.vscode-oss`, et le répertoire de données (réglages, état). Tout appel à
   VSCodium fait par une session de ce chantier passe `--user-data-dir` **et** `--extensions-dir`
-  sous le répertoire d'essais. Seule exception possible : `scripts/install-vscodium.sh`, qui vise
+  sous le répertoire d'essais, ainsi que `--shared-data-dir` et `--logsPath` (RVIA1-1, 2026-12-15 :
+  VSCodium écrit aussi sous `~/.vscode-oss-shared`, et sous Linux ses journaux sous
+  `~/.local/state/VSCodium`). Seule exception possible : `scripts/install-vscodium.sh`, qui vise
   le profil réel, sur décision d'un point d'arrêt. `<ROOTSTOCK>` n'est jamais la cible d'un
   scénario.
 - **Relevé du profil réel**, à faire avant et après toute exécution qui lance VSCodium, et à
   comparer : `ls ~/.vscode-oss/extensions` ; empreinte de `User/settings.json` du répertoire de
-  données réel ; liste datée de ce répertoire (`ls -l`).
+  données réel ; liste datée de ce répertoire (`ls -l`), de `~/.vscode-oss-shared/sharedStorage` et
+  de `~/.local/state/VSCodium`.
 - Une session = une étape (ou un lot borné d'une étape). Jamais deux étapes dans une session.
 - `STATUS.md` est la source unique de l'état du chantier. Ce qui n'y est pas consigné n'existe pas
   pour la session suivante.
@@ -171,7 +174,7 @@ point d'arrêt indiqué, avec les faits de l'audit de l'étape.
 | T9 | Menus contextuels dessinés par le système sur macOS : non prouvé. Si c'est le cas, une part des grilles ne se convertit pas sur le Mac. | **arbitrée** (PA-V2, 2026-12-15) : `window.menuStyle: custom` dans le profil d'essai (dessinés par le système par défaut : VIA-0) |
 | T10 | B5 (`CADRAGE.md` §3) : l'essai porte sur le `.vsix` versionné. Un test dans l'éditeur lancé par `--extensionDevelopmentPath` porte sur les sources compilées. | PA-V13 |
 | T11 | L'utilisateur a validé sept étapes (VIA-0 à VIA-6 de l'analyse). P2 et P3 en ajoutent cinq ; la session a renuméroté en VIA-0 à VIA-11, validation Debian et entrée dans le cycle en dernier. Les essais avec cartes, retenus « en fin de plan », sont en VIA-9 : dernière étape de conversion, avant VIA-10 et VIA-11. | **arbitrée** (PA-V0, 2026-12-15) : VIA-0 à VIA-11 confirmées, cartes en VIA-9 |
-| T12 | Tout ce qui précède VIA-10 ne se prouve que sur le Mac. Sur Debian, rien n'est prouvé avant la dixième étape : session Claude Code de la VM capable d'ouvrir une fenêtre, attache de Playwright, menus et raccourcis. | **arbitrée** (PA-V2, 2026-12-15) : A4 rejoué sur la VM avant VIA-2, une fois le socle de VIA-1 écrit |
+| T12 | Tout ce qui précède VIA-10 ne se prouve que sur le Mac. Sur Debian, rien n'est prouvé avant la dixième étape : session Claude Code de la VM capable d'ouvrir une fenêtre, attache de Playwright, menus et raccourcis. | **arbitrée** (PA-V2, 2026-12-15) : A4 rejoué sur la VM avant VIA-2, une fois le socle de VIA-1 écrit ; **prouvé** (RVIA1-2, 2026-12-15, X11) : `rapports/via-1-socle.md` §7 |
 
 ## 6. Graphe des étapes
 

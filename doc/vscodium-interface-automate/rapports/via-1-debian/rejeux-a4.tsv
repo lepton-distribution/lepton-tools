@@ -1,0 +1,11 @@
+scénario	rejeu	verdict	attendu	tenu	durée_s	cause
+lot6/a4	1	erreur	conforme	NON	65.971	délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)
+lot6/a4	2	erreur	conforme	NON	65.078	délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)
+lot6/a4	3	erreur	conforme	NON	64.957	délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)
+lot6/a4	4	erreur	conforme	NON	64.959	délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)
+lot6/a4	5	erreur	conforme	NON	64.65	délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)
+lot6/a4	6	erreur	conforme	NON	65.062	délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)
+lot6/a4	7	erreur	conforme	NON	65.248	délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)
+lot6/a4	8	erreur	conforme	NON	65.101	délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)
+lot6/a4	9	erreur	conforme	NON	65.059	délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)
+lot6/a4	10	erreur	conforme	NON	65.014	délai dépassé (60000 ms) : observateur de l'extension posé (canal « Lepton »)

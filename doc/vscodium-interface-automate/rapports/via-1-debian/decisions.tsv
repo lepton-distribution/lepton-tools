@@ -1,0 +1,5 @@
+heure_utc	decision	source	reasonType	ruleSource	commande
+14:51:17	accept	config	classifier		cd ~/lepton-tools-dev/lepton-tools/essais-vscodium && npm ci
+14:51:19	accept	config	classifier		cd ~/lepton-tools-dev/lepton-tools grep '"version"' essais-vscodium/node_modules/playwright-core/package.json; git status --short essais-vscodium/lancer.mjs --liste
+14:51:29	accept	config	classifier		env LEPTON_REF_ROOTSTOCK=/home/lepton-user/lepton-tools-dev/essais/env-28-debian /home/lepton-user/lepton-tools-dev/lepton-tools/essais-vscodium/lancer.mjs --rejeux 10 lot6/a4
+15:03:37	accept	config	classifier		env LEPTON_REF_ROOTSTOCK=/home/lepton-user/lepton-tools-dev/essais/env-28-debian /home/lepton-user/lepton-tools-dev/lepton-tools/essais-vscodium/lancer.mjs socle

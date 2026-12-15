@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-15T15:21:32.507Z",
+  "node": "v20.19.2",
+  "scenarios": [
+    {
+      "nom": "lot6/a4",
+      "rejeu": 1,
+      "verdict": "conforme",
+      "attendu": "conforme",
+      "tenu": true,
+      "duree_s": 23.085,
+      "cause": ""
+    },
+    {
+      "nom": "lot6/a4",
+      "rejeu": 2,
+      "verdict": "conforme",
+      "attendu": "conforme",
+      "tenu": true,
+      "duree_s": 22.572,
+      "cause": ""
+    },
+    {
+      "nom": "lot6/a4",
+      "rejeu": 3,
+      "verdict": "conforme",
+      "attendu": "conforme",
+      "tenu": true,
+      "duree_s": 22.227,
+      "cause": ""
+    },
+    {
+      "nom": "lot6/a4",
+      "rejeu": 4,
+      "verdict": "conforme",
+      "attendu": "conforme",
+      "tenu": true,
+      "duree_s": 21.455,
+      "cause": ""
+    },
+    {
+      "nom": "lot6/a4",
+      "rejeu": 5,
+      "verdict": "conforme",
+      "attendu": "conforme",
+      "tenu": true,
+      "duree_s": 21.452,
+      "cause": ""
+    },
+    {
+      "nom": "lot6/a4",
+      "rejeu": 6,
+      "verdict": "conforme",
+      "attendu": "conforme",
+      "tenu": true,
+      "duree_s": 21.852,
+      "cause": ""
+    },
+    {
+      "nom": "lot6/a4",
+      "rejeu": 7,
+      "verdict": "conforme",
+      "attendu": "conforme",
+      "tenu": true,
+      "duree_s": 21.82,
+      "cause": ""
+    },
+    {
+      "nom": "lot6/a4",
+      "rejeu": 8,
+      "verdict": "conforme",
+      "attendu": "conforme",
+      "tenu": true,
+      "duree_s": 23.159,
+      "cause": ""
+    },
+    {
+      "nom": "lot6/a4",
+      "rejeu": 9,
+      "verdict": "conforme",
+      "attendu": "conforme",
+      "tenu": true,
+      "duree_s": 21.858,
+      "cause": ""
+    },
+    {
+      "nom": "lot6/a4",
+      "rejeu": 10,
+      "verdict": "conforme",
+      "attendu": "conforme",
+      "tenu": true,
+      "duree_s": 21.686,
+      "cause": ""
+    }
+  ],
+  "vscodium": "1.143.17232",
+  "lepton": "lepton 0.5.1",
+  "profil": "identique",
+  "reference": "identique"
+}

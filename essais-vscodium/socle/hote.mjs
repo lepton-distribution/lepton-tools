@@ -34,6 +34,9 @@ export const DEPOT = path.resolve(import.meta.dirname, "..", "..");
 export const ESSAIS = path.join(H, "lepton-tools-dev/essais/vscodium");
 export const EXTENSIONS_REELLES = path.join(H, ".vscode-oss/extensions");
 export const ARGV_REEL = path.join(H, ".vscode-oss/argv.json");
+// Hors des deux moitiés du profil, VSCodium 1.143 écrit aussi là si on ne l'en détourne pas (RVIA1-1) :
+export const PARTAGE_REEL = path.join(H, ".vscode-oss-shared/sharedStorage");   // espaces récents, entre autres
+export const ETAT_REEL = path.join(process.env.XDG_STATE_HOME || path.join(H, ".local/state"), "VSCodium"); // journaux, Linux
 export const ROOTSTOCK_REF = process.env.LEPTON_REF_ROOTSTOCK || path.join(H, "lepton");
 export const LEPTON = process.env.LEPTON || path.join(H, ".local/bin/lepton");
 

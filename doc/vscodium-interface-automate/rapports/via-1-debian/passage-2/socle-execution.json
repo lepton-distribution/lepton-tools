@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-15T15:25:32.015Z",
+  "node": "v20.19.2",
+  "scenarios": [
+    {
+      "nom": "socle/regeneration",
+      "rejeu": 1,
+      "verdict": "conforme",
+      "attendu": "conforme",
+      "tenu": true,
+      "duree_s": 26.866,
+      "cause": ""
+    },
+    {
+      "nom": "socle/temoin-enveloppe",
+      "rejeu": 1,
+      "verdict": "enveloppe contournée",
+      "attendu": "enveloppe contournée",
+      "tenu": true,
+      "duree_s": 56.081,
+      "cause": "nouveau fichier dans le trunk : journal : « file owner /home/lepton-user/lepton-tools-dev/essais/vscodium/20261215-162532/t02/rootstock/trunk/sys/user/essai/etc/essai_a4.c --json » absent"
+    },
+    {
+      "nom": "socle/temoin-faux",
+      "rejeu": 1,
+      "verdict": "échec",
+      "attendu": "échec",
+      "tenu": true,
+      "duree_s": 56.059,
+      "cause": "nouveau fichier dans le trunk : journal : « file owner /home/lepton-user/lepton-tools-dev/essais/vscodium/20261215-162532/t03/rootstock/trunk/sys/user/essai/etc/essai_a4.c --json » absent"
+    }
+  ],
+  "vscodium": "1.143.17232",
+  "lepton": "lepton 0.5.1",
+  "profil": "identique",
+  "reference": "identique"
+}

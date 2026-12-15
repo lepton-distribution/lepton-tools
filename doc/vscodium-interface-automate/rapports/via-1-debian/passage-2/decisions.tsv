@@ -1,0 +1,8 @@
+heure_utc	decision	source	reasonType	ruleSource	commande
+14:51:17	accept	config	classifier		cd ~/lepton-tools-dev/lepton-tools/essais-vscodium && npm ci
+14:51:19	accept	config	classifier		cd ~/lepton-tools-dev/lepton-tools grep '"version"' essais-vscodium/node_modules/playwright-core/package.json; git status --short essais-vscodium/lancer.mjs --liste
+14:51:29	accept	config	classifier		env LEPTON_REF_ROOTSTOCK=/home/lepton-user/lepton-tools-dev/essais/env-28-debian /home/lepton-user/lepton-tools-dev/lepton-tools/essais-vscodium/lancer.mjs --rejeux 10 lot6/a4
+15:03:37	accept	config	classifier		env LEPTON_REF_ROOTSTOCK=/home/lepton-user/lepton-tools-dev/essais/env-28-debian /home/lepton-user/lepton-tools-dev/lepton-tools/essais-vscodium/lancer.mjs socle
+15:07:19	accept	config	classifier		cd ~/lepton-tools-dev/lepton-tools && git switch -c vscodium-interface-automate/via-1-debian E=~/lepton-tools-dev/essais/vscodium; X1=$E/20261215-155129; X2=$E/20261215-160338 P=doc/vscodium-interface
+15:21:31	accept	config	classifier		env LEPTON_REF_ROOTSTOCK=/home/lepton-user/lepton-tools-dev/essais/env-28-debian /home/lepton-user/lepton-tools-dev/lepton-tools/essais-vscodium/lancer.mjs --rejeux 10 lot6/a4
+15:25:31	accept	config	classifier		env LEPTON_REF_ROOTSTOCK=/home/lepton-user/lepton-tools-dev/essais/env-28-debian /home/lepton-user/lepton-tools-dev/lepton-tools/essais-vscodium/lancer.mjs socle
