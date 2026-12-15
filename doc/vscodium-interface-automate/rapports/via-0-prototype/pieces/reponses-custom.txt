@@ -1,0 +1,82 @@
+## palette, première entrée
+Lepton: seed status
+recently used
+## palette, journal
+[
+ "1797323141911 début 52549 - seed status",
+ "1797323142981 fin 52549 0 seed status"
+]
+## canal Lepton, début
+building         sans manifeste *        (hors git)                         depots/generation/building
+lepton-noyau     noyau          master   master           4665d75   0       file://localhost/Users/
+cle_d_anton/lepton/depots/lepton/original/master
+qemu-mps2        famille        master   master           3954357   0       file://localhost/Users/
+cle_d_anton/lepton/depots/lepton/family-qemu-mps2/master
+qemu-mps2-an386  bsp            master   master           6e205f0   0       file://localhost/Users/
+cle_d_anton/lepton/depots/lepton/bsp-qemu-mps2-an386/master
+via0             projet         *        main             d5b89ed   1       depots/lepton-project/via0
+trunk : aucun fichier régulier, aucun lien cassé
+→ code 0
+$ /Users/cle_d_anton/lepton-tools-dev/lepton-tools/doc/vscodium-interface-automate/rapports/
+via-0-prototype/lepton-horodate.sh seed status --json    (/Users/cle_d_anton/lepton-tools-dev/essais/
+## focus
+{
+ "avant": {
+  "premierPlan": "\"LSDisplayName\"=\"VSCodium\"",
+  "focus": true
+ },
+ "apres": {
+  "premierPlan": "\"LSDisplayName\"=\"Finder\"",
+  "focus": true,
+  "paletteVisible": true
+ }
+}
+## palette en arrière-plan, commande exécutée
+true
+## premier plan ensuite
+"LSDisplayName"="Finder"
+## vue, en-têtes
+[
+ "LEPTON: ARCHITECTURE",
+ "Architecture"
+]
+## vue, nœuds de premier niveau
+[
+ "aucun preset configuré : greffons et fichiers du trunk seulement",
+ "lepton-noyau master 4665d75",
+ "qemu-mps2 master 3954357",
+ "qemu-mps2-an386 master 6e205f0",
+ "Scions of the seed 5"
+]
+## menu vue-information (custom)
+absent du contenu de la fenêtre après 5 s
+## menu vue-greffon (custom)
+[
+ "reveal in the clone (file manager)",
+ "select the git repository in the explorer"
+]
+## menu explorateur (custom)
+[
+ "New File...",
+ "New Folder...",
+ "Reveal in Finder",
+ "Open in Images Preview",
+ "Open in Integrated Terminal",
+ "Find in Folder...",
+ "Open Timeline",
+ "Cut",
+ "Copy",
+ "Paste",
+ "Copy Path",
+ "Copy Relative Path",
+ "Rename...",
+ "Delete",
+ "create a file in the scion",
+ "create a directory in the scion",
+ "remove the directory from the scion"
+]
+## sortie
+{
+ "code": 0,
+ "signal": null
+}

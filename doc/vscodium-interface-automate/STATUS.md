@@ -1,21 +1,22 @@
 # État du chantier « vscodium-interface-automate »
 
 Source unique de l'état. Mis à jour en fin de chaque session (ORCHESTRATION §3).
-Dernière mise à jour : 2026-12-15 — PA-V0 clos : décisions prises, suggestions retenues appliquées,
-dossier et `CLAUDE.md` commités ; fusion dans `main` et push accordés par l'utilisateur (PA-P).
+Dernière mise à jour : 2026-12-15 — VIA-0 terminée, PA-V1 et PA-V2 clos ; fusion dans `main` et push
+accordés par l'utilisateur (PA-P).
 
 ## Prochaine action
 
-VIA-0 (`etapes/VIA-0-prototype.md`), dans une session neuve, sur la branche
-`vscodium-interface-automate/via-0` créée depuis `main` : tâche 1 (relevés, sans rien installer ni
-lancer), puis arrêt au PA-V1.
+Session dédiée, avant VIA-1 : relever l'épinglage de VSCodium de 1.135.06055 à 1.143.17232
+(décision PA-V2, VSCodium) ; au début de cette session, faire fixer par l'utilisateur son
+rattachement (étape, branche) et son périmètre (`scripts/install-vscodium.sh`, VM, documentation,
+contrôle de F8 d'après L6-4). Ensuite VIA-1 (`etapes/VIA-1-socle.md`), jusqu'au PA-V3.
 
 ## Étapes
 
 | Étape | Titre | Statut | Branche(s) | Passation |
 | --- | --- | --- | --- | --- |
 | plan | Plan du chantier (skill `lepton-portage-instructions`) | terminée (2026-12-15) ; PA-V0 clos | lepton-tools `vscodium-interface-automate/plan` (depuis `main` 009c144) : 39a5429 (skill de session), fb6ae61 (`importer-skills.sh` et tests), puis ce dossier et `CLAUDE.md` (2026-12-15) | — |
-| VIA-0 | Prototype : un point de grille rejoué par Playwright attaché à VSCodium | à faire | | |
+| VIA-0 | Prototype : un point de grille rejoué par Playwright attaché à VSCodium | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/via-0` (depuis `main` 97c6c78), fusionnée dans `main` | `handoff/via-0.md` |
 | VIA-1 | Socle : lanceur, profil et rootstock d'essai, outils de preuve, forme d'un scénario | à faire | | |
 | VIA-2 | Conversion des grilles de l'extension : lots 3 à 6 (hors débogage et cartes) | à faire | | |
 | VIA-3 | Scénarios de débogage sous QEMU (F8) | à faire | | |
@@ -41,7 +42,7 @@ Valeurs recopiées de `doc/espace-projet/STATUS.md` §Emplacements et de
 | `<LEPTON_TOOLS>` | `/Users/cle_d_anton/lepton-tools-dev/lepton-tools` |
 | `<ROOTSTOCK>` | `/Users/cle_d_anton/lepton` (lu seulement) |
 | Essais du chantier | `~/lepton-tools-dev/essais/via-<N>…` |
-| VSCodium (Mac) | `/Applications/VSCodium.app` ; lanceur `Contents/Resources/app/bin/codium` ; exécutable Electron `Contents/MacOS/VSCodium` (`doc/devenv/rapports/env-66-mac.md` ; présence relevée le 2026-12-15) |
+| VSCodium (Mac) | `/Applications/VSCodium.app` ; lanceur `Contents/Resources/app/bin/codium` ; exécutable Electron `Contents/MacOS/VSCodium` (`doc/devenv/rapports/env-66-mac.md` ; lancement et attache prouvés en VIA-0, 2026-12-15) |
 | VSCodium (VM) | `/usr/share/codium/codium` ; lanceur `codium` du `PATH` |
 | Profil réel, extensions (Mac et VM) | `~/.vscode-oss/extensions/` ; `~/.vscode-oss/argv.json` (locale) |
 | Profil réel, données (Mac) | `~/Library/Application Support/VSCodium/` (réglages : `User/settings.json`) |
@@ -60,9 +61,9 @@ Le profil réel n'est jamais la cible d'un scénario ; relevé avant et après :
 | lepton-tools | `main` 009c144 = distant (`git ls-remote`, 2026-12-15) | |
 | Extension Lepton | 0.6.1 (`extension/dist/lepton-0.6.1.vsix`) ; `npm test` : 35 tests | |
 | lepton | 0.5.1 | |
-| VSCodium | 1.135.06055 (`scripts/install-vscodium.sh`) ; Electron 42.8.1, Node du runtime 24.18.1 (R66-1) | |
+| VSCodium | 1.135.06055 (`scripts/install-vscodium.sh`) ; Electron 42.8.1, Node du runtime 24.18.1 (R66-1) | **Mac : 1.143.17232, Electron 43.7.7**, constaté au début de VIA-0 (2026-12-15) ; origine non établie ; l'épinglage du dépôt reste 1.135.06055 |
 | Node.js | Mac v22.15.0 ; VM v20.19.2, npm 9.2.0 (EP-10) | |
-| `playwright-core` | non installé ; version à fixer au PA-V1 | |
+| `playwright-core` | non installé ; version à fixer au PA-V1 | 1.66.0 (PA-V1, 2026-12-15), sous `essais/via-0/` |
 | Claude Code | 2.1.347 (Mac, 2026-12-15) | |
 
 ## Décisions
@@ -84,6 +85,14 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
 | PA-V0 (découpage) | 2026-12-15 | VIA-0 à VIA-11 confirmées, cartes en VIA-9 (P5, T11). | utilisateur (question posée) |
 | PA-V0 (hors plan) | 2026-12-15 | H1 à H4 gardés hors plan (P7) ; H5 et H6 ajoutés par S10. | utilisateur (question posée) |
 | PA-V0 (clôture, PA-P) | 2026-12-15 | Fusion `--no-ff` de `vscodium-interface-automate/plan` dans `main` et push de `main` accordés (« oui fusionne et pousse »). La branche n'est pas poussée. | utilisateur |
+| VIA-0 (VSCodium) | 2026-12-15 | VIA-0 se joue sur le VSCodium présent sur le Mac, 1.143.17232, et non sur la version épinglée 1.135.06055. Résultats valables pour macOS et 1.143 seulement ; version à épingler : au PA-V2. | utilisateur (question posée) |
+| PA-V1 | 2026-12-15 | `playwright-core` 1.66.0 (Node ≥ 20), installé par `npm` dans `~/lepton-tools-dev/essais/via-0/` ; le script reste dans `rapports/via-0-prototype/` et charge le paquet par son chemin explicite. Rootstock d'essai neuf (`lepton seed new`, qemu-mps2-an386, greffons clonés depuis `<ROOTSTOCK>`), puis `lepton generate` ; remise à l'état entre deux rejeux par `lepton file remove`, contrôlée par instantané. Exécutable `/Applications/VSCodium.app/Contents/MacOS/VSCodium`, port 9333. Témoin faux joué en dernier sur un second rootstock neuf, supprimé en entier par `scripts/supprimer-essai.sh` (suppression accordée). Fusible `nodeCliInspect` non lu. | utilisateur (questions posées) |
+| PA-V2 (direction) | 2026-12-15 | `CADRAGE.md` §6.1 à §6.3 maintenues ; VIA-1 à VIA-9 non révisées. T9 : `window.menuStyle: custom` dans le profil d'essai. | utilisateur (question posée) |
+| PA-V2 (Debian) | 2026-12-15 | T12 : A4 rejoué sur la VM avant VIA-2, une fois le socle de VIA-1 écrit. | utilisateur (question posée) |
+| PA-V2 (VSCodium) | 2026-12-15 | Épinglage à relever à 1.143.17232 (dépôt et VM), dans une session dédiée avant VIA-1. | utilisateur (question posée) |
+| PA-V2 (observation O1) | 2026-12-15 | Fichier créé dans le trunk avant la pose de l'observateur : hors plan, H7. | utilisateur (question posée) |
+| PA-V2 (essais) | 2026-12-15 | `essais/via-0/` gardé jusqu'à VIA-1 ; suppression à proposer en fin de VIA-1. | utilisateur (question posée) |
+| PA-V2 (clôture, PA-P) | 2026-12-15 | Fusion `--no-ff` de `vscodium-interface-automate/via-0` dans `main` et push de `main` accordés. La branche n'est pas poussée. | utilisateur (question posée) |
 
 ## Journal
 
@@ -154,3 +163,8 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
   (chantier, skill, branches, copie synchronisée sous `~/.claude/plugins/synced/`). Pas de nouvelle
   relecture indépendante : retouches issues de celle du 2026-12-11. Aucun VSCodium lancé, rien
   d'installé. Deux commits sur `vscodium-interface-automate/plan` : ce dossier, puis `CLAUDE.md`.
+- 2026-12-15 — VIA-0 (Mac). VSCodium 1.143.17232 constaté au lieu de 1.135.06055 ; étape jouée sur
+  cette version par décision de l'utilisateur. Playwright attaché, A4 conforme dix fois sur dix,
+  témoin faux en échec, palette et vue « Architecture » pilotées, menus contextuels dans la fenêtre
+  avec `window.menuStyle: custom` seulement. Profil réel et clones lus de `<ROOTSTOCK>` inchangés.
+  Debian et Node 20.19.2 : non conclus. Rapport : `rapports/via-0-prototype.md`.

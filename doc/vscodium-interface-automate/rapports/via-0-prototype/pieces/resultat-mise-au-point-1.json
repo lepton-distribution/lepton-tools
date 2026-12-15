@@ -1,0 +1,20 @@
+{
+  "nom": "mise-au-point-1",
+  "rootstock": "rejeux",
+  "verdict": "échec",
+  "duree_s": 50.712,
+  "raisons": [
+    "journal : ligne « file owner », code 0, absente après 20000 ms",
+    "journal : ligne « file add --adopt », code 0, absente après 20000 ms",
+    "instantané : attendu et absent : +\tdepots/lepton-project/via0/scion/sys/user/via0/etc/essai_a4.c\tf\te3b0c44298fc1c14",
+    "instantané : attendu et absent : +\ttrunk/sys/user/via0/etc/essai_a4.c\tl\t../../../../../depots/lepton-project/via0/scion/sys/user/via0/etc/essai_a4.c",
+    "instantané : attendu et absent : ~\tdepots/lepton-project/via0/scion/sys/user/via0/etc\td",
+    "instantané : en trop : +\ttrunk/sys/user/via0/etc/essai_a4.c\tf\te3b0c44298fc1c14"
+  ],
+  "journal": [
+    "1797322718742 début 36667 - seed status --json",
+    "1797322720557 fin 36667 0 seed status --json",
+    "1797322720591 début 36919 - seed status --json",
+    "1797322721788 fin 36919 1 seed status --json"
+  ]
+}

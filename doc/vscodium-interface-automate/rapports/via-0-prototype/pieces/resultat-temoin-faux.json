@@ -1,0 +1,20 @@
+{
+  "nom": "temoin-faux",
+  "rootstock": "temoin",
+  "verdict": "échec",
+  "duree_s": 53.504,
+  "raisons": [
+    "journal : ligne « file owner », code 0, absente après 20000 ms",
+    "journal : ligne « file add --adopt », code 0, absente après 20000 ms",
+    "instantané : attendu et absent : +\tdepots/lepton-project/via0/scion/sys/user/via0/etc/essai_a4.c\tf\te3b0c44298fc1c14",
+    "instantané : attendu et absent : +\ttrunk/sys/user/via0/etc/essai_a4.c\tl\t../../../../../depots/lepton-project/via0/scion/sys/user/via0/etc/essai_a4.c",
+    "instantané : attendu et absent : ~\tdepots/lepton-project/via0/scion/sys/user/via0/etc\td",
+    "instantané : en trop : +\ttrunk/sys/user/via0/etc/essai_a4.c\tf\te3b0c44298fc1c14"
+  ],
+  "journal": [
+    "1797323354702 début 57358 - seed status --json",
+    "1797323356242 fin 57358 0 seed status --json",
+    "1797323356271 début 57585 - seed status --json",
+    "1797323357213 fin 57585 0 seed status --json"
+  ]
+}

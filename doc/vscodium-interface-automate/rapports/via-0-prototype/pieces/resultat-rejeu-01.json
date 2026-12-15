@@ -1,0 +1,19 @@
+{
+  "nom": "rejeu-01",
+  "rootstock": "rejeux",
+  "verdict": "conforme",
+  "duree_s": 18.667,
+  "raisons": [],
+  "journal": [
+    "1797322837707 début 39114 - seed status --json",
+    "1797322839383 fin 39114 0 seed status --json",
+    "1797322839410 début 39339 - seed status --json",
+    "1797322840354 fin 39339 0 seed status --json",
+    "1797322844237 début 39371 - file owner /Users/cle_d_anton/lepton-tools-dev/essais/via-0/rejeux/trunk/sys/user/via0/etc/essai_a4.c --json",
+    "1797322844449 fin 39371 0 file owner /Users/cle_d_anton/lepton-tools-dev/essais/via-0/rejeux/trunk/sys/user/via0/etc/essai_a4.c --json",
+    "1797322844474 début 39375 - file add /Users/cle_d_anton/lepton-tools-dev/essais/via-0/rejeux/trunk/sys/user/via0/etc/essai_a4.c --adopt",
+    "1797322845432 fin 39375 0 file add /Users/cle_d_anton/lepton-tools-dev/essais/via-0/rejeux/trunk/sys/user/via0/etc/essai_a4.c --adopt",
+    "1797322845884 début 39385 - graft --path /Users/cle_d_anton/lepton-tools-dev/essais/via-0/rejeux/depots/lepton-project/via0/scion/sys/user/via0/etc/essai_a4.c",
+    "1797322846838 fin 39385 0 graft --path /Users/cle_d_anton/lepton-tools-dev/essais/via-0/rejeux/depots/lepton-project/via0/scion/sys/user/via0/etc/essai_a4.c"
+  ]
+}
