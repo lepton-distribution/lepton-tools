@@ -29,5 +29,8 @@ export default {
     fenetre: (c) => [{ quoi: "build/.active : base du preset release", tierce: "CMake Tools",
       verifier: () => base(c, ".active") !== "" && base(c, ".active") === base(c, presetDe("release-qemu")) }],
   }],
-  contreEpreuve: { reglages: { "lepton.restartClangd": false }, raison: "clangd restarted" },
+  contreEpreuve: [
+    { reglages: { "lepton.restartClangd": false }, raison: "clangd restarted" },
+    { omettre: "preset debug → release", raison: "base du preset release" },
+  ],
 };

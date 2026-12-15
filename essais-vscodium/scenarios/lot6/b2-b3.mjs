@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import { ESPACE, GRAINE, PRESETS } from "../../socle/essai.mjs";
 import { choisir, commande, confirmer, lirePresets, notification, saisir } from "../../socle/fenetre.mjs";
+import { attendre } from "../../socle/hote.mjs";
 
 const NOM = "essai-s2";
 const REGENERES = [GRAINE, PRESETS, ESPACE].map((f) => `~\t${f}\tf`);
@@ -14,7 +15,7 @@ let avant, presets = [];
 const liste = (nom, attendu) => ({
   nom,
   geste: async (c) => { presets = await lirePresets(c.page); },
-  fenetre: () => [{ quoi: `${NOM} ${attendu ? "présent" : "absent"} de la liste des presets`, tierce: "CMake Tools",
+  fenetre: () => [{ quoi: `${NOM} ${attendu ? "présent dans" : "absent de"} la liste des presets`, tierce: "CMake Tools",
     verifier: () => presets.some((p) => p.includes("debug-qemu")) && presets.some((p) => p.includes(NOM)) === attendu }],
 });
 
@@ -46,5 +47,14 @@ export default {
     fenetre: (c) => [{ quoi: "graine, presets et espace revenus à leur contenu d'avant l'ajout",
       verifier: () => contenu(c) === avant }],
   }, liste("presets après le retrait", false)],
-  contreEpreuve: { omettre: "ajout", raison: "« seed config add" },
+  contreEpreuve: [
+    { remplacer: { etape: "presets avant", geste: async (c) => {
+      c.lepton("seed", "config", "add", NOM, "--build-type", "MinSizeRel", "--run", "qemu");
+      await attendre("preset relu", async () => (presets = await lirePresets(c.page)).some((p) => p.includes(NOM)));
+    } }, raison: "absent de la liste" },
+    { omettre: "ajout", raison: "« seed config add" },
+    { omettre: "presets après l'ajout", raison: "présent dans la liste" },
+    { omettre: "retrait", raison: "« seed config remove" },
+    { omettre: "presets après le retrait", raison: "absent de la liste" },
+  ],
 };

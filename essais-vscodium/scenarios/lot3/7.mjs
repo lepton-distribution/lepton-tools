@@ -31,5 +31,10 @@ export default {
     ...etape("fichier .c", SOURCE, REP),
     fenetre: (c) => [{ quoi: "aucune reconfiguration", verifier: () => reconfigures(c).length === 0 }],
   }],
-  contreEpreuve: { reglages: { "lepton.autoGraft.enabled": false }, raison: "les 2 répertoires configurés" },
+  contreEpreuve: [
+    { reglages: { "lepton.autoGraft.enabled": false }, raison: "les 2 répertoires configurés" },
+    { des: "fichier .c", reglages: { "lepton.autoGraft.enabled": false }, raison: "« graft --path" },
+    { remplacer: { etape: "fichier .c", geste: etape("", `${REP_BSP}/ld/CMakeLists.txt`, "").geste },
+      raison: "aucune reconfiguration" },
+  ],
 };

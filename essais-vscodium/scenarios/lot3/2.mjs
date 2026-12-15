@@ -12,5 +12,8 @@ export default {
       /^clangd restarted when .*\/build\/\.active\/compile_commands\.json changes$/m,
     ],
   }],
-  contreEpreuve: { reglages: { "lepton.autoGraft.enabled": false }, raison: "Watching 5 scion" },
+  contreEpreuve: [
+    { reglages: { "lepton.autoGraft.enabled": false }, raison: "Watching 5 scion" },
+    { reglages: { "lepton.restartClangd": false }, raison: "clangd restarted when" },
+  ],
 };

@@ -68,7 +68,12 @@ export default {
       { quoi: "…", verifier: async (page) => true, tierce: "CMake Tools", delai: 60000 },
     ],
   }],
-  contreEpreuve: { reglages: { … }, raison: "texte attendu dans une raison de l'échec" },
+  contreEpreuve: [                            // une au moins par étape ; un objet seul s'il n'y en a qu'une
+    { reglages: { … }, raison: "texte attendu dans une raison de l'échec" },
+    { des: "<étape>", reglages: { … }, raison: "…" },        // fonction coupée juste avant cette étape
+    { omettre: "<étape>", raison: "…" },
+    { remplacer: { etape: "<étape>", geste: (c) => { … } }, raison: "…" },   // geste fautif
+  ],
 };
 ```
 
@@ -87,7 +92,10 @@ Contexte `c` : `page` (Playwright, après l'ouverture) ; `racine`, `trunk`, `pro
   fonction est coupée.
 - **Contre-épreuve**, jouée à la mise au point et notée au rapport : un ancien
   `vsix: { commit, version }` si le point a un défaut connu ; sinon `reglages` qui coupent la fonction ;
-  sinon `omettre: "<nom de l'étape>"`.
+  sinon `omettre`. `langue` et `extensions` remplacent aussi ceux du scénario. `remplacer` sert à une étape
+  qui constate qu'il ne se passe rien : le geste fautif provoque ce qu'elle exclut. Un scénario s'arrête à sa
+  première étape en échec : il en faut une par étape. L'échec doit survenir à l'étape visée. Dans
+  `resultat.json`, `etapes` donne les preuves jouées et manquées.
 - Interface en anglais ; gestes partagés dans `socle/fenetre.mjs` ; emplacements du rootstock et écarts
   courants dans `socle/essai.mjs`.
 - Rien ne s'écrit hors du profil d'essai : `XDG_DATA_HOME` (CMake Tools) et le cache de l'extension XML y

@@ -32,5 +32,8 @@ export default {
     fenetre: () => [{ quoi: `description : « ${backend.description} »`,
       cible: (p) => p.locator(".monaco-hover").filter({ hasText: backend.description }) }],
   }],
-  contreEpreuve: { omettre: "complétion", raison: "valeurs proposées" },
+  contreEpreuve: [
+    { omettre: "complétion", raison: "valeurs proposées" },
+    { omettre: "survol", raison: "description" },
+  ],
 };

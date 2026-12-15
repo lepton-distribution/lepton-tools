@@ -37,5 +37,9 @@ export default {
     instantane: () => [],
     fenetre: () => [{ quoi: "plus aucune anomalie", verifier: async (p) => (await problemes(p)).length === 0 }],
   }],
-  contreEpreuve: { reglages: { "lepton.diagnostics.enabled": false }, raison: "« check --json --stdin" },
+  contreEpreuve: [
+    { reglages: { "lepton.diagnostics.enabled": false }, raison: "« check --json --stdin" },
+    { des: "virgule supprimée, sans enregistrer", reglages: { "lepton.diagnostics.enabled": false }, raison: "« check --json --stdin" },
+    { omettre: "annulation", raison: "plus aucune anomalie" },
+  ],
 };

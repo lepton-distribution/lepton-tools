@@ -41,5 +41,15 @@ export default {
     journal: () => ["check --json"],
     fenetre: () => [{ quoi: "plus aucune anomalie", verifier: async (p) => (await problemes(p)).length === 0 }],
   }],
-  contreEpreuve: { omettre: "<inconnu/>, sans enregistrer", raison: "[extension tierce : XML" },
+  contreEpreuve: [
+    { extensions: [], raison: "[extension tierce : XML" },
+    { remplacer: { etape: "<inconnu/>, sans enregistrer", geste: async (c) => {
+      await ouvrirFichier(c.page, `${c.racine}/${XML_PROJET}`);
+      await ouvrirProblemes(c.page);
+      await remplacer(c.page, lire(c), REPERE, `<inconnu/>${REPERE}`);
+      await enregistrer(c.page);
+    } }, raison: "appel(s) /^check /" },
+    { des: "enregistré", reglages: { "lepton.diagnostics.enabled": false }, raison: "« check --json » absent" },
+    { des: "retiré et enregistré", reglages: { "lepton.diagnostics.enabled": false }, raison: "plus aucune anomalie" },
+  ],
 };

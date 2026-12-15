@@ -40,5 +40,10 @@ export default {
     instantane: () => [],
     fenetre: (c) => [{ quoi: "clone propre", verifier: () => git(c, "status", "--porcelain") === "" }],
   }],
-  contreEpreuve: { reglages: { "lepton.autoGraft.enabled": false }, raison: "« graft --path" },
+  contreEpreuve: [
+    { reglages: { "lepton.autoGraft.enabled": false }, raison: "« graft --path" },
+    { des: "retour à master", reglages: { "lepton.autoGraft.enabled": false }, raison: "« graft --path" },
+    { remplacer: { etape: "suppression de la branche", geste: (c) => c.terminal("touch", [`${CLONES.bsp}/${REL}`]) },
+      raison: "attendu 0" },
+  ],
 };

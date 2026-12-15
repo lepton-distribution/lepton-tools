@@ -9,19 +9,21 @@ import { regler } from "../../socle/vscodium.mjs";
 const fichier = (c) => `${c.racine}/${GRAINE}`;
 const CLE = "lepton.diagnostics.enabled";
 
+const saisirFaux = (regle) => async (c) => {
+  await ouvrirFichier(c.page, fichier(c));
+  await ouvrirProblemes(c.page);
+  regle(c);
+  await c.page.waitForTimeout(3000);          // relecture du settings.json par VSCodium
+  c.repere = c.appels().length;
+  await remplacer(c.page, fs.readFileSync(fichier(c), "utf8"), '"backend"', '"xyz"');
+};
+
 export default {
   titre: "Lot 4 n° 8 — contrôle à la saisie coupé par son réglage, puis rétabli",
   source: "doc/devenv/rapports/env-12-lot4.md §4, n° 8",
   etapes: [{
     nom: "réglage à faux, backend → xyz",
-    geste: async (c) => {
-      await ouvrirFichier(c.page, fichier(c));
-      await ouvrirProblemes(c.page);
-      regler(c.profil, CLE, false);
-      await c.page.waitForTimeout(3000);          // relecture du settings.json par VSCodium
-      c.repere = c.appels().length;
-      await remplacer(c.page, fs.readFileSync(fichier(c), "utf8"), '"backend"', '"xyz"');
-    },
+    geste: saisirFaux((c) => regler(c.profil, CLE, false)),
     instantane: () => [],
     fenetre: (c) => [
       { quoi: "aucun contrôle après la saisie", verifier: () => c.appels().length === c.repere },
@@ -37,5 +39,8 @@ export default {
       return l.length === 2 && l.every((x) => x.gravite === "erreur" && x.texte.includes("lepton"));
     } }],
   }],
-  contreEpreuve: { omettre: "réglage rétabli", raison: "« check --json --stdin" },
+  contreEpreuve: [
+    { remplacer: { etape: "réglage à faux, backend → xyz", geste: saisirFaux(() => {}) }, raison: "aucun contrôle" },
+    { omettre: "réglage rétabli", raison: "« check --json --stdin" },
+  ],
 };

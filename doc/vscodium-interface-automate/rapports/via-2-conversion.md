@@ -145,8 +145,15 @@ Les 44 points retenus sont convertis selon la colonne « Scénario » des tablea
 | --- | --- | --- |
 | 20261215-175102 | `--rejeux 3 tout` | 99 passages sur 99 au verdict attendu ; trois verdicts identiques par scénario ; 54 min 51 s |
 | 20261215-184731 | les 33 scénarios nommés en ordre inverse | 33 sur 33 au verdict attendu, mêmes verdicts que dans l'ordre ; 17 min 59 s |
-| 20261215-171046 | `--contre-epreuve lot6` | 10 échecs attendus, chacun pour la raison déclarée |
-| 20261215-173240 | `--contre-epreuve lot3 lot4 lot5` | 20 échecs attendus, chacun pour la raison déclarée |
+| 20261215-191006 | `--contre-epreuve lot3 lot4 lot5 lot6` | 64 échecs attendus sur 64, chacun à l'étape visée et pour la raison déclarée |
+| 20261215-201833 | `--contre-epreuve`, les 5 scénarios complétés ensuite (`lot3/2`, `lot3/11-12`, `lot4/5-7`, `lot6/a7`, `lot6/b1`) | 17 sur 17, dont 5 nouvelles |
+| 20261215-205300 | `--contre-epreuve lot4/5-7 lot6/a7`, réglage coupé au lieu du geste omis à une étape de chacun | 9 sur 10 ; écart sur `lot4/5-7` : échec à l'étape visée, mais pas pour la raison déclarée (§5) |
+| 20261215-210315 | `--contre-epreuve lot4/5-7`, après correction | 7 sur 7 |
+| 20261215-201414 | `--rejeux 3 lot4/8 lot6/b2-b3`, retouchés avec les contre-épreuves | 6 sur 6 conformes |
+| 20261215-203427 | `tout`, moteur définitif | 33 sur 33 au verdict attendu ; environ 18 min |
+
+Les deux premières exécutions précèdent le renforcement des contre-épreuves (PA-V6) ; il a changé le moteur,
+le lanceur et les gestes de `lot4/8`, d'où les rejeux et la dernière suite.
 
 À chaque exécution, profil réel de VSCodium et clones lus de `<ROOTSTOCK>` : identiques avant et après. Les
 témoins du socle tiennent : `temoin-faux` en échec, `temoin-enveloppe` « enveloppe contournée » ; aucun
@@ -154,50 +161,83 @@ scénario converti n'a ce second verdict. `git diff --stat main -- extension lep
 
 Durée d'une suite complète : environ 18 minutes, témoins compris.
 
-| Scénario | Étapes | Durée moyenne (s) | Contre-épreuve |
-| --- | --- | --- | --- |
-| `lot3/1` | 1 | 32 | langue `en` |
-| `lot3/10` | 1 | 26 | geste omis |
-| `lot3/11-12` | 2 | 27 | geste omis |
-| `lot3/15` | 4 | 54 | `lepton.restartClangd` faux |
-| `lot3/2` | 1 | 18 | `lepton.autoGraft.enabled` faux |
-| `lot3/4` | 1 | 22 | `lepton.autoGraft.enabled` faux |
-| `lot3/5` | 2 | 31 | `lepton.autoGraft.enabled` faux |
-| `lot3/6` | 3 | 33 | `lepton.autoGraft.enabled` faux |
-| `lot3/7` | 2 | 32 | `lepton.autoGraft.enabled` faux |
-| `lot3/8` | 2 | 30 | `lepton.redirectTrunkCreations` faux |
-| `lot3/9` | 2 | 30 | `lepton.redirectTrunkCreations` faux |
-| `lot4/1` | 3 | 29 | `lepton.diagnostics.enabled` faux |
-| `lot4/2` | 3 | 30 | `lepton.diagnostics.enabled` faux |
-| `lot4/3` | 2 | 25 | geste omis |
-| `lot4/5-7` | 5 | 45 | `lepton.diagnostics.enabled` faux |
-| `lot4/8` | 2 | 30 | geste omis |
-| `lot5/3` | 1 | 24 | geste omis |
-| `lot5/4` | 3 | 41 | geste omis |
-| `lot5/5-6` | 2 | 46 | geste omis |
-| `lot5/7` | 1 | 25 | geste omis |
-| `lot6/a1` | 1 | 25 | geste omis |
-| `lot6/a2` | 1 | 29 | geste omis |
-| `lot6/a3` | 2 | 29 | `lepton.autoGraft.enabled` faux |
-| `lot6/a4` | 1 | 26 | `lepton.redirectTrunkCreations` faux |
-| `lot6/a5` | 2 | 40 | geste omis |
-| `lot6/a6` | 3 | 30 | `lepton.diagnostics.enabled` faux |
-| `lot6/a7` | 3 | 31 | geste omis |
-| `lot6/b1` | 1 | 29 | `lepton.restartClangd` faux |
-| `lot6/b2-b3` | 5 | 53 | geste omis |
-| `lot6/b4` | 1 | 25 | geste omis |
-| `socle/regeneration` | 2 | 31 | — |
-| `socle/temoin-enveloppe` | 1 | 61 | — |
-| `socle/temoin-faux` | 1 | 60 | — |
+Contre-épreuves : *coupée*, la fonction est coupée (réglage, langue, extension tierce absente) ; *fautif*, un geste
+provoque ce que l'étape exclut ; *omis*, le geste n'est pas fait. Dernière colonne : preuves qui tombent au moins
+une fois, sur les preuves du scénario.
 
-## 3. Ce que les contre-épreuves ne montrent pas
+| Scénario | Étapes | Durée moyenne (s) | Coupée | Fautif | Omis | Preuves éprouvées |
+| --- | --- | --- | --- | --- | --- | --- |
+| `lot3/1` | 1 | 32 | 1 | 0 | 0 | 2/2 |
+| `lot3/10` | 1 | 26 | 0 | 0 | 1 | 6/6 |
+| `lot3/11-12` | 2 | 27 | 0 | 1 | 2 | 5/5 |
+| `lot3/15` | 4 | 54 | 2 | 0 | 2 | 4/5 |
+| `lot3/2` | 1 | 18 | 2 | 0 | 0 | 2/2 |
+| `lot3/4` | 1 | 22 | 1 | 0 | 0 | 5/10 |
+| `lot3/5` | 2 | 31 | 2 | 0 | 0 | 7/13 |
+| `lot3/6` | 3 | 33 | 2 | 1 | 0 | 8/12 |
+| `lot3/7` | 2 | 32 | 2 | 1 | 0 | 10/12 |
+| `lot3/8` | 2 | 30 | 1 | 0 | 1 | 7/9 |
+| `lot3/9` | 2 | 30 | 1 | 1 | 0 | 7/7 |
+| `lot4/1` | 3 | 29 | 2 | 0 | 1 | 5/5 |
+| `lot4/2` | 3 | 30 | 2 | 0 | 1 | 5/5 |
+| `lot4/3` | 2 | 25 | 0 | 0 | 2 | 2/2 |
+| `lot4/5-7` | 5 | 45 | 2 | 2 | 3 | 12/14 |
+| `lot4/8` | 2 | 30 | 0 | 1 | 1 | 4/4 |
+| `lot5/3` | 1 | 24 | 0 | 0 | 1 | 2/2 |
+| `lot5/4` | 3 | 41 | 0 | 0 | 3 | 4/4 |
+| `lot5/5-6` | 2 | 46 | 0 | 0 | 2 | 10/10 |
+| `lot5/7` | 1 | 25 | 0 | 0 | 1 | 1/1 |
+| `lot6/a1` | 1 | 25 | 0 | 0 | 1 | 3/3 |
+| `lot6/a2` | 1 | 29 | 0 | 0 | 1 | 2/3 |
+| `lot6/a3` | 2 | 29 | 2 | 0 | 0 | 6/10 |
+| `lot6/a4` | 1 | 26 | 1 | 0 | 0 | 6/6 |
+| `lot6/a5` | 2 | 40 | 0 | 0 | 2 | 7/7 |
+| `lot6/a6` | 3 | 30 | 2 | 0 | 1 | 5/5 |
+| `lot6/a7` | 3 | 31 | 3 | 1 | 0 | 6/6 |
+| `lot6/b1` | 1 | 29 | 1 | 0 | 1 | 2/2 |
+| `lot6/b2-b3` | 5 | 53 | 0 | 1 | 4 | 14/14 |
+| `lot6/b4` | 1 | 25 | 0 | 0 | 1 | 2/2 |
+| `socle/regeneration` | 2 | 31 | — | — | — | — |
+| `socle/temoin-enveloppe` | 1 | 61 | — | — | — | — |
+| `socle/temoin-faux` | 1 | 60 | — | — | — | — |
 
-- 16 coupent la fonction (réglage de l'extension, ou langue) : elles montrent que la preuve dépend d'elle.
-  14 omettent un geste, faute de réglage qui coupe la fonction : elles montrent seulement que la preuve
-  dépend du geste.
-- Un scénario s'arrête à sa première étape en échec : les preuves des étapes suivantes ne sont pas éprouvées.
-  C'est net pour `lot4/1`, `lot4/2` et `lot6/a6`, qui échouent dès l'ouverture du fichier.
-- Aucun ancien `.vsix` n'a servi.
+## 3. Ce que les contre-épreuves montrent, et ne montrent pas
+
+Première présentation au PA-V6 : une contre-épreuve par scénario. Un scénario s'arrête à sa première étape en
+échec, donc les étapes suivantes n'étaient pas éprouvées. Décision de l'utilisateur : renforcer d'abord.
+
+**État actuel : 70 contre-épreuves ; les 63 étapes des 30 scénarios ont chacune la leur.** L'échec doit survenir
+à l'étape visée, les étapes précédentes étant conformes.
+
+- **29 coupent la fonction** (27 un réglage de l'extension, une la langue, une l'extension XML) : la preuve
+  dépend de la fonction. Pour une étape qui n'est pas la première, le réglage est coupé fenêtre ouverte, juste
+  avant elle.
+- **9 jouent un geste fautif**, surtout aux étapes qui constatent qu'il ne se passe rien : la preuve voit ce
+  qu'elle exclut.
+- **32 omettent le geste** : la preuve dépend du geste, sans plus. Raisons :
+  - aucun réglage ne coupe la fonction : commandes de la palette, vue « Architecture » et ses menus, complétion,
+    survol, tâches et presets ;
+  - `lot3/10`, `lot3/11-12` (première étape) et `lot6/a5` : un réglage existe, mais le geste attend une liste ou
+    une notification de l'extension ; il expirerait, et le verdict serait « erreur », pas « échec » ;
+  - étapes « annulation » de `lot4/1`, `lot4/2` et `lot6/a6` : couper le contrôle efface aussi l'anomalie de
+    saisie, que l'étape doit voir disparaître ;
+  - `lot4/5-7` et `lot6/b1` : l'omission s'ajoute à une coupure, qui laisse tenir une des preuves de l'étape ;
+  - le reste est un geste sur l'éditeur ou sur clangd, sans fonction de l'extension à couper.
+
+**Preuves : 161 sur 188 tombent au moins une fois.** Les 27 autres tiennent dans toutes les contre-épreuves :
+
+| Scénario | Nombre | Preuves |
+| --- | --- | --- |
+| `lot3/4`, `lot3/5`, `lot3/6`, `lot3/7`, `lot6/a3` | 21 | Fichiers du clone créés ou retirés par le geste lui-même (terminal) : vrais que l'extension agisse ou non |
+| `lot3/8` | 2 | Onglet conservé après le déplacement du fichier : sans la fonction, le fichier ne bouge pas et l'onglet reste |
+| `lot4/5-7` | 2 | Graine enregistrée par le geste ; « plus aucune anomalie », déjà vrai à l'étape précédente |
+| `lot3/15` | 1 | En-tête généré absent avant la construction : condition de départ |
+| `lot6/a2` | 1 | Cohérence des sorties de `lepton` auxquelles la vue est comparée ; la comparaison elle-même tombe |
+
+Seules les deux preuves de `lot3/8` portent sur un comportement de l'extension qu'aucune contre-épreuve ne met
+en défaut : aucun réglage ne le coupe à part.
+
+Aucun ancien `.vsix` n'a servi : le premier versionné (0.5.0) est postérieur aux défauts corrigés des lots 3 à 5.
 
 ## 4. Écarts avec les essais d'origine
 
@@ -224,6 +264,9 @@ comportements changés du §1 près.
   deux fois quand un scénario déclare une `langue`.
 - **Listes virtuelles** : presets, palette et *Problèmes* ne montrent qu'une partie de leurs lignes. Les
   presets sont filtrés par saisie ; *Problèmes* est recoupé avec le compteur de la barre d'état.
+- **Contre-épreuve de `lot4/5-7`** : contrôle coupé, « plus aucune anomalie » restait vrai. Modifier un manifeste
+  retire aussitôt les anomalies du contrôle complet, choix documenté dans `extension/src/diagnostics.ts`. La
+  coupure vise donc l'appel `check --json`, et l'omission vise la disparition de l'anomalie.
 - **Menu contextuel** : un clic trop proche de l'ouverture est ignoré ; il est répété.
 
 ## 6. Limites

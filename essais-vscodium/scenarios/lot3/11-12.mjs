@@ -35,5 +35,13 @@ export default {
         && (await p.locator(".markers-panel").first().innerText()).includes(FICHIER);
     } }],
   }],
-  contreEpreuve: { omettre: "tâche « lepton : vérifier »", raison: "une erreur « lepton check »" },
+  contreEpreuve: [
+    { omettre: "nouveau fichier à la racine, Échap", raison: "« file owner" },
+    { remplacer: { etape: "nouveau fichier à la racine, Échap", geste: async (c) => {
+      await nouveauFichier(c.page, ["trunk"], FICHIER);
+      await c.page.locator(`.quick-input-widget input[placeholder*="choose its owner"]`).waitFor({ timeout: 20000 });
+      await c.page.keyboard.press("Enter");           // propriétaire choisi au lieu d'Échap
+    } }, raison: "appel(s) /^file add /" },
+    { omettre: "tâche « lepton : vérifier »", raison: "une erreur « lepton check »" },
+  ],
 };

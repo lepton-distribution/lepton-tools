@@ -16,5 +16,8 @@ export default {
   titre: "A3 — fichier créé puis supprimé dans un clone au terminal : lien ajouté puis retiré",
   source: "doc/devenv/rapports/env-12-lot6.md §9, A3 ; env-12-lot3.md §2, n° 3",
   etapes: [etape("touch", ajoute), etape("rm", retire)],
-  contreEpreuve: { reglages: { "lepton.autoGraft.enabled": false }, raison: "« graft --path" },
+  contreEpreuve: [
+    { reglages: { "lepton.autoGraft.enabled": false }, raison: "« graft --path" },
+    { des: "rm", reglages: { "lepton.autoGraft.enabled": false }, raison: "« graft --path" },
+  ],
 };

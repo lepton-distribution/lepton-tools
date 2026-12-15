@@ -58,6 +58,10 @@ export default {
       verifier: async (p) => (await ongletActif(p)) === "kernel_mkconf.h"
         && (await filAriane(p)).includes(`${RELEASE}/generated/board/kernel_mkconf.h`) }],
   }],
-  contreEpreuve: { reglages: { "workbench.editor.enablePreview": false, "lepton.restartClangd": false },
-    raison: "clangd restarted" },
+  contreEpreuve: [
+    { reglages: { "lepton.restartClangd": false }, raison: "clangd restarted" },
+    { omettre: "F12 avant construction", raison: "kernelconf.h ouvert" },
+    { des: "construction", reglages: { "lepton.restartClangd": false }, raison: "clangd restarted" },
+    { omettre: "F12 après construction, heap.c resté ouvert", raison: "kernel_mkconf.h ouvert" },
+  ],
 };

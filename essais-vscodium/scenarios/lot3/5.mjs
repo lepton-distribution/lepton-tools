@@ -25,5 +25,8 @@ export default {
     instantane: () => [...retire(CLONES.bsp, `${REP}/b.h`), ...retire(CLONES.bsp, `${REP}/c.h`),
       `-\t${CLONES.bsp}/${REP}\td`, change(CLONES.bsp, REP_BSP)],
   }],
-  contreEpreuve: { reglages: { "lepton.autoGraft.enabled": false }, raison: "« graft --path" },
+  contreEpreuve: [
+    { reglages: { "lepton.autoGraft.enabled": false }, raison: "« graft --path" },
+    { des: "répertoire", reglages: { "lepton.autoGraft.enabled": false }, raison: "« graft --path" },
+  ],
 };

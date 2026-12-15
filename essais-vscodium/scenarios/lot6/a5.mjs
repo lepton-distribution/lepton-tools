@@ -30,5 +30,8 @@ export default {
     journal: (c) => [`file owner ${lien(c)} --json`, `file remove ${lien(c)}`],
     instantane: (c) => [...retire(CLONES.projet, `${rep(c)}/${FICHIER}`), change(CLONES.projet, rep(c))],
   }],
-  contreEpreuve: { omettre: "Restore the link", raison: "« file owner" },
+  contreEpreuve: [
+    { omettre: "Restore the link", raison: "« file owner" },
+    { omettre: "Remove from the scion", raison: "« file remove" },
+  ],
 };

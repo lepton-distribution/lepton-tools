@@ -30,5 +30,9 @@ export default {
     journal: () => ["seed tree --json"],
     fenetre: () => [montre("debug-qemu")],
   }, change("release-qemu"), change("debug-qemu")],
-  contreEpreuve: { omettre: "preset release-qemu", raison: "au preset essai-release-qemu" },
+  contreEpreuve: [
+    { omettre: "vue ouverte", raison: "« seed tree --json » absent" },
+    { omettre: "preset release-qemu", raison: "au preset essai-release-qemu" },
+    { omettre: "preset debug-qemu", raison: "au preset essai-debug-qemu" },
+  ],
 };

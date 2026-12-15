@@ -23,5 +23,9 @@ export default {
     instantane: () => [...ajoute(CLONES.bsp, REL), repertoire(CLONES.bsp, `${REP_BSP}/${DOSSIER}`, [FICHIER]),
       change(CLONES.bsp, REP_BSP)],
   }],
-  contreEpreuve: { reglages: { "lepton.redirectTrunkCreations": false }, raison: "« file owner" },
+  contreEpreuve: [
+    { remplacer: { etape: "nouveau dossier", geste: (c) => nouveauFichier(c.page, CHEMIN, "essai_9b.c") },
+      raison: "attendu 0" },
+    { reglages: { "lepton.redirectTrunkCreations": false }, raison: "« file owner" },
+  ],
 };

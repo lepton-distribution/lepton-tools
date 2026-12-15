@@ -74,5 +74,19 @@ export default {
     fenetre: () => [{ quoi: "notification « lepton: check — done »",
       cible: (p) => notification(p, "lepton: check — done") }, aucune],
   }],
-  contreEpreuve: { reglages: { "lepton.diagnostics.enabled": false }, raison: "« check --json » absent" },
+  contreEpreuve: [
+    { reglages: { "lepton.diagnostics.enabled": false }, raison: "« check --json » absent" },
+    { omettre: "palette « check », puis « Show Problems »", raison: "« check --json » absent" },
+    { remplacer: { etape: "palette « check », puis « Show Problems »", geste: async (c) => {
+      await fermerProblemes(c.page);
+      await commande(c.page, "Lepton: check");        // bouton « Show Problems » laissé
+    } }, raison: "Problèmes ouvert" },
+    { remplacer: { etape: "clic sur l'anomalie", geste: (c) => placer(c.page, { ligne: 1, colonne: 1 }) },
+      raison: "curseur sur la valeur" },
+    { des: "valeur rétablie, enregistrée", reglages: { "lepton.diagnostics.enabled": false },
+      raison: "« check --json » absent" },
+    // modifier un manifeste retire aussitôt ses anomalies, contrôle coupé ou non : seule l'omission les laisse
+    { omettre: "valeur rétablie, enregistrée", raison: "plus aucune anomalie" },
+    { omettre: "palette « check » de nouveau", raison: "check — done" },
+  ],
 };

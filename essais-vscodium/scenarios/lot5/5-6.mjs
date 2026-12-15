@@ -39,5 +39,8 @@ export default {
     fenetre: () => [{ quoi: "fichier absent de la vue", verifier: async (p) =>
       (await lireVue(p)).some((l) => l.libelle === REP_BSP) && (await lignes(p)).length === 0 }],
   }],
-  contreEpreuve: { omettre: "nouveau fichier", raison: "« file add" },
+  contreEpreuve: [
+    { omettre: "nouveau fichier", raison: "« file add" },
+    { omettre: "retrait", raison: "« file remove" },
+  ],
 };

@@ -126,6 +126,10 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
 | PA-V5 (extensions tierces, T5) | 2026-12-15 | Constats de CMake Tools, clangd et XML inclus dans la suite ; un échec fait échouer le scénario et sa raison nomme l'extension tierce ; il est présenté à l'utilisateur, rien n'est corrigé d'office. | utilisateur (question posée) |
 | PA-V5 (rootstock, socle) | 2026-12-15 | Rootstock `essai` du socle gardé (T6). Trois ajouts au socle : préparation avant l'ouverture de VSCodium ; preuve lue dans le canal « Lepton » ; nombre exact d'appels d'une forme, zéro compris. Complète la forme du PA-V3. | utilisateur (question posée) |
 | PA-V5 (isolation) | 2026-12-15 | `XDG_DATA_HOME` et cache XML détournés vers le profil d'essai, télémétrie Red Hat et corbeille coupées ; `~/.local/share/CMakeTools`, `~/.lemminx` et `~/.redhat` entrent dans le relevé du profil réel. | utilisateur (question posée) |
+| PA-V6 (rapport, 1re présentation) | 2026-12-15 | Renforcer d'abord : contre-épreuves à compléter pour les étapes non éprouvées, avant validation ; l'étape reste en cours. | utilisateur (question posée) |
+| PA-V6 (écarts) | 2026-12-15 | E1 à E7 : aucune suite ; expliqués au rapport §4, sans ligne hors plan. | utilisateur (question posée) |
+| PA-V6 (essais) | 2026-12-15 | `essais/vscodium` et `essais/via-2` supprimés par `scripts/supprimer-essai.sh`, une fois le rapport accepté. | utilisateur (question posée) |
+| PA-P (VIA-2) | 2026-12-15 | Une fois le rapport accepté : fusion `--no-ff` de `via-2` dans `main` et push de `main` ; branche d'étape non poussée. | utilisateur (question posée) |
 
 ## Journal
 

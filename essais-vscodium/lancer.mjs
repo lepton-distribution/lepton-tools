@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { Arret, ESSAIS, HOTE, LEPTON, pause } from "./socle/hote.mjs";
-import { contreEpreuve, jouer } from "./socle/moteur.mjs";
+import { contreEpreuves, jouer } from "./socle/moteur.mjs";
 import { creerModele, etatReference, executer, supprimer } from "./socle/rootstock.mjs";
 import { releverProfilReel, verifierPort } from "./socle/vscodium.mjs";
 
@@ -53,7 +53,8 @@ async function principal() {
   const charges = [];
   for (const nom of o.liste ? tous : o.noms) {
     const s = (await import(pathToFileURL(path.join(SCENARIOS, `${nom}.mjs`)).href)).default;
-    charges.push({ nom, scenario: o.contre ? contreEpreuve(s) : s });
+    if (o.contre) charges.push(...contreEpreuves(s).map((scenario, i) => ({ nom: `${nom}#${i + 1}`, scenario })));
+    else charges.push({ nom, scenario: s });
   }
   if (o.liste) {
     for (const { nom, scenario } of charges) console.log(`${nom}\t${scenario.titre}`);
@@ -89,7 +90,7 @@ async function principal() {
     fs.writeFileSync(path.join(dir, "synthese.tsv"), "scénario\trejeu\tverdict\tattendu\ttenu\tdurée_s\tcause\n");
     for (let rejeu = 1; rejeu <= o.rejeux; rejeu++) {
       for (const { nom, scenario } of charges) {
-        const d = path.join(dir, nom.replaceAll("/", "-") + (o.rejeux > 1 ? `-${String(rejeu).padStart(2, "0")}` : ""));
+        const d = path.join(dir, nom.replace(/[/#]/g, "-") + (o.rejeux > 1 ? `-${String(rejeu).padStart(2, "0")}` : ""));
         const travail = path.join(dir, `t${String(execution.scenarios.length + 1).padStart(2, "0")}`);
         fs.mkdirSync(d);
         const r = await jouer(scenario, d, travail, modele);

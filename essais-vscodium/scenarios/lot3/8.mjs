@@ -32,5 +32,8 @@ export default {
         (await ongletActif(p)) === FICHIER && (await p.locator(".tab").filter({ hasText: FICHIER }).count()) === 1 },
     ],
   }],
-  contreEpreuve: { reglages: { "lepton.redirectTrunkCreations": false }, raison: "« file owner" },
+  contreEpreuve: [
+    { reglages: { "lepton.redirectTrunkCreations": false }, raison: "« file owner" },
+    { omettre: "texte saisi, enregistré", raison: "texte écrit dans le clone" },
+  ],
 };
