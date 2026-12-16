@@ -97,3 +97,67 @@ C : converti. Colonne « Dépend de » : Cortex-Debug, gdb et QEMU font l'arrêt
 | `env-11-mac.md` §2bis, B3 | Console série, banc KAL, presets, F12, schémas | — | hors étape : VIA-5 |
 
 Total : 16 points, dont 14 convertis, 1 en partie, 1 caduc.
+
+## 2. Scénarios et verdicts
+
+Trois scénarios, grille `lot6`, selon le PA-V7. Gestes et preuves communs : `essais-vscodium/socle/debogage.mjs`.
+
+| Scénario | Points | Étapes | Durée moyenne (s) | Cinq passages de suite |
+| --- | --- | --- | --- | --- |
+| `lot6/l6-6` | L6-6 : première session, lancée à l'ouverture de la fenêtre | 4 | 39 | conforme, 5 sur 5 |
+| `lot6/b5-b7` | §5 (1 à 6), B5 à B7, B3, EP-5 §6.5 : deux sessions de suite | 10 | 71 | conforme, 5 sur 5 |
+| `lot6/temoin-b` | Témoin B : F8 coupé, sources ouvertes par le clone | 4 | 43 | conforme, 5 sur 5 |
+
+| Exécution (`essais/vscodium/`) | Commande | Résultat |
+| --- | --- | --- |
+| 20261216-172851 | `--rejeux 5`, les trois scénarios | 15 sur 15 conformes |
+| 20261216-165849 | `--contre-epreuve lot6/l6-6 lot6/temoin-b` | 8 échecs attendus sur 8, à l'étape visée |
+| 20261216-171124 | `--contre-epreuve lot6/b5-b7` | 10 sur 10, à l'étape visée |
+| 20261216-174206 | `tout`, socle définitif | 36 sur 36 au verdict attendu, les 33 scénarios antérieurs compris ; `temoin-faux` en échec ; environ 21 min |
+
+À chaque exécution, profil réel et clones lus de `<ROOTSTOCK>` : identiques avant et après ; aucun QEMU ni gdb restant.
+
+## 3. Ce que les contre-épreuves montrent, et ne montrent pas
+
+18 contre-épreuves pour 18 étapes : 4 changent `lepton.debug.trunkPaths`, 14 omettent le geste. Le réglage est lu au
+début d'une session : il ne peut pas couper F8 au milieu, d'où l'omission aux étapes suivantes. Pour elles, c'est le
+témoin B, avec les mêmes lectures, qui montre que la preuve distingue le trunk du clone.
+
+43 preuves sur 52 tombent au moins une fois. Les neuf autres :
+
+| Preuve | Nombre | Raison |
+| --- | --- | --- |
+| Arrêt sur `main` | 4 | Vrai avec ou sans F8 ; aucune contre-épreuve n'omet le lancement |
+| Un seul onglet (`b5-b7`) | 2 | L'omission laisse un onglet ; la même preuve tombe dans `l6-6` |
+| Lancement avant la pose de l'observateur (`l6-6`) | 1 | Condition de départ |
+| Aucun `seed status` ; pas de point rouge sur l'arrêt (`temoin-b`) | 2 | Restent vrais dans les contre-épreuves jouées |
+
+Non montré :
+
+- **L6-6 lui-même** : la 0.5.0 n'a pas été rejouée (PA-V0, S9(b)). `l6-6` prouve que F8 agit dans les conditions du
+  défaut, pas qu'il aurait vu ce défaut. VIA-6.
+- **Un vrai processus orphelin** : aucun essai n'en a laissé. Le suivi et l'arrêt ont été éprouvés à part, avec de
+  faux processus : l'orphelin de l'essai est arrêté, un processus étranger de même forme ne l'est pas.
+
+## 4. Écarts avec les essais d'origine
+
+Aucun défaut de l'extension trouvé.
+
+| N° | Écart | Explication |
+| --- | --- | --- |
+| E1 | L'arrêt sur `main` ouvre `portmacro.h`, et non le fichier de `main` | Fonction intégrée au début de `main` (§1.3) ; l'étape vérifie le cadre `main` et le chemin du fichier ouvert |
+| E2 | Pile : fichier ouvert lu, et non le texte du cadre, contrairement à la lettre de l'étape VIA-3 | Le texte est le même sans F8 (§1.4) ; PA-V7 |
+| E3 | `l6-6` : point d'arrêt posé en session, et non avant | Le poser avant retarderait le lancement, objet du scénario |
+| E4 | Canal et journal sans ordre imposé | Table lue en arrière-plan depuis la 0.5.1 |
+| E5 | FreeRTOS au lieu d'embOS (EP-5 §6.5) | Rootstock d'essai ; PA-V7 |
+
+## 5. Défaut de scénario, corrigé
+
+`l6-6` a échoué à son premier passage : aucune session n'avait démarré. VSCodium affiche le lancement avant d'accepter
+F5. Le geste répète F5 jusqu'à l'ouverture du terminal de la tâche préalable ; F5 est sans effet pendant un départ.
+
+## 6. Limites
+
+- Joué sur le Mac seulement ; Debian (`gdb-multiarch`, QEMU 10.0) : VIA-10.
+- L'arrêt ligne 48 et le nom de la fonction dépendent du clone du BSP lu dans `<ROOTSTOCK>` : une modification de
+  `qemu_mps2_board.c` demande de mettre à jour `LIGNE` et `FONCTION` dans `debogage.mjs`.
