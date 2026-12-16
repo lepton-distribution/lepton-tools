@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { Arret, attendre, DEPOT, LEPTON, lireSiPresent, pause } from "./hote.mjs";
 import { configurer, construire, copierModele, ecarts, executer, instantane, PROJET } from "./rootstock.mjs";
+import { suivreDebogueurs } from "./processus.mjs";
 import { canalLepton, creerProfil, ouvrir, recenserLangues, regler } from "./vscodium.mjs";
 
 const DELAI_PREUVE = 20000;    // attente de chaque ligne du journal et de chaque texte
@@ -59,7 +60,8 @@ export async function jouer(scenario, dir, travail, modele) {
   const raisons = [];
   const etapes = [];
   const debut = Date.now();
-  let vscodium, page, erreur, extension, contournee = false;
+  let vscodium, page, erreur, extension, contournee = false, survivants = [];
+  const debogueurs = suivreDebogueurs(() => vscodium?.pid);
 
   const appelsFinis = () => attendre("fin des appels de lepton", async () => {
     const l = lireJournal(journal);
@@ -85,6 +87,7 @@ export async function jouer(scenario, dir, travail, modele) {
       construire: (preset) => construire(racine, preset),
       canal: () => canalLepton(profil),
       appels: () => lireJournal(journal),
+      debogueurs: debogueurs.vivants,
     };
     await scenario.preparer?.(ctx);
 
@@ -95,9 +98,11 @@ export async function jouer(scenario, dir, travail, modele) {
       scenario.langue);
     page = ctx.page = vscodium.page;
     // avant que l'observateur soit posé, un geste dans le trunk passe inaperçu (H7)
-    await attendre("observateur de l'extension posé (canal « Lepton »)",
-      () => OBSERVATEUR.test(canalLepton(profil)), 60000);
-    await appelsFinis();
+    ctx.observateurPose = () => OBSERVATEUR.test(canalLepton(profil));
+    if (!scenario.sansAttendre) {
+      await attendre("observateur de l'extension posé (canal « Lepton »)", ctx.observateurPose, 60000);
+      await appelsFinis();
+    }
 
     for (const [i, etape] of scenario.etapes.entries()) {
       const prefixe = path.join(dir, `etape-${i + 1}`);
@@ -166,6 +171,7 @@ export async function jouer(scenario, dir, travail, modele) {
         for (const l of obtenus) if (!attendus.includes(l)) constater(false, `instantané : en trop : ${l}`);
       }
       await page.screenshot({ path: `${prefixe}.png` });
+      debogueurs.vivants();              // filiation à relever avant la fermeture : elle se perd ensuite
       if (!r.preuves) throw new Arret(`étape sans preuve : ${etape.nom}`);
       if (raisons.length) break;       // les étapes suivantes partiraient d'un état faux
     }
@@ -174,7 +180,10 @@ export async function jouer(scenario, dir, travail, modele) {
     erreur = e instanceof Arret ? e.message : e.stack;
     await page?.screenshot({ path: path.join(dir, "erreur.png") }).catch(() => {});
   } finally {
+    try { debogueurs.vivants(); } catch (e) { erreur ??= e.message; }       // sans empêcher la fermeture
     await vscodium?.fermer().catch((e) => { erreur ??= `fermeture : ${e.message}`; });
+    survivants = await debogueurs.arreterRestants().catch((e) => { erreur ??= e.message; return []; });
+    raisons.push(...survivants.map((p) => `processus de débogage resté après la fermeture, arrêté : ${p}`));
   }
 
   // garde de l'enveloppe : tout appel annoncé par l'extension doit être dans le journal. Sans elle, un
@@ -202,7 +211,8 @@ export async function jouer(scenario, dir, travail, modele) {
     && (!scenario.visee || r.startsWith(`${scenario.visee} : `)));
   const resultat = {
     titre: scenario.titre, source: scenario.source, verdict, attendu,
-    tenu: verdict === attendu && bonneRaison, raisonAttendue: scenario.raison, visee: scenario.visee, raisons, erreur,
+    tenu: verdict === attendu && bonneRaison && !survivants.length,
+    raisonAttendue: scenario.raison, visee: scenario.visee, raisons, erreur,
     duree_s: (Date.now() - debut) / 1000, travail, extension, reglages: scenario.reglages, etapes,
     journal: appels.filter((a) => a.quoi === "fin").map((a) => `${a.code} ${a.args}`),
   };

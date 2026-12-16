@@ -130,6 +130,10 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
 | PA-V6 (essais) | 2026-12-15 | `essais/vscodium` et `essais/via-2` supprimés par `scripts/supprimer-essai.sh`, une fois le rapport accepté. | utilisateur (question posée) |
 | PA-P (VIA-2) | 2026-12-15 | Une fois le rapport accepté : fusion `--no-ff` de `via-2` dans `main` et push de `main` ; branche d'étape non poussée. | utilisateur (question posée) |
 | PA-V6 (rapport, 2e présentation) | 2026-12-15 | Rapport accepté ; VIA-2 close. Suppression des essais, fusion et push confirmés. | utilisateur (question posée) |
+| PA-V7 (classement) | 2026-12-16 | Inventaire des 16 points validé (`rapports/via-3-debogage.md` §1.7) : 14 convertis, 1 en partie (lancement embOS joué avec FreeRTOS), 1 caduc (L6-3). Trois scénarios dans la grille `lot6` : première session dès l'ouverture, grille complète, témoin. | utilisateur (question posée) |
+| PA-V7 (preuve) | 2026-12-16 | Fichier ouvert par chaque cadre de la pile, et non le texte des cadres, qui montre `trunk/` même F8 coupé ; un seul onglet et point rouge visible ; témoin : mêmes lectures, sous le clone. | utilisateur (question posée) |
+| PA-V7 (préparation, T5) | 2026-12-16 | Construction dans chaque scénario, avant l'ouverture de VSCodium ; Cortex-Debug et ses dépendances seules dans le profil. Un échec de session fait échouer le scénario et sa raison nomme Cortex-Debug, comme au PA-V5. | utilisateur (question posée) |
+| PA-V7 (socle) | 2026-12-16 | Deux ajouts : lancement sans attendre l'observateur, déclaré par le scénario ; relevé des processus de débogage descendants du VSCodium lancé. Un processus restant est arrêté et le scénario n'est pas conforme ; aucun autre processus n'est touché. | utilisateur (question posée) |
 
 ## Journal
 

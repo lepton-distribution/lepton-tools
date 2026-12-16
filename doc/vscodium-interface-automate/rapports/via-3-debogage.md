@@ -5,7 +5,7 @@ Node v22.15.0, lepton 0.5.1, extension 0.6.1).
 
 ## 1. Audit (avant tout scénario)
 
-Établi par lecture des sources et par huit ouvertures de VSCodium sur un rootstock d'essai construit, pilotées par
+Établi par lecture des sources et par neuf ouvertures de VSCodium sur un rootstock d'essai construit, pilotées par
 un script jetable, hors du dépôt, qui ne rend aucun verdict. Profil réel et clones lus de `<ROOTSTOCK>` : identiques
 avant et après.
 
@@ -77,11 +77,11 @@ encore n'ouvre que la vue de débogage (deux essais).
 Limite : la 0.5.0, qui avait le défaut, n'a pas été rejouée (S9(b), écartée de VIA-3 au PA-V0, prévue en VIA-6). Rien
 ne montre donc ici que ce lancement précoce l'aurait révélé.
 
-### 1.7 Inventaire et classement proposé
+### 1.7 Inventaire et classement (validé au PA-V7)
 
 C : converti. Colonne « Dépend de » : Cortex-Debug, gdb et QEMU font l'arrêt ; l'extension choisit le fichier ouvert.
 
-| Source | Point | Dépend de | Classement proposé |
+| Source | Point | Dépend de | Classement |
 | --- | --- | --- | --- |
 | `env-12-lot6.md` §5, 1-4 | Point posé par le trunk ; arrêt sur `main` puis ligne 48 ; un seul onglet, point rouge visible | les deux | C (4 points) |
 | §5, 5 | Cadres de la pile ouverts sous `trunk/` | extension | C, chaque cadre cliqué |
