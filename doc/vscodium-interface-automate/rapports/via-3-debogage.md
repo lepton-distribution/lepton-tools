@@ -117,6 +117,8 @@ Trois scénarios, grille `lot6`, selon le PA-V7. Gestes et preuves communs : `es
 
 À chaque exécution, profil réel et clones lus de `<ROOTSTOCK>` : identiques avant et après ; aucun QEMU ni gdb restant.
 
+Répertoires d'exécution supprimés à la clôture (PA-V8) : captures et journaux ne sont plus consultables.
+
 ## 3. Ce que les contre-épreuves montrent, et ne montrent pas
 
 18 contre-épreuves pour 18 étapes : 4 changent `lepton.debug.trunkPaths`, 14 omettent le geste. Le réglage est lu au
