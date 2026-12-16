@@ -1,12 +1,13 @@
 # État du chantier « vscodium-interface-automate »
 
 Source unique de l'état. Mis à jour en fin de chaque session (ORCHESTRATION §3).
-Dernière mise à jour : 2026-12-15 — VIA-2 terminée : grilles des lots 3 à 6 converties en 30 scénarios.
+Dernière mise à jour : 2026-12-16 — VIA-3 terminée : débogage sous QEMU converti en 3 scénarios.
 
 ## Prochaine action
 
-VIA-3 (`etapes/VIA-3-debogage-qemu.md`), depuis `main` : préparer la conception des scénarios de débogage pour
-le PA-V7, avant tout scénario. Lire `handoff/via-2.md` §Reprise. VIA-4 est possible aussi (ORCHESTRATION §6).
+VIA-4 (`etapes/VIA-4-conversion-extension-env-ep.md`), depuis `main` : dresser l'inventaire des essais d'ENV-64,
+d'ENV-69 et d'espace-projet pour le PA-V9, avant tout scénario. Lire `handoff/via-3.md` §Reprise. VIA-5 à VIA-8 sont
+possibles aussi (ORCHESTRATION §6).
 
 ## Étapes
 
@@ -18,7 +19,7 @@ le PA-V7, avant tout scénario. Lire `handoff/via-2.md` §Reprise. VIA-4 est pos
 | VIA-1 | Socle : lanceur, profil et rootstock d'essai, outils de preuve, forme d'un scénario | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/via-1` (depuis `main` 7aec7c6), fusionnée dans `main` | `handoff/via-1.md` |
 | VIA-1, Debian | A4 et grille `socle` sur la VM, hors étape (T12, PA-V4) ; correction du socle (59ac947) | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/via-1` et `via-1-debian` (VM), fusionnées dans `main` | `handoff/via-1.md` |
 | VIA-2 | Conversion des grilles de l'extension : lots 3 à 6 (hors débogage et cartes) | terminée (2026-12-15) ; 30 scénarios | lepton-tools `vscodium-interface-automate/via-2` (depuis `main` 6572cae), fusionnée dans `main` | `handoff/via-2.md` |
-| VIA-3 | Scénarios de débogage sous QEMU (F8) | à faire | | |
+| VIA-3 | Scénarios de débogage sous QEMU (F8) | terminée (2026-12-16) ; 3 scénarios | lepton-tools `vscodium-interface-automate/via-3` (depuis `main` 797e0b3), fusionnée dans `main` | `handoff/via-3.md` |
 | VIA-4 | Conversion des essais de l'extension : ENV-64, ENV-69, espace-projet | à faire | | |
 | VIA-5 | Scénarios de l'espace généré | à faire | | |
 | VIA-6 | Tests dans l'éditeur : courses de temps, F8 avec adaptateur factice | à faire | | |
@@ -130,6 +131,13 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
 | PA-V6 (essais) | 2026-12-15 | `essais/vscodium` et `essais/via-2` supprimés par `scripts/supprimer-essai.sh`, une fois le rapport accepté. | utilisateur (question posée) |
 | PA-P (VIA-2) | 2026-12-15 | Une fois le rapport accepté : fusion `--no-ff` de `via-2` dans `main` et push de `main` ; branche d'étape non poussée. | utilisateur (question posée) |
 | PA-V6 (rapport, 2e présentation) | 2026-12-15 | Rapport accepté ; VIA-2 close. Suppression des essais, fusion et push confirmés. | utilisateur (question posée) |
+| PA-V7 (classement) | 2026-12-16 | Inventaire des 16 points validé (`rapports/via-3-debogage.md` §1.7) : 14 convertis, 1 en partie (lancement embOS joué avec FreeRTOS), 1 caduc (L6-3). Trois scénarios dans la grille `lot6` : première session dès l'ouverture, grille complète, témoin. | utilisateur (question posée) |
+| PA-V7 (preuve) | 2026-12-16 | Fichier ouvert par chaque cadre de la pile, et non le texte des cadres, qui montre `trunk/` même F8 coupé ; un seul onglet et point rouge visible ; témoin : mêmes lectures, sous le clone. | utilisateur (question posée) |
+| PA-V7 (préparation, T5) | 2026-12-16 | Construction dans chaque scénario, avant l'ouverture de VSCodium ; Cortex-Debug et ses dépendances seules dans le profil. Un échec de session fait échouer le scénario et sa raison nomme Cortex-Debug, comme au PA-V5. | utilisateur (question posée) |
+| PA-V7 (socle) | 2026-12-16 | Deux ajouts : lancement sans attendre l'observateur, déclaré par le scénario ; relevé des processus de débogage descendants du VSCodium lancé. Un processus restant est arrêté et le scénario n'est pas conforme ; aucun autre processus n'est touché. | utilisateur (question posée) |
+| PA-V8 (rapport) | 2026-12-16 | Rapport accepté, limites comprises (0.5.0 non rejouée, 9 preuves non éprouvées, Mac seulement) ; VIA-3 close. | utilisateur (question posée) |
+| PA-V8 (essais) | 2026-12-16 | `essais/vscodium` supprimé par `scripts/supprimer-essai.sh`. | utilisateur (question posée) |
+| PA-P (VIA-3) | 2026-12-16 | Fusion `--no-ff` de `via-3` dans `main` et push de `main` ; branche d'étape non poussée. | utilisateur (question posée) |
 
 ## Journal
 
@@ -223,3 +231,9 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
   l'utilisateur (70 pour 63 étapes), suite complète rejouée (33 sur 33, 18 min), rapport accepté. Aucun défaut
   de l'extension ; `extension/` et `lepton/` inchangés. `npm test` 35 ; `pytest` non joué. Profil réel et
   clones lus de `<ROOTSTOCK>` inchangés. Rapport : `rapports/via-2-conversion.md`.
+- 2026-12-16 — VIA-3 (Mac). 16 points inventoriés : 14 convertis, 1 en partie, 1 caduc (L6-3) ; trois scénarios
+  (`lot6/l6-6`, `lot6/b5-b7`, `lot6/temoin-b`). F8 prouvé par exécution sur VSCodium 1.143 (L6-4). Constat : le texte
+  de la pile d'appels montre `trunk/` même F8 coupé ; la preuve est le fichier ouvert. Cinq passages de suite
+  conformes, 18 contre-épreuves sur 18, suite complète 36 sur 36 (21 min). Aucun défaut de l'extension ; `extension/`
+  et `lepton/` inchangés ; `npm test` et `pytest` non joués. Profil réel et clones lus de `<ROOTSTOCK>` inchangés.
+  Rapport : `rapports/via-3-debogage.md`.

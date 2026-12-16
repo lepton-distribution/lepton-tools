@@ -217,7 +217,7 @@ export async function ouvrir(profil, espace, journalVscodium, langue) {
     const page = await attendre("fenêtre de l'éditeur", () =>
       navigateur.contexts().flatMap((c) => c.pages()).find((p) => p.url().includes("workbench")));
     await page.locator(".monaco-workbench").waitFor({ timeout: 30000 });
-    return { page, fermer };
+    return { page, fermer, pid: proc.pid };
   } catch (e) {
     await fermer().catch(() => {});
     throw e;

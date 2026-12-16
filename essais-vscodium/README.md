@@ -55,6 +55,7 @@ export default {
   extensions: ["ms-vscode.cmake-tools"],      // facultatif : copiées du profil réel (scripts/extensions.lst)
   reglages: { "lepton.autoGraft.delay": 500 },  // facultatif : profil d'essai, jamais l'espace
   langue: "fr",                               // facultatif : interface dans cette langue (défaut : anglais)
+  sansAttendre: true,                         // facultatif : premier geste sans attendre l'activation de l'extension
   preparer: (c) => c.configurer("essai-debug-qemu"),   // facultatif : rootstock, avant l'ouverture de VSCodium
   etapes: [{
     nom: "…",
@@ -79,7 +80,8 @@ export default {
 
 Contexte `c` : `page` (Playwright, après l'ouverture) ; `racine`, `trunk`, `profil`, `projet` ;
 `lepton(...)` et `terminal(programme, args, cwd)` pour un geste au terminal, hors du journal ;
-`configurer(preset)`, `construire(preset)` ; `canal()`, `appels()`.
+`configurer(preset)`, `construire(preset)` ; `canal()`, `appels()` ; `observateurPose()` ; `debogueurs()`,
+processus de débogage vivants lancés par la fenêtre.
 
 - `journal` : une chaîne exacte ou une expression ; `{ args, code }` si le code attendu n'est pas 0.
 - `canalDepuisOuverture: true` : `canal` porte aussi sur ce qui précède l'étape.
@@ -101,6 +103,10 @@ Contexte `c` : `page` (Playwright, après l'ouverture) ; `racine`, `trunk`, `pro
 - Rien ne s'écrit hors du profil d'essai : `XDG_DATA_HOME` (CMake Tools) et le cache de l'extension XML y
   sont détournés, la corbeille et la télémétrie Red Hat coupées. Le relevé du profil réel couvre aussi
   `~/.local/share/CMakeTools`, `~/.lemminx` et `~/.redhat`.
+- **Débogage** (`socle/debogage.mjs`) : extension `marus25.cortex-debug`, binaire construit dans `preparer`. Le
+  texte d'un cadre de la pile montre `trunk/` même quand F8 est coupé : ouvrir le cadre et lire le fichier
+  ouvert (`ouvrirCadres`, `fichierOuvert`). Après la fermeture, un gdb ou un QEMU restant, descendant du
+  VSCodium d'essai, est arrêté et le scénario n'est pas tenu.
 - Attendre une condition (`attendre`), jamais une durée.
 - Un `build/` ne se copie pas d'un rootstock à l'autre : construire dans le scénario, preset `host`
   avant le preset de la cible.
