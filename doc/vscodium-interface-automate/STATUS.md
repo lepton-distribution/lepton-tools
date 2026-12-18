@@ -138,6 +138,10 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
 | PA-V8 (rapport) | 2026-12-16 | Rapport accepté, limites comprises (0.5.0 non rejouée, 9 preuves non éprouvées, Mac seulement) ; VIA-3 close. | utilisateur (question posée) |
 | PA-V8 (essais) | 2026-12-16 | `essais/vscodium` supprimé par `scripts/supprimer-essai.sh`. | utilisateur (question posée) |
 | PA-P (VIA-3) | 2026-12-16 | Fusion `--no-ff` de `via-3` dans `main` et push de `main` ; branche d'étape non poussée. | utilisateur (question posée) |
+| PA-V9 (classement) | 2026-12-18 | Inventaire des 42 points validé (`rapports/via-4-conversion.md` §1) : 24 convertis, 1 en partie, 5 doublons, 3 caducs ou hors champ, 5 renvoyés à VIA-9 (cartes), 4 cas de choix de sonde simulés ; 11 scénarios. Caducs et non convertibles : H13 à H16. | utilisateur (question posée) |
+| PA-V9 (tiers) | 2026-12-18 | Rootstocks « carte » (NUCLEO-F429ZI) et « famille F7 » : dépôts tiers clonés par le réseau (miroirs GitHub `lepton-distribution`), une fois par exécution ; la suite VIA-4 dépend du réseau pour ces scénarios. | utilisateur (question posée) |
+| PA-V9 (absences) | 2026-12-18 | Deux ajouts au socle : option d'étape `absence` (pause de 5 s après le geste, puis `CALME`), délai écrit dans chaque scénario d'absence ; lecteur du centre de notifications (D44). | utilisateur (question posée) |
+| PA-V9 (sonde) | 2026-12-18 | Déclenchement par la tâche « lepton : flasher … (ST-LINK) », par le lancement F5 pour le cas « une sonde » ; `lepton probe list` simulé dans l'enveloppe (fichier `sondes-simulees.json`, appel marqué « simulé ») ; `probe set` réel, sur le rootstock d'essai. Garde : vrai `probe list` vide sinon arrêt ; numéros `VIA4-FICTIF-<n>` ; OpenOCD factice (arguments notés, code 1) et aucun `openocd` restant. Quatre cas, « aucune sonde » compris. | utilisateur (question posée) |
 
 ## Journal
 
