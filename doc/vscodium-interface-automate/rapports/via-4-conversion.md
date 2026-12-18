@@ -24,7 +24,7 @@ point déjà converti (cité) ; **K** : caduc ; **NC** : non convertible. Rootst
 | Caduc ou hors champ | 3 | ENV-64 n° 1 (hors éditeur, `npm test`), n° 11 (O-1, lepton en ligne de commande, D32 corrigé) ; EP-9 n° 39 (H16, profil réel) |
 | Non convertible ici : cartes, VIA-9 | 5 | EP-6 §6.2 tests 1 à 5 (n° 16 à 20) |
 | Choix de la sonde simulé (fiche §2), sous réserve du PA-V9 | 4 | n° 21 à 24 |
-| **Total** | **42** | **11 scénarios** prévus (§1.9), plus le témoin faux de VIA-1 |
+| **Total** | **42** | **11 scénarios** prévus (§1.9), **12** écrits (§2, E6), plus le témoin faux de VIA-1 |
 
 ### 1.2 ENV-64 (`doc/devenv/rapports/env-64-extension.md` §1, §5) — correction en 0.5.3, `.vsix` d'avant : 0.5.2 (c27fc54)
 
@@ -177,3 +177,99 @@ faux de VIA-1 reste inchangé.
      1 sans ouvrir l'USB. Aucun vrai OpenOCD ne peut alors partir ; son journal donne la preuve du numéro
      transmis. Après le scénario, le relevé des processus (`socle/processus.mjs`) ne doit montrer aucun
      `openocd`.
+
+## 2. Scénarios et verdicts
+
+Douze scénarios (§1.9 en prévoyait onze : les cas de la sonde sont scindés, §4 E6). Gestes et preuves communs :
+`essais-vscodium/socle/` (`bibliotheque.mjs`, `projet.mjs`, `sondes.mjs` ; notifications et absences : `fenetre.mjs`,
+`moteur.mjs`). Points de l'inventaire : §1.
+
+| Scénario | Points (n°) | Étapes | Durée moyenne (s) | Trois exécutions | Contre-épreuves |
+| --- | --- | --- | --- | --- | --- |
+| `env64/d23` | 2 | 1 | 21 | conforme, 3 sur 3 | 1 (`.vsix` 0.5.2, attendu « enveloppe contournée », E3) |
+| `env64/d31` | 3 | 1 | 29 | conforme, 3 sur 3 | 1 (0.5.2) |
+| `env64/d24-extension` | 4 à 6 | 3 | 75 | conforme, 3 sur 3 | 3 (0.5.2 ; deux gestes fautifs) |
+| `env64/d24-terminal` | 7 à 10 | 5 | 77 | conforme, 3 sur 3 | 5 (réglage ×2, 0.5.2, deux omissions) |
+| `env69/d36` | 12 à 15 | 12 | 151 | conforme, 3 sur 3 | 12 (0.5.3 ; réglage ×2 ; omissions ; gestes fautifs) |
+| `ep1/projet` | 25, 27, 30 | 3 | 31 | conforme, 3 sur 3 | 3 (omission, geste fautif, 0.5.4) |
+| `ep1/import` | 28, 29 | 2 | 34 | conforme, 3 sur 3 | 2 (omissions) |
+| `ep7/incoherent` | 32, 33 | 2 | 46 | conforme, 3 sur 3 | 2 (omissions) |
+| `ep9/h14` | 35 à 37 | 3 | 48 | conforme, 3 sur 3 | 3 (0.6.0, valeur valide, réglage *User*) |
+| `env53/relais` | 40 à 42 | 3 | 64 | conforme, 3 sur 3 | 3 (omissions) |
+| `ep6/sonde` | 22 à 24 | 3 | 62 | conforme, 3 sur 3 | 3 (gestes fautifs, omission) |
+| `ep6/aucune` | 21 | 1 | 57 | **échec, 3 sur 3** : défaut E1 | 1 (une sonde simulée) |
+
+Absences : `absence: 5000` aux étapes d'U2/U3 (D24), du `seed replace` et du `seed remove` non greffé (D36),
+puis `CALME` (3 s) ; délai écrit dans l'étape (PA-V9).
+
+| Exécution (`essais/vscodium/`) | Commande | Résultat |
+| --- | --- | --- |
+| 20261218-114157, -114557 | `env64/d23 d31`, puis `d24-extension d24-terminal` | 4 sur 4 conformes |
+| 20261218-114303 | `--contre-epreuve env64/d23 env64/d31` | `d31` tenu ; `d23` « enveloppe contournée » (E3), d'où le champ `attendu` |
+| 20261218-114856 | `--contre-epreuve env64/d23 env64/d24-extension env64/d24-terminal` | 9 sur 9 tenues, à l'étape visée |
+| 20261218-120039 | les sept autres, première fois | 3 conformes ; 4 défauts de scénario (§5) |
+| 20261218-122213 | `--contre-epreuve` `ep1`, `ep7`, `env53`, `ep9`, `env69` | 23 sur 24 ; `env69/d36#10` en erreur (§5), rejouée seule : tenue |
+| 20261218-130642, -130859 | `ep6/aucune ep6/sonde`, puis leurs contre-épreuves | `sonde` conforme, `aucune` en échec (E1) ; 4 sur 4 tenues |
+| 20261218-131528 | `--rejeux 3`, les douze | 33 conformes ; `ep6/aucune` en échec aux trois passages ; environ 38 min |
+| 20261218-135240 | `tout` (48 scénarios : VIA-1 à VIA-4, témoin faux compris) | 47 sur 48 au verdict attendu ; `temoin-faux` en échec ; `ep6/aucune` en échec (E1) ; 33 min 24 s |
+| 20261218-142608 | les 48 en ordre inverse | mêmes verdicts que dans l'ordre, scénario par scénario ; 33 min 27 s |
+
+Contre-épreuves : 39, toutes tenues au verdict attendu, pour la raison attendue, à l'étape visée. À chaque exécution,
+profil réel et clones lus de `<ROOTSTOCK>` identiques avant et après ; aucun OpenOCD ni VSCodium d'essai restant.
+
+## 3. Ce que les contre-épreuves montrent, et ne montrent pas
+
+- **T2 par l'ancien `.vsix`** (D23, D31, D24, D36, EP-1 libellé, H14) : la version d'avant la correction fait
+  tomber la preuve du défaut d'origine (`graft --path` relancé par la 0.5.2 après `seed replace` ; aucun
+  `seed status` par la 0.5.3 après un `seed add` au terminal ; réglage non déclaré par la 0.6.0). Les `.vsix` 0.5.2 à
+  0.6.0 restent compatibles avec lepton 0.5.1 pour ces gestes.
+- **Absences** : chaque étape d'absence a une contre-épreuve où l'appel fautif tombe dans la fenêtre de 5 s + 3 s
+  (0.5.2 pour U2 à U4 ; témoin `touch` pour le retrait non greffé de D36).
+- **Choix de la sonde** : les gestes fautifs (plusieurs sondes au lieu d'une, « mémoriser » au lieu de « cette fois »)
+  font tomber le numéro reçu par l'OpenOCD factice ou le compte de `probe set`.
+
+Non montré :
+- **La sonde réelle** : lecture d'`ioreg`, filtre `--sonde` de lepton, OpenOCD atteignant une sonde, session,
+  écriture : VIA-9 (cartes). Les numéros sont fictifs ; OpenOCD est un script qui note ses arguments.
+- **Debian** : VIA-10 (EP-10 §3, ENV-53 sur la VM).
+- **D23 hors de l'éditeur** (`d23.cjs`) : H14 de `HORS-PLAN.md`.
+
+## 4. Écarts avec les essais d'origine
+
+Un défaut trouvé (E1), présenté et non corrigé.
+
+| N° | Écart | Explication |
+| --- | --- | --- |
+| E1 | **Défaut.** Aucune sonde : la notification « No stlink probe connected: launch cancelled » paraît, mais la tâche « flasher » part ; OpenOCD reçoit `adapter serial ${input:lepton-sonde-nucleo-f429zi-stlink}` littéral. Même chose au lancement F5 (essai d'exploration : Cortex-Debug démarre OpenOCD, puis « GDB Server Quit Unexpectedly ») | VSCodium 1.143 (`workbench.desktop.main.js`, `showUserInput`) : pour une entrée `inputs` de type `command`, un résultat `undefined` est rendu `{value: undefined}`, pas une annulation (à la différence de `promptString`, `pickString`, et d'une variable `${command:…}` directe, qui annulent). `lepton.choisirSonde` rend `undefined` (`commands.ts` l. 116-120) en comptant sur l'annulation. Cas jamais joué en EP-6 (§6.2 : une carte au moins). Sans sonde, OpenOCD réel échouerait à l'`init` : aucune écriture possible ; une sonde réelle branchée n'est pas désignée par ce numéro. Correction à décider (extension) : hors de VIA-4 |
+| E2 | Après un `seed replace` ou une regreffe, l'extension 0.6.1 appelle `file owner <trunk>/.scion.grafted.list --json` (code 1), absent des journaux d'ENV-64 et d'ENV-69 | Adoption F3 (`watch.ts` `adopt`) : la liste greffée est réécrite comme fichier régulier ; `file owner` la dit « liste de scion », l'extension s'arrête. Sans effet visible ; les comptes de `graft --path` n'en dépendent pas |
+| E3 | Contre-épreuve de D23 : « enveloppe contournée », et non « échec » | Le défaut lui-même : la 0.5.2 ne développe pas `~` dans `lepton.path`, ne trouve pas l'enveloppe et le dit au canal (« lepton not found ») ; aucun appel n'est noté. Verdict attendu déclaré (`attendu`) |
+| E4 | EP-1 `import` et EP-7 : XML sorti du greffon projet, graine pointée ailleurs, puis `lepton generate` en préparation | Reproduit l'état d'EP-1 (presets sur un autre XML) avec l'audit `XMLOUT` d'EP-7 ; sans `generate`, l'import trouve les presets déjà justes et ne dit pas « à régénérer » |
+| E5 | EP-7 : le `seed status --json` du retrait rend 1 | Trunk incohérent (clone `ep7lib` supprimé) avant le retrait |
+| E6 | Cas de la sonde en deux scénarios (`ep6/sonde`, `ep6/aucune`), et non un | E1 fait échouer le cas « aucune » à la première étape ; scindés, les trois autres cas et leurs contre-épreuves restent jugés |
+| E7 | ENV-53 : origine F7 en `file://` de `<ROOTSTOCK>` (clones F7 déjà présents), et non GitHub ; nombre de feuilles non exigé | PA-V9 ; seules les lignes `scion: ` du canal et l'absence de `scion:` dans la notification font l'objet de l'essai |
+| E8 | H14 : 2 lignes `adapter serial VIA4-FICTIF-0`, et non 20 | Espace du modèle « carte » (une configuration), pas celui d'EP-9 (dix) ; la preuve compte les `${input:` d'avant et exige leur remplacement exact |
+| E9 | H14 : l'éditeur des Paramètres de VSCodium 1.143 s'ouvre en surimpression (`modal-editor-part`), qu'Échap ne ferme pas | Fermé par Cmd+W après chaque geste ; onglet *Folder* : menu des dossiers (`trunk`) |
+| E10 | D36 : greffons observés comptés par rapport au premier « Watching N » (écart +1 / 0), et non en valeur absolue 6 et 5 | Mêmes valeurs ici (5 au départ, 6 après un ajout) ; le compte relatif ne dépend pas du nombre de greffons du modèle |
+| E11 | `seed status --json` : présence constatée, jamais un compte | Piège connu de la fiche |
+
+## 5. Défauts de scénario, corrigés à la mise au point
+
+- `ep1/import` : rappel « greffon projet modifié, non commité » absent au `generate` ; l'import l'avait déjà dit, et
+  les presets étaient déjà sur le XML du projet. Préparation complétée (E4).
+- `ep7/incoherent` : `seed status --json` attendu à 0, rendu 1 (E5).
+- `ep9/h14` : sélecteurs de l'éditeur des Paramètres (surimpression, onglets `a[role=tab]`, menu *Folder* par
+  `menu()` du socle, réglage par `data-key`), relevés par un scénario d'exploration temporaire, retiré du dépôt.
+- `ep6/sonde` : libellé complet « Remember for nucleo-f429zi (lepton probe set) » ; boîte modale de Cortex-Debug
+  fermée après le lancement F5 (OpenOCD factice rend 1).
+- `env69/d36#10` : le geste fautif (`seed add` d'un greffon encore déclaré) était refusé par lepton (code 1,
+  « erreur ») ; remplacé par un `touch` du témoin, qui fait appeler l'extension pendant l'absence.
+- Socle : `lancer.mjs --contre-epreuve <scénario>#<n>` joue une seule contre-épreuve.
+
+## 6. Limites
+
+- Joué sur le Mac seulement ; Debian : VIA-10.
+- Modèles « carte » et « f7 » : dépôts tiers clonés par le réseau (GitHub), une fois par exécution (PA-V9) ; une
+  exécution hors ligne s'arrête à la création du modèle.
+- `ep6/aucune` reste en échec tant qu'E1 n'est pas corrigé ; la suite entière compte donc un échec hors témoin.
+- Les preuves de D31, D36 et H14 dépendent de libellés anglais de l'extension 0.6.1 et de VSCodium 1.143 (palette,
+  Paramètres) : un changement de libellé demande de mettre à jour le scénario.
