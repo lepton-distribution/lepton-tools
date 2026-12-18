@@ -20,7 +20,7 @@ possibles aussi (ORCHESTRATION §6).
 | VIA-1, Debian | A4 et grille `socle` sur la VM, hors étape (T12, PA-V4) ; correction du socle (59ac947) | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/via-1` et `via-1-debian` (VM), fusionnées dans `main` | `handoff/via-1.md` |
 | VIA-2 | Conversion des grilles de l'extension : lots 3 à 6 (hors débogage et cartes) | terminée (2026-12-15) ; 30 scénarios | lepton-tools `vscodium-interface-automate/via-2` (depuis `main` 6572cae), fusionnée dans `main` | `handoff/via-2.md` |
 | VIA-3 | Scénarios de débogage sous QEMU (F8) | terminée (2026-12-16) ; 3 scénarios | lepton-tools `vscodium-interface-automate/via-3` (depuis `main` 797e0b3), fusionnée dans `main` | `handoff/via-3.md` |
-| VIA-4 | Conversion des essais de l'extension : ENV-64, ENV-69, espace-projet | à faire | | |
+| VIA-4 | Conversion des essais de l'extension : ENV-64, ENV-69, espace-projet | en cours (2026-12-18) ; inventaire écrit, PA-V9 ouvert | lepton-tools `vscodium-interface-automate/via-4` (depuis `main` 0c5b448) | |
 | VIA-5 | Scénarios de l'espace généré | à faire | | |
 | VIA-6 | Tests dans l'éditeur : courses de temps, F8 avec adaptateur factice | à faire | | |
 | VIA-7 | Contrôles statiques et contrat JSON | à faire | | |
