@@ -119,7 +119,8 @@ export default {
     { remplacer: { etape: "cas : seed replace vers depot",
       geste: terminal((c) => c.terminal("scion", ["graft-remove", SCION, c.racine])) }, raison: "aucune nouvelle ligne" },
     { omettre: "cas : scion graft-remove --purge", raison: "« seed status --json » absent" },
-    { remplacer: { etape: "cas : seed remove, déclaré non greffé", geste: terminal(ajouter) }, raison: "attendu 0" },
+    { remplacer: { etape: "cas : seed remove, déclaré non greffé",
+      geste: terminal((c) => c.terminal("touch", [TEMOIN])) }, raison: "attendu 0" },
     { omettre: "cas : seed add, pour U4", raison: "greffons observés" },
     { remplacer: { etape: "U4 : seed remove --purge par la palette", geste: async (c) => {
       await retirer(c);

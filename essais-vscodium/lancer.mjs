@@ -12,13 +12,14 @@ import { releverProfilReel, verifierPort } from "./socle/vscodium.mjs";
 
 const USAGE = `usage : lancer.mjs [--rejeux N] [--contre-epreuve] <scénario>|<grille>|tout ...
         lancer.mjs --liste
-  <scénario> : chemin sous scenarios/, sans .mjs (lot6/a4) ; <grille> : répertoire (lot6)`;
+  <scénario> : chemin sous scenarios/, sans .mjs (lot6/a4) ; <grille> : répertoire (lot6)
+  avec --contre-epreuve, <scénario>#<n> : la seule contre-épreuve n (env69/d36#10)`;
 const SCENARIOS = path.join(import.meta.dirname, "scenarios");
 const tous = fs.readdirSync(SCENARIOS, { recursive: true }).filter((f) => f.endsWith(".mjs"))
   .map((f) => f.slice(0, -4).split(path.sep).join("/")).sort();
 
 function lireArguments(args) {
-  const o = { rejeux: 1, contre: false, liste: false, noms: [] };
+  const o = { rejeux: 1, contre: false, liste: false, noms: [], seules: {} };
   while (args.length) {
     const a = args.shift();
     if (a === "--liste") o.liste = true;
@@ -28,12 +29,20 @@ function lireArguments(args) {
       if (!Number.isInteger(o.rejeux) || o.rejeux < 1) throw new Arret(USAGE);
     } else if (a.startsWith("-")) throw new Arret(USAGE);
     else {
+      const [, base, n] = a.match(/^(.*?)(?:#(\d+))?$/);
+      if (n) {
+        if (!tous.includes(base)) throw new Arret(`scénario inconnu : ${base}`);
+        (o.seules[base] ??= []).push(Number(n));
+        if (!o.noms.includes(base)) o.noms.push(base);
+        continue;
+      }
       const choisis = tous.filter((n) => a === "tout" || n === a || n.startsWith(`${a.replace(/\/$/, "")}/`));
       if (!choisis.length) throw new Arret(`scénario ou grille inconnu : ${a}`);
       o.noms.push(...choisis.filter((n) => !o.noms.includes(n)));
     }
   }
   if (!o.liste && !o.noms.length) throw new Arret(USAGE);
+  if (Object.keys(o.seules).length && !o.contre) throw new Arret(USAGE);
   return o;
 }
 
@@ -53,7 +62,8 @@ async function principal() {
   const charges = [];
   for (const nom of o.liste ? tous : o.noms) {
     const s = (await import(pathToFileURL(path.join(SCENARIOS, `${nom}.mjs`)).href)).default;
-    if (o.contre) charges.push(...contreEpreuves(s).map((scenario, i) => ({ nom: `${nom}#${i + 1}`, scenario })));
+    if (o.contre) charges.push(...contreEpreuves(s).map((scenario, i) => ({ nom: `${nom}#${i + 1}`, scenario }))
+      .filter((_, i) => !o.seules[nom] || o.seules[nom].includes(i + 1)));
     else charges.push({ nom, scenario: s });
   }
   if (o.liste) {

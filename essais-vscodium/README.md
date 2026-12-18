@@ -15,6 +15,7 @@ essais-vscodium/lancer.mjs lot6                         # une grille
 essais-vscodium/lancer.mjs tout                         # tout, témoins compris
 essais-vscodium/lancer.mjs --rejeux 3 lot6/a4
 essais-vscodium/lancer.mjs --contre-epreuve lot6/a4     # doit échouer
+essais-vscodium/lancer.mjs --contre-epreuve env69/d36#10  # la seule contre-épreuve n° 10
 ```
 
 Une fenêtre VSCodium d'essai s'ouvre par scénario : ne pas y toucher. Garder fermé son propre VSCodium,
