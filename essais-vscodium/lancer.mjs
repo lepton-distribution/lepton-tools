@@ -66,7 +66,7 @@ async function principal() {
   const restes = fs.readdirSync(ESSAIS, { recursive: false }).flatMap((e) => {
     const d = path.join(ESSAIS, e);
     if (!fs.statSync(d).isDirectory()) return [];
-    return fs.readdirSync(d).filter((s) => s === "modele" || /^t\d+$/.test(s)).map((s) => path.join(d, s));
+    return fs.readdirSync(d).filter((s) => /^modele(-\w+)?$/.test(s) || /^t\d+$/.test(s)).map((s) => path.join(d, s));
   });
   await nettoyer(...restes);
 
@@ -76,7 +76,16 @@ async function principal() {
   fs.mkdirSync(dir);
   console.log(`exécution : ${dir}`);
   const execution = { date: t.toISOString(), node: process.version, scenarios: [] };
-  const modele = path.join(dir, "modele");
+  // modèles créés au premier scénario qui les demande (`modele` du scénario ; défaut : qemu)
+  const modeles = new Map();
+  const modeleDe = (sorte = "qemu") => {
+    if (!modeles.has(sorte)) {
+      const m = path.join(dir, sorte === "qemu" ? "modele" : `modele-${sorte}`);
+      modeles.set(sorte, m);
+      creerModele(m, sorte);
+    }
+    return modeles.get(sorte);
+  };
   const ecrire = () => fs.writeFileSync(path.join(dir, "execution.json"), JSON.stringify(execution, null, 2) + "\n");
   let code = 0;
   try {
@@ -85,7 +94,6 @@ async function principal() {
     if (!fs.existsSync(LEPTON)) throw new Arret(`lepton introuvable : ${LEPTON}`);
     execution.lepton = executer(LEPTON, ["--version"]).split("\n")[0];
     const avant = { profil: releverProfilReel(), reference: etatReference() };
-    creerModele(modele);
 
     fs.writeFileSync(path.join(dir, "synthese.tsv"), "scénario\trejeu\tverdict\tattendu\ttenu\tdurée_s\tcause\n");
     for (let rejeu = 1; rejeu <= o.rejeux; rejeu++) {
@@ -93,7 +101,7 @@ async function principal() {
         const d = path.join(dir, nom.replace(/[/#]/g, "-") + (o.rejeux > 1 ? `-${String(rejeu).padStart(2, "0")}` : ""));
         const travail = path.join(dir, `t${String(execution.scenarios.length + 1).padStart(2, "0")}`);
         fs.mkdirSync(d);
-        const r = await jouer(scenario, d, travail, modele);
+        const r = await jouer(scenario, d, travail, modeleDe(scenario.modele));
         const cause = (r.erreur ?? r.raisons[0] ?? "").split("\n")[0];
         execution.scenarios.push({ nom, rejeu, verdict: r.verdict, attendu: r.attendu, tenu: r.tenu, duree_s: r.duree_s, cause });
         fs.appendFileSync(path.join(dir, "synthese.tsv"),
@@ -119,7 +127,7 @@ async function principal() {
     code = execution.scenarios.length ? 1 : 2;
   } finally {
     ecrire();
-    await nettoyer(modele);
+    await nettoyer(...modeles.values());
   }
   return code;
 }
