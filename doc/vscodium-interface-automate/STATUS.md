@@ -1,13 +1,14 @@
 # État du chantier « vscodium-interface-automate »
 
 Source unique de l'état. Mis à jour en fin de chaque session (ORCHESTRATION §3).
-Dernière mise à jour : 2026-12-16 — VIA-3 terminée : débogage sous QEMU converti en 3 scénarios.
+Dernière mise à jour : 2026-12-18 — VIA-4 terminée : essais d'ENV-64, d'ENV-69 et d'espace-projet convertis en 12 scénarios ;
+un défaut de l'extension trouvé (H17).
 
 ## Prochaine action
 
-VIA-4 (`etapes/VIA-4-conversion-extension-env-ep.md`), depuis `main` : dresser l'inventaire des essais d'ENV-64,
-d'ENV-69 et d'espace-projet pour le PA-V9, avant tout scénario. Lire `handoff/via-3.md` §Reprise. VIA-5 à VIA-8 sont
-possibles aussi (ORCHESTRATION §6).
+VIA-5 (`etapes/VIA-5-espace-genere.md`, prérequis VIA-2 et VIA-3 terminés), depuis `main` : inventaire des essais de l'espace
+généré pour le PA-V11. Lire `handoff/via-4.md` §Reprise. VIA-6 à VIA-8 sont possibles aussi (ORCHESTRATION §6) ;
+VIA-9 attend VIA-5. Défaut H17 (aucune sonde : lancement non annulé) : `ep6/aucune` reste en échec dans la suite.
 
 ## Étapes
 
@@ -20,7 +21,7 @@ possibles aussi (ORCHESTRATION §6).
 | VIA-1, Debian | A4 et grille `socle` sur la VM, hors étape (T12, PA-V4) ; correction du socle (59ac947) | terminée (2026-12-15) | lepton-tools `vscodium-interface-automate/via-1` et `via-1-debian` (VM), fusionnées dans `main` | `handoff/via-1.md` |
 | VIA-2 | Conversion des grilles de l'extension : lots 3 à 6 (hors débogage et cartes) | terminée (2026-12-15) ; 30 scénarios | lepton-tools `vscodium-interface-automate/via-2` (depuis `main` 6572cae), fusionnée dans `main` | `handoff/via-2.md` |
 | VIA-3 | Scénarios de débogage sous QEMU (F8) | terminée (2026-12-16) ; 3 scénarios | lepton-tools `vscodium-interface-automate/via-3` (depuis `main` 797e0b3), fusionnée dans `main` | `handoff/via-3.md` |
-| VIA-4 | Conversion des essais de l'extension : ENV-64, ENV-69, espace-projet | en cours (2026-12-18) ; inventaire écrit, PA-V9 ouvert | lepton-tools `vscodium-interface-automate/via-4` (depuis `main` 0c5b448) | |
+| VIA-4 | Conversion des essais de l'extension : ENV-64, ENV-69, espace-projet | terminée (2026-12-18) ; 12 scénarios ; défaut H17 | lepton-tools `vscodium-interface-automate/via-4` (depuis `main` 0c5b448), fusionnée dans `main` | `handoff/via-4.md` |
 | VIA-5 | Scénarios de l'espace généré | à faire | | |
 | VIA-6 | Tests dans l'éditeur : courses de temps, F8 avec adaptateur factice | à faire | | |
 | VIA-7 | Contrôles statiques et contrat JSON | à faire | | |
@@ -142,6 +143,10 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
 | PA-V9 (tiers) | 2026-12-18 | Rootstocks « carte » (NUCLEO-F429ZI) et « famille F7 » : dépôts tiers clonés par le réseau (miroirs GitHub `lepton-distribution`), une fois par exécution ; la suite VIA-4 dépend du réseau pour ces scénarios. | utilisateur (question posée) |
 | PA-V9 (absences) | 2026-12-18 | Deux ajouts au socle : option d'étape `absence` (pause de 5 s après le geste, puis `CALME`), délai écrit dans chaque scénario d'absence ; lecteur du centre de notifications (D44). | utilisateur (question posée) |
 | PA-V9 (sonde) | 2026-12-18 | Déclenchement par la tâche « lepton : flasher … (ST-LINK) », par le lancement F5 pour le cas « une sonde » ; `lepton probe list` simulé dans l'enveloppe (fichier `sondes-simulees.json`, appel marqué « simulé ») ; `probe set` réel, sur le rootstock d'essai. Garde : vrai `probe list` vide sinon arrêt ; numéros `VIA4-FICTIF-<n>` ; OpenOCD factice (arguments notés, code 1) et aucun `openocd` restant. Quatre cas, « aucune sonde » compris. | utilisateur (question posée) |
+| PA-V10 (rapport) | 2026-12-18 | Rapport accepté (`rapports/via-4-conversion.md`) : 12 scénarios, 11 conformes sur trois exécutions, 39 contre-épreuves tenues, suite de 48 scénarios aux mêmes verdicts dans les deux ordres (33 min chacun) ; VIA-4 close. | utilisateur (question posée) |
+| PA-V10 (E1) | 2026-12-18 | Défaut E1 (aucune sonde : la tâche « flasher » et F5 partent avec `${input:…}` littéral ; VSCodium 1.143 ne tient pas un `undefined` d'entrée `command` pour une annulation) : ligne H17 de `HORS-PLAN.md`, correction de l'extension dans une étape ultérieure ; `ep6/aucune` gardé dans la suite, en échec, jusqu'à la correction. | utilisateur (question posée) |
+| PA-V10 (essais) | 2026-12-18 | `essais/via-4` et `essais/vscodium` supprimés par `scripts/supprimer-essai.sh`. | utilisateur (question posée) |
+| PA-P (VIA-4) | 2026-12-18 | Fusion `--no-ff` de `via-4` dans `main` et push de `main` ; branche d'étape non poussée. | utilisateur (question posée) |
 
 ## Journal
 
@@ -241,3 +246,10 @@ V1 à V4 (utilisateur, 2026-12-08 et 2026-12-11) : `CADRAGE.md` §5, non recopi�
   conformes, 18 contre-épreuves sur 18, suite complète 36 sur 36 (21 min). Aucun défaut de l'extension ; `extension/`
   et `lepton/` inchangés ; `npm test` et `pytest` non joués. Profil réel et clones lus de `<ROOTSTOCK>` inchangés.
   Rapport : `rapports/via-3-debogage.md`.
+- 2026-12-18 — VIA-4 (Mac). 42 points inventoriés (PA-V9) ; 12 scénarios : `env64/` (4), `env69/d36`, `ep1/` (2),
+  `ep7/incoherent`, `ep9/h14`, `env53/relais`, `ep6/sonde` et `ep6/aucune` (liste de sondes simulée, OpenOCD factice,
+  aucune carte). Socle : absences (5 s), centre de notifications, modèles « carte » et « f7 » (tiers par le réseau),
+  sondes simulées, contre-épreuve seule (`#n`). Trois exécutions : mêmes verdicts ; 39 contre-épreuves tenues ; suite
+  de 48 scénarios dans les deux ordres, 47 au verdict attendu (33 min). **Défaut de l'extension** : sans sonde, le
+  lancement n'est pas annulé (E1, H17). `extension/` et `lepton/` inchangés ; `npm test` et `pytest` non joués.
+  Profil réel et clones lus de `<ROOTSTOCK>` inchangés. Rapport : `rapports/via-4-conversion.md`.

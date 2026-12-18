@@ -214,6 +214,9 @@ puis `CALME` (3 s) ; délai écrit dans l'étape (PA-V9).
 | 20261218-135240 | `tout` (48 scénarios : VIA-1 à VIA-4, témoin faux compris) | 47 sur 48 au verdict attendu ; `temoin-faux` en échec ; `ep6/aucune` en échec (E1) ; 33 min 24 s |
 | 20261218-142608 | les 48 en ordre inverse | mêmes verdicts que dans l'ordre, scénario par scénario ; 33 min 27 s |
 
+Répertoires d'exécution et rootstocks d'essai supprimés à la clôture (PA-V10) : captures et journaux ne sont plus
+consultables.
+
 Contre-épreuves : 39, toutes tenues au verdict attendu, pour la raison attendue, à l'étape visée. À chaque exécution,
 profil réel et clones lus de `<ROOTSTOCK>` identiques avant et après ; aucun OpenOCD ni VSCodium d'essai restant.
 
