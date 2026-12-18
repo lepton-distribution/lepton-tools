@@ -144,6 +144,46 @@ export async function choisirPreset(page, nom) {
 export const notification = (page, message) =>
   page.locator(".notifications-toasts .notification-list-item").filter({ hasText: message }).first();
 
+const textes = (page, zone) => page.locator(`${zone} .notification-list-item`)
+  .evaluateAll((ls) => ls.map((l) => l.textContent.replace(/\s+/g, " ").trim()));
+
+/** Notifications de la fenêtre, lues dans la surimpression **et** dans le centre de notifications (D44 : une
+ *  notification peut n'être que dans le centre) : [{ ou, texte }]. Le centre est refermé après lecture. */
+export async function notifications(page) {
+  const lues = (await textes(page, ".notifications-toasts")).map((texte) => ({ ou: "surimpression", texte }));
+  await commande(page, "Notifications: Show Notifications");
+  await page.locator(".notifications-center.visible").waitFor({ timeout: 10000 });
+  lues.push(...(await textes(page, ".notifications-center")).map((texte) => ({ ou: "centre", texte })));
+  await commande(page, "Notifications: Hide Notifications");
+  await page.locator(".notifications-center.visible").waitFor({ state: "hidden", timeout: 10000 });
+  return lues;
+}
+
+/** Vide le centre de notifications (avant une étape qui en compte ou en exclut). */
+export async function effacerNotifications(page) {
+  await commande(page, "Notifications: Clear All Notifications");
+  await attendre("notifications effacées", async () => (await notifications(page)).length === 0, 10000);
+}
+
+/** Preuves de fenêtre sur les notifications : `n` contenant `texte` (expression ou chaîne), lues dans la
+ *  surimpression et le centre ; la raison d'un écart dit où elles ont été vues. */
+export function notifiees(texte, n, quoi = `notification « ${texte} »`) {
+  let vues = [];
+  const correspond = (t) => (texte instanceof RegExp ? texte.test(t) : t.includes(texte));
+  return {
+    // lu après la vérification : dit où les notifications ont été vues
+    get quoi() {
+      const ou = vues.length ? vues.map((v) => v.ou).join(", ") : "nulle part";
+      return `${quoi} : attendu ${n === 0 ? "aucune" : n}, vue(s) : ${ou}`;
+    },
+    verifier: async (page) => {
+      vues = (await notifications(page)).filter((x) => correspond(x.texte));
+      // le centre reprend les surimpressions : une notification se compte une fois, par le centre
+      return vues.filter((x) => x.ou === "centre").length === n;
+    },
+  };
+}
+
 export async function repondre(page, message, bouton) {
   const n = notification(page, message);
   await n.waitFor({ timeout: 20000 });

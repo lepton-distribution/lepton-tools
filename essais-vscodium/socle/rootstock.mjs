@@ -27,7 +27,9 @@ export function executer(programme, args, options = {}) {
 
 /** Tête et nombre de fichiers modifiés des clones lus (forme d'etat_ref de bout-en-bout.sh). */
 export function etatReference() {
-  return [...Object.values(DEPOTS_REF), DEPOT_XML].map((d) => {
+  const lus = new Set([...Object.values(MODELES).flatMap((m) => Object.values(m.depots)), DEPOT_XML,
+    "lepton/family-stm32f7xx/master"]);
+  return [...lus].map((d) => {
     const clone = path.join(ROOTSTOCK_REF, "depots", d);
     const tete = executer("git", ["-C", clone, "rev-parse", "HEAD"]).trim();
     const modifs = executer("git", ["-C", clone, "status", "--porcelain"]).split("\n").filter(Boolean).length;
@@ -35,12 +37,32 @@ export function etatReference() {
   }).join("\n");
 }
 
-export function creerModele(dir) {
+// Modèles (VIA-4, PA-V9) : « carte », BSP NUCLEO-F429ZI (choix de la sonde, lepton.probeSerial) ; « f7 », modèle
+// ordinaire dont la famille stm32f7xx a été ajoutée puis retirée, clones gardés (relais d'ENV-53). Leurs dépôts
+// tiers viennent du réseau (miroirs lepton-distribution), une fois par exécution.
+const MODELES = {
+  qemu: { bsp: "qemu-mps2-an386", xml: XML, depots: DEPOTS_REF },
+  carte: {
+    bsp: "nucleo-f429zi", xml: "trunk/sys/user/lepton-basic/etc/mkconf_tauon_basic_nucleo_f439zi.xml",
+    depots: { "lepton-noyau": DEPOTS_REF["lepton-noyau"], stm32f4xx: "lepton/family-stm32f4xx/master",
+      "nucleo-f429zi": "lepton/bsp-nucleo-f429zi/master" },
+  },
+};
+MODELES.f7 = MODELES.qemu;
+export const ORIGINE_F7 = `file://localhost${path.join(ROOTSTOCK_REF, "depots/lepton/family-stm32f7xx/master")}@master`;
+
+export function creerModele(dir, sorte = "qemu") {
   if (!fs.existsSync(LEPTON)) throw new Arret(`lepton introuvable : ${LEPTON}`);
-  executer(LEPTON, ["seed", "new", PROJET, "-C", dir, "--bsp", "qemu-mps2-an386", "--backend", "freertos",
-    "--mkconf", path.join(ROOTSTOCK_REF, XML),
-    ...Object.entries(DEPOTS_REF).flatMap(([nom, d]) =>
+  const m = MODELES[sorte];
+  if (!m) throw new Arret(`modèle inconnu : ${sorte}`);
+  executer(LEPTON, ["seed", "new", PROJET, "-C", dir, "--bsp", m.bsp, "--backend", "freertos",
+    "--mkconf", path.join(ROOTSTOCK_REF, m.xml),
+    ...Object.entries(m.depots).flatMap(([nom, d]) =>
       ["--origin", `${nom}=file://localhost${path.join(ROOTSTOCK_REF, "depots", d)}@master`])]);
+  if (sorte === "f7") {
+    executer(LEPTON, ["seed", "add", "stm32f7xx", ORIGINE_F7, "--type", "famille", "--no-cmake"], { cwd: dir });
+    executer(LEPTON, ["seed", "remove", "stm32f7xx", "--no-cmake"], { cwd: dir });
+  }
   executer(LEPTON, ["generate", "-C", dir]);
 }
 

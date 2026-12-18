@@ -20,7 +20,7 @@ export function contreEpreuves(s) {
   return liste.map((c) => {
     const visee = c.omettre ?? c.des ?? c.remplacer?.etape;
     if (visee && !s.etapes.some((e) => e.nom === visee)) throw new Arret(`étape visée inconnue : ${visee}`);
-    return { ...s, titre: `${s.titre} — contre-épreuve`, attendu: "échec", raison: c.raison, visee, vsix: c.vsix,
+    return { ...s, titre: `${s.titre} — contre-épreuve`, attendu: c.attendu ?? "échec", raison: c.raison, visee, vsix: c.vsix,
       omettre: c.omettre, remplacer: c.remplacer, langue: c.langue ?? s.langue, extensions: c.extensions ?? s.extensions,
       reglages: c.des ? s.reglages : { ...s.reglages, ...c.reglages },
       couper: c.des && { etape: c.des, reglages: c.reglages } };
@@ -77,7 +77,7 @@ export async function jouer(scenario, dir, travail, modele) {
     fs.chmodSync(enveloppe, 0o755);
     fs.symlinkSync(LEPTON, path.join(travail, "lepton-reel"));
     const ctx = {
-      racine, profil, projet: PROJET, trunk: path.join(racine, "trunk"),
+      racine, profil, travail, enveloppe, projet: PROJET, trunk: path.join(racine, "trunk"),
       clone: `depots/lepton-project/${PROJET}/scion`,
       /** Geste fait au terminal dans l'essai d'origine : vrai lepton, hors du journal de l'extension. */
       lepton: (...args) => executer(LEPTON, args, { cwd: racine }),
@@ -91,7 +91,9 @@ export async function jouer(scenario, dir, travail, modele) {
     };
     await scenario.preparer?.(ctx);
 
-    extension = creerProfil(profil, { ...scenario, reglages: { "lepton.path": enveloppe, ...scenario.reglages } });
+    // leptonPath : autre forme du même chemin (D23 : `~/…`) ; la garde de l'enveloppe en juge
+    const leptonPath = scenario.leptonPath?.(enveloppe) ?? enveloppe;
+    extension = creerProfil(profil, { ...scenario, reglages: { "lepton.path": leptonPath, ...scenario.reglages } });
 
     if (scenario.langue) await recenserLangues(profil, path.join(dir, "vscodium.log"));
     vscodium = await ouvrir(profil, path.join(racine, `${PROJET}.code-workspace`), path.join(dir, "vscodium.log"),
@@ -119,6 +121,11 @@ export async function jouer(scenario, dir, travail, modele) {
       const constater = (ok, raison) => { r.preuves++; if (!ok) { r.manquees++; raisons.push(`${etape.nom} : ${raison}`); } };
       if (scenario.remplacer?.etape === etape.nom) await scenario.remplacer.geste(ctx);
       else if (scenario.omettre !== etape.nom) await etape.geste(ctx);
+      // absence attendue (PA-V9) : observée `absence` ms après le geste, puis jusqu'au calme
+      if (etape.absence) {
+        r.absence_ms = etape.absence;
+        await pause(etape.absence);
+      }
       // fenêtre : les présences se guettent dès la fin du geste (message bref de la barre d'état,
       // notification) ; les absences et les preuves calculées se
       // jugent après la fin des appels

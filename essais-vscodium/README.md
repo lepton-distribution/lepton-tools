@@ -15,6 +15,7 @@ essais-vscodium/lancer.mjs lot6                         # une grille
 essais-vscodium/lancer.mjs tout                         # tout, témoins compris
 essais-vscodium/lancer.mjs --rejeux 3 lot6/a4
 essais-vscodium/lancer.mjs --contre-epreuve lot6/a4     # doit échouer
+essais-vscodium/lancer.mjs --contre-epreuve env69/d36#10  # la seule contre-épreuve n° 10
 ```
 
 Une fenêtre VSCodium d'essai s'ouvre par scénario : ne pas y toucher. Garder fermé son propre VSCodium,
@@ -56,6 +57,8 @@ export default {
   reglages: { "lepton.autoGraft.delay": 500 },  // facultatif : profil d'essai, jamais l'espace
   langue: "fr",                               // facultatif : interface dans cette langue (défaut : anglais)
   sansAttendre: true,                         // facultatif : premier geste sans attendre l'activation de l'extension
+  modele: "carte",                            // facultatif : modèle « qemu » (défaut), « carte » (NUCLEO-F429ZI), « f7 »
+  leptonPath: (enveloppe) => "~/…",           // facultatif : autre forme du chemin de l'enveloppe (D23)
   preparer: (c) => c.configurer("essai-debug-qemu"),   // facultatif : rootstock, avant l'ouverture de VSCodium
   etapes: [{
     nom: "…",
@@ -64,6 +67,7 @@ export default {
     instantane: (c) => ["+\tchemin\tf\tempreinte", "~\tchemin\td"],    // écarts exacts
     compte: (c) => [{ forme: /^graft /, n: 1 }],   // nombre exact d'appels d'une forme, zéro compris
     canal: (c) => [/clangd restarted/],        // texte du canal « Lepton » écrit depuis le début de l'étape
+    absence: 5000,                             // facultatif : absence attendue, observée 5 s après le geste, puis jusqu'au calme
     fenetre: (c) => [
       { quoi: "…", cible: (page) => page.getByText("…"), present: true },
       { quoi: "…", verifier: async (page) => true, tierce: "CMake Tools", delai: 60000 },
@@ -74,11 +78,12 @@ export default {
     { des: "<étape>", reglages: { … }, raison: "…" },        // fonction coupée juste avant cette étape
     { omettre: "<étape>", raison: "…" },
     { remplacer: { etape: "<étape>", geste: (c) => { … } }, raison: "…" },   // geste fautif
+    { vsix: { … }, attendu: "enveloppe contournée", raison: "…" },  // verdict attendu autre que « échec »
   ],
 };
 ```
 
-Contexte `c` : `page` (Playwright, après l'ouverture) ; `racine`, `trunk`, `profil`, `projet` ;
+Contexte `c` : `page` (Playwright, après l'ouverture) ; `racine`, `trunk`, `profil`, `projet`, `travail`, `enveloppe` ;
 `lepton(...)` et `terminal(programme, args, cwd)` pour un geste au terminal, hors du journal ;
 `configurer(preset)`, `construire(preset)` ; `canal()`, `appels()` ; `observateurPose()` ; `debogueurs()`,
 processus de débogage vivants lancés par la fenêtre.
@@ -110,5 +115,14 @@ processus de débogage vivants lancés par la fenêtre.
 - Attendre une condition (`attendre`), jamais une durée.
 - Un `build/` ne se copie pas d'un rootstock à l'autre : construire dans le scénario, preset `host`
   avant le preset de la cible.
+- **Absences** (VIA-4, PA-V9) : `absence` laisse passer plus de deux fois la plus longue chaîne mesurée entre un geste
+  et l'appel de l'extension (observateur, regroupement de 1 s, file : 2,1 s) ; le délai est écrit dans l'étape.
+- **Notifications** : `notifiees(texte, n)` (`socle/fenetre.mjs`) les lit dans la surimpression **et** dans le centre
+  de notifications (D44), et dit où elles ont été vues ; `effacerNotifications` avant une étape qui en compte.
+- **Choix de la sonde** (`socle/sondes.mjs`) : **simule `lepton probe list`** ; l'enveloppe répond depuis
+  `sondes-simulees.json` (journal : « simulé »). Garde en `preparer` : vrai `lepton probe list` vide, sinon arrêt ;
+  numéros `VIA4-FICTIF-<n>` seulement ; OpenOCD factice dans le fichier de poste du rootstock d'essai. Aucune
+  écriture flash possible ; les essais avec cartes sont en VIA-9.
+- Modèles « carte » et « f7 » : dépôts tiers clonés par le réseau, une fois par exécution (PA-V9).
 - `scenarios/socle/` contrôle le socle lui-même. Le témoin faux ne se retire pas : s'il passe, la
   suite ne prouve rien.

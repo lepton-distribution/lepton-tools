@@ -140,8 +140,8 @@ La session s'arrête, expose la question et attend la réponse. La réponse est 
 | PA-V6 | VIA-2 | Rapport, écarts avec les essais manuels consignés, publication | clos (2026-12-15) : `STATUS.md` §Décisions |
 | PA-V7 | VIA-3 | Conception des scénarios de débogage : construction préalable, extensions du profil, preuves, témoin `lepton.debug.trunkPaths` ; points caducs (T6) ; part de Cortex-Debug (T5) | clos (2026-12-16) : `STATUS.md` §Décisions |
 | PA-V8 | VIA-3 | Rapport, publication | clos (2026-12-16) : `STATUS.md` §Décisions |
-| PA-V9 | VIA-4 | Inventaire des essais d'ENV-64, d'ENV-69 et d'espace-projet : converti, caduc, non convertible (T6) ; choix de la sonde : déclenchement de `lepton.choisirSonde`, simulation de `lepton probe list`, **garde contre toute écriture flash** | ouvert |
-| PA-V10 | VIA-4 | Rapport, publication | ouvert |
+| PA-V9 | VIA-4 | Inventaire des essais d'ENV-64, d'ENV-69 et d'espace-projet : converti, caduc, non convertible (T6) ; choix de la sonde : déclenchement de `lepton.choisirSonde`, simulation de `lepton probe list`, **garde contre toute écriture flash** | clos (2026-12-18) : `STATUS.md` §Décisions |
+| PA-V10 | VIA-4 | Rapport, publication | clos (2026-12-18) : `STATUS.md` §Décisions |
 | PA-V11 | VIA-5 | Inventaire des essais de l'espace généré ; points caducs (T6) ; part des extensions tierces (T5) ; ce qu'un échec signale | ouvert |
 | PA-V12 | VIA-5 | Rapport, publication | ouvert |
 | PA-V13 | VIA-6 | Conception des tests dans l'éditeur : lancement, lanceur de tests, retouche ou non de l'extension (T3), sources ou `.vsix` (T10) | ouvert |
